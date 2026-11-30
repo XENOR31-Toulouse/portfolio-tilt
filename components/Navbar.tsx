@@ -40,6 +40,9 @@ export default function Navbar() {
           <Link href="/#parcours" onClick={() => setOpen(false)}>
             Parcours
           </Link>
+          <Link href="/#competences" onClick={() => setOpen(false)}>
+            Compétences
+          </Link>
           <Link
             href="/cv"
             aria-current={path === "/cv" ? "page" : undefined}
