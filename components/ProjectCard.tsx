@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/lib/projects";
 import Tilt from "./Tilt";
+import ProjectVisual, { hasProjectVisual } from "./ProjectVisual";
 import { stagger } from "@/lib/motion";
 export default function ProjectCard({
   project: p,
@@ -28,6 +29,8 @@ export default function ProjectCard({
               fill
               sizes="(max-width: 760px) 90vw, 40vw"
             />
+          ) : hasProjectVisual(p.visual) ? (
+            <ProjectVisual visual={p.visual!} />
           ) : (
             <div className="project-art" aria-hidden="true">
               <span>{p.tags[0]}</span>

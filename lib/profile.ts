@@ -19,7 +19,16 @@ export const profile = {
       "Docker", "GitHub Actions", "Rust", "n8n", "Linux", "Vercel",
       "Cypress", "MySQL", "MongoDB", "Kubernetes", "Kafka", "Git",
       "JavaScript", "HTML", "CSS", "Agile / Scrum",
-    ]
+    ],
+    // Les mêmes compétences, rangées par familles pour la page d'accueil
+    groups: [
+      { label: "Back-end", items: ["Java", "Spring Boot", "API REST", "Architecture hexagonale", "Kafka"] },
+      { label: "Front-end", items: ["TypeScript", "React", "Angular", "Next.js", "JavaScript", "HTML / CSS"] },
+      { label: "Données", items: ["PostgreSQL", "Flyway", "MySQL", "MongoDB"] },
+      { label: "DevOps & infra", items: ["Docker", "Kubernetes", "GitHub Actions", "Linux", "Vercel"] },
+      { label: "Natif & automatisation", items: ["Rust", "n8n"] },
+      { label: "Qualité & méthode", items: ["Cypress", "Git", "Agile / Scrum"] },
+    ],
   },
   experience: [
     {

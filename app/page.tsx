@@ -14,6 +14,13 @@ const stack = [
   "Docker / CI-CD",
   "Rust & n8n",
 ];
+const stats = [
+  { value: `${new Date().getFullYear() - 2022} ans`, label: "d’expérience full stack" },
+  { value: String(projects.length), label: "projets présentés" },
+  { value: "BAC+5", label: "MBA Développeur Full Stack" },
+];
+const periodLabel = (period: string) =>
+  period.includes("**") ? "Avant 2022" : period.replace(" - ", " – ");
 export default function Home() {
   return (
     <main id="main-content">
@@ -21,8 +28,9 @@ export default function Home() {
         <HeroGlow />
         <section className="shell hero">
           <div>
-            <p className="eyebrow enter" style={delay(0)}>
-              <Scramble text="DÉVELOPPEUR FULL STACK / APPLICATIONS & ARCHITECTURE" />
+            <p className="hero-status enter" style={delay(0)}>
+              <span className="status-dot" aria-hidden="true" />
+              Développeur full stack · Toulouse · Chez Omena
             </p>
             <h1>
               {["Des idées.", "Du code."].map((l, i) => (
@@ -37,8 +45,7 @@ export default function Home() {
             <p className="intro muted enter" style={delay(5)}>
               Je conçois des applications web et des outils logiciels en
               privilégiant la qualité, l’ergonomie et des architectures
-              maintenables. Je poursuis cette démarche dans mes projets
-              professionnels chez Omena.
+              maintenables.
             </p>
             <div className="actions enter" style={delay(6)}>
               <Link className="button primary" href="#projets">
@@ -48,9 +55,14 @@ export default function Home() {
                 Discutons ensemble
               </a>
             </div>
-            <p className="hero-note enter" style={delay(7)}>
-              ● &nbsp; Toulouse, France <span> / Chez Omena · développement & qualité logicielle</span>
-            </p>
+            <dl className="hero-stats enter" style={delay(7)}>
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <Tilt className="portrait-tilt" max={9}>
             <div className="portrait">
@@ -62,6 +74,9 @@ export default function Home() {
                 priority
               />
               <span className="glare" aria-hidden="true" />
+              <span className="portrait-badge" aria-hidden="true">
+                <b>&lt;/&gt;</b> Java · React · Rust
+              </span>
               <div className="portrait-caption">
                 De la curiosité
                 <br />
@@ -102,14 +117,14 @@ export default function Home() {
             Tous les projets ({projects.length}) ↗
           </Link>
         </div>
-        <div className="project-grid">
+        <div className="project-grid bento">
           {projects.filter((p) => p.featured).slice(0, 3).map((p, i) => (
             <ProjectCard key={p.slug} project={p} index={i} />
           ))}
         </div>
       </section>
       <section id="parcours" className="shell section journey">
-        <div data-reveal="title">
+        <div className="journey-intro" data-reveal="title">
           <p className="eyebrow"><Scramble text="02 / PARCOURS" /></p>
           <h2>
             Apprendre.
@@ -119,18 +134,23 @@ export default function Home() {
             <em>Évoluer.</em>
           </h2>
           <p className="intro muted">{profile.about}</p>
-          <Link className="text-link" href="/cv">
-            Découvrir mon CV ↗
+          <Link className="button" href="/cv">
+            Voir mon CV ↗
           </Link>
         </div>
-        <div className="timeline">
-          {profile.experience.map((e) => (
-            <article key={`${e.company}-${e.period}-${e.role}`}>
-              <p className="eyebrow">
-                {e.period.includes("**") ? "AVANT 2022" : e.period}
+        <div className="xp-list">
+          {profile.experience.map((e, i) => (
+            <article
+              key={`${e.company}-${e.period}-${e.role}`}
+              className={`xp-card${i === 0 ? " is-current" : ""}`}
+              data-reveal
+              style={stagger(i)}
+            >
+              <p className="xp-top">
+                <span className="xp-period">{periodLabel(e.period)}</span>
+                <span className="xp-company">{e.company}</span>
               </p>
               <h3>{e.role}</h3>
-              <p className="company">{e.company}</p>
               <ul>
                 {e.highlights.map((h) => (
                   <li key={h}>{h}</li>
@@ -140,30 +160,30 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="shell section">
-        <div data-reveal="title">
-          <p className="eyebrow"><Scramble text="03 / COMPÉTENCES & CURIOSITÉ" /></p>
-          <h2>
-            Une vision <em>full stack.</em>
-          </h2>
-        </div>
-        <div className="about-grid">
-          <div data-reveal>
-            <h3>Ma boîte à outils</h3>
-            <div className="tags">
-              {profile.skills.core.map((s) => (
-                <span key={s}>{s}</span>
-              ))}
-            </div>
-            <h3 className="mt-10">Au-delà du code</h3>
-            <p className="muted">{profile.interests.join(" · ")}</p>
-            <p className="muted">
-              {profile.languages
-                .map((l) => `${l.label} — ${l.level}`)
-                .join(" / ")}
-            </p>
+      <section id="competences" className="section skills-section">
+        <div className="shell">
+          <div data-reveal="title">
+            <p className="eyebrow"><Scramble text="03 / COMPÉTENCES & CURIOSITÉ" /></p>
+            <h2>
+              Une vision <em>full stack.</em>
+            </h2>
           </div>
-          <div className="education">
+          <div className="skill-grid">
+            {profile.skills.groups.map((g, i) => (
+              <article key={g.label} className="skill-card" data-reveal style={stagger(i)}>
+                <h3>
+                  <span className="skill-num">{String(i + 1).padStart(2, "0")}</span>
+                  {g.label}
+                </h3>
+                <div className="tags">
+                  {g.items.map((s) => (
+                    <span key={s}>{s}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="extra-grid">
             {profile.education.map((e, i) => (
               <article key={e.label} data-reveal style={stagger(i)}>
                 <p className="eyebrow">{e.period || "FORMATION"}</p>
@@ -171,30 +191,49 @@ export default function Home() {
                 <p className="muted">{e.school}</p>
               </article>
             ))}
+            <article className="is-beyond" data-reveal style={stagger(3)}>
+              <p className="eyebrow">AU-DELÀ DU CODE</p>
+              <p>{profile.interests.join(" · ")}</p>
+              <p className="muted">
+                {profile.languages.map((l) => `${l.label} — ${l.level}`).join(" / ")}
+              </p>
+            </article>
           </div>
         </div>
       </section>
       <section id="contact" className="shell contact-section">
-        <div data-reveal="title">
-          <p className="eyebrow"><Scramble text="04 / ET SI ON ÉCHANGEAIT ?" /></p>
-          <h2>
-            Votre prochain projet
-            <br />
-            <em>commence ici.</em>
-          </h2>
+        <div className="contact-card">
+          <div data-reveal="title">
+            <p className="eyebrow"><Scramble text="04 / ET SI ON ÉCHANGEAIT ?" /></p>
+            <h2>
+              Votre prochain projet
+              <br />
+              <em>commence ici.</em>
+            </h2>
+          </div>
+          <a className="contact-email" href={`mailto:${profile.contact.email}`}>
+            {profile.contact.email}
+          </a>
+          <div className="actions">
+            <a className="button primary" href={`mailto:${profile.contact.email}`}>
+              Écrivez-moi ↗
+            </a>
+            <a className="button" href="/cv/Axel_Ibanez_CV.pdf" download>
+              Télécharger mon CV
+            </a>
+          </div>
+          <p className="contact-links">
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn ↗
+            </a>
+            <a href={profile.links.github} target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+            <a href={`tel:${profile.contact.phone.replace(/\s/g, "")}`}>
+              {profile.contact.phone}
+            </a>
+          </p>
         </div>
-        <a className="button primary" href={`mailto:${profile.contact.email}`}>
-          Écrivez-moi ↗
-        </a>
-        <a className="contact-email" href={`mailto:${profile.contact.email}`}>
-          {profile.contact.email}
-        </a>
-        <a
-          className="muted"
-          href={`tel:${profile.contact.phone.replace(/\s/g, "")}`}
-        >
-          {profile.contact.phone}
-        </a>
       </section>
     </main>
   );
