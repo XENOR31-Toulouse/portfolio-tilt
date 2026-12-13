@@ -28,4 +28,5 @@ jobs:
         run: ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes portfolio@159.173.154.127
 
       - name: Vérifier que le site répond
-        run: curl -fsS -o /dev/null -w "%{http_code}\n" -H "Host: axelibanez.dev" http://159.173.154.127/
+        run: |
+          curl -fsS -o /dev/null -w "%{http_code}\n" -H "Host: axelibanez.dev" http://159.173.154.127/
