@@ -5,7 +5,6 @@ export const profile = {
   about:
     "Je conçois et fais évoluer des applications web et des outils logiciels, avec une attention particulière à la maintenabilité, à la qualité du code et à l’expérience utilisateur. Actuellement chez Omena, je contribue à des projets de développement et d’automatisation.",
   contact: {
-    phone: "06 11 27 18 43",
     email: "axel.ibanez31000@gmail.com",
   },
   links: {

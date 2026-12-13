@@ -83,9 +83,6 @@ export default function CvPage() {
             <p className="cv-location">{profile.location.split(" (")[0]}, France</p>
             <div className="cv-contact-links">
               <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
-              <a href={`tel:${profile.contact.phone.replace(/\s/g, "")}`}>
-                {profile.contact.phone}
-              </a>
               <a href={profile.links.github} target="_blank" rel="noreferrer">
                 Profil GitHub ↗
               </a>

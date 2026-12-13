@@ -248,9 +248,6 @@ export default function Home() {
             <a href={profile.links.github} target="_blank" rel="noreferrer">
               GitHub ↗
             </a>
-            <a href={`tel:${profile.contact.phone.replace(/\s/g, "")}`}>
-              {profile.contact.phone}
-            </a>
           </p>
         </div>
       </section>
