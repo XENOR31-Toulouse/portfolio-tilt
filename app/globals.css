@@ -5016,3 +5016,144 @@ button.nav-contact {
     padding-inline: 14px;
   }
 }
+
+/* Comparateur avant / après (fiche du site Omena) */
+.before-after {
+  margin: 28px 0 8px;
+}
+.ba-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+.ba-pages,
+.ba-screens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ba-bar button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.ba-bar button:hover {
+  border-color: var(--accent);
+}
+.ba-bar button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.ba-screens button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.ba-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  user-select: none;
+}
+.is-mobile .ba-stage {
+  width: min(100%, 360px);
+  margin-inline: auto;
+  border-radius: 24px;
+}
+.ba-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 750;
+  object-fit: cover;
+  object-position: top;
+}
+.is-mobile .ba-img {
+  aspect-ratio: 390 / 844;
+}
+.ba-after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: inset(0 0 0 var(--pos));
+}
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--yellow);
+  pointer-events: none;
+}
+.ba-handle::after {
+  content: "‹ ›";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--on-accent);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 6px 20px var(--shadow);
+}
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.ba-range:focus-visible ~ .ba-handle,
+.ba-stage:has(.ba-range:focus-visible) .ba-handle {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.ba-tag {
+  position: absolute;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(12, 11, 15, 0.78);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.ba-tag-before {
+  left: 12px;
+}
+.ba-tag-after {
+  right: 12px;
+  background: var(--yellow);
+  color: var(--on-accent);
+}
+.before-after figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}

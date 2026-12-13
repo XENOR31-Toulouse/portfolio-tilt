@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
+import BeforeAfter from "@/components/BeforeAfter"
 import type { Org } from "@/components/OrgBadge"
 import {
   SaasOverview,
@@ -893,6 +894,24 @@ export const projects: Project[] = [
         <p>
           En 2025, j’ai d’abord maintenu le site WordPress d’Omena : lisibilité, formulaires et correctifs. La refonte de 2026 va plus loin : un site statique en HTML, CSS et un peu de JavaScript, sans CMS, sans extension à mettre à jour et sans base de données à protéger.
         </p>
+        <h2>Avant, après</h2>
+        <p>
+          Sept pages du site, telles qu’elles sont en ligne aujourd’hui sur WordPress et telles qu’elles sont dans la refonte. Même contenu, mêmes photos : la différence tient à la hiérarchie, à la typographie et aux appels à l’action.
+        </p>
+        <BeforeAfter
+          base="/images/projects/site-vitrine-omena/avant-apres"
+          before="WordPress"
+          after="Refonte"
+          pages={[
+            { id: "accueil", label: "Accueil" },
+            { id: "nettoyage", label: "Nettoyage" },
+            { id: "jardinage", label: "Jardinage" },
+            { id: "travaux", label: "Débarras et travaux" },
+            { id: "entreprise", label: "L’entreprise" },
+            { id: "recrutement", label: "Recrutement" },
+            { id: "contact", label: "Contact" },
+          ]}
+        />
         <h2>Un générateur minimal</h2>
         <p>
           Chaque page est écrite une fois, avec des blocs communs (en-tête, pied de page, devis, FAQ). Un script Python de 60 lignes assemble le tout, écrit le plan du site et le robots.txt. Rien à installer pour le servir : les fichiers partent tels quels sur l’hébergement Apache.
