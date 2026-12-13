@@ -15,7 +15,7 @@ export const profile = {
     core: [
       "Java", "Spring Boot", "TypeScript", "React", "Angular", "Next.js",
       "PostgreSQL", "Flyway", "Architecture hexagonale", "API REST",
-      "Docker", "GitHub Actions", "Rust", "n8n", "Linux", "Vercel",
+      "Docker", "GitHub Actions", "Rust", "n8n", "Linux", "Nginx",
       "Cypress", "MySQL", "MongoDB", "Kubernetes", "Kafka", "Git",
       "JavaScript", "HTML", "CSS", "Agile / Scrum",
     ],
@@ -24,7 +24,7 @@ export const profile = {
       { label: "Back-end", items: ["Java", "Spring Boot", "API REST", "Architecture hexagonale", "Kafka"] },
       { label: "Front-end", items: ["TypeScript", "React", "Angular", "Next.js", "JavaScript", "HTML / CSS"] },
       { label: "Données", items: ["PostgreSQL", "Flyway", "MySQL", "MongoDB"] },
-      { label: "DevOps & infra", items: ["Docker", "Kubernetes", "GitHub Actions", "Linux", "Vercel"] },
+      { label: "DevOps & infra", items: ["Docker", "Kubernetes", "GitHub Actions", "Linux", "Nginx"] },
       { label: "Natif & automatisation", items: ["Rust", "n8n"] },
       { label: "Qualité & méthode", items: ["Cypress", "Git", "Agile / Scrum"] },
     ],

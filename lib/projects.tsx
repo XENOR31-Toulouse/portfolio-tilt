@@ -1088,7 +1088,7 @@ export const projects: Project[] = [
     date: "2025 — en cours",
     description: "Conçu dans Figcraft, développé en Next.js 16 : chaque refonte part d’une maquette validée.",
     category: "Sites web",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Accessibilité", "Vercel"],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Accessibilité", "Nginx"],
     stats: [
       { value: "10", label: "planches Figcraft avant le code" },
       { value: "13", label: "projets, dont 4 schémas en React" },
