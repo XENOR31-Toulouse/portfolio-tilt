@@ -5,6 +5,7 @@ import type { Project } from "@/lib/projects";
 import Tilt from "./Tilt";
 import ProjectVisual, { hasProjectVisual } from "./ProjectVisual";
 import { stagger } from "@/lib/motion";
+import OrgBadge from "./OrgBadge";
 export default function ProjectCard({
   project: p,
   index = 0,
@@ -41,6 +42,7 @@ export default function ProjectCard({
               <span>{p.category ?? "DESIGN & DÉVELOPPEMENT"}</span>
             </div>
           )}
+          {p.org && <OrgBadge org={p.org} className="is-overlay" />}
           <span className="project-arrow" aria-hidden="true">
             ↗
           </span>

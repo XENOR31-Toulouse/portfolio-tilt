@@ -3445,3 +3445,35 @@ button.nav-contact {
 .pv-mono.pv-on-accent {
   fill: var(--on-accent);
 }
+
+/* Logo de l'entreprise */
+.org-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(12, 11, 15, 0.72);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+}
+.org-badge img,
+.project-image .org-badge img {
+  padding: 2px;
+  border-radius: 50%;
+  background: #fff;
+  transform: none;
+}
+.org-badge.is-overlay {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 2;
+  backdrop-filter: blur(8px);
+}
+.project-org {
+  margin: 0 0 18px;
+}

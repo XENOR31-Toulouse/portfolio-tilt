@@ -10,6 +10,7 @@ import Scramble from "@/components/Scramble";
 import HeroGlow from "@/components/HeroGlow";
 import BackToProjects from "@/components/BackToProjects";
 import ProjectVisual, { hasProjectVisual } from "@/components/ProjectVisual";
+import OrgBadge from "@/components/OrgBadge";
 
 function getProjectBySlug(slug: string) {
   return projects.find((p) => p.slug === slug);
@@ -62,6 +63,11 @@ export default async function ProjectPage({
             text={`${String(index + 1).padStart(2, "0")} / ${project.category ?? project.tags[0]}${date ? ` / ${date}` : ""}`}
           />
         </p>
+        {project.org && (
+          <p className="project-org enter" style={delay(2)}>
+            <OrgBadge org={project.org} />
+          </p>
+        )}
         <h1>
           <span className="hero-line">
             <span style={delay(2)}>{project.title}</span>

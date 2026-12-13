@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import type { Org } from "@/components/OrgBadge"
 import {
   SaasOverview,
   Hexagon,
@@ -32,6 +33,7 @@ export type Project = {
   category?: ProjectCategory;
   featured?: boolean;
   visual?: string;
+  org?: Org; // logo de l’entreprise affiché sur la carte et la fiche
   slug: string;
   title: string;
   date?: string;
@@ -647,6 +649,7 @@ export const projects: Project[] = [
   {
     // Sujet de mémoire de MBA : aucune capture interne, aucun client, rien sur le modèle économique.
     slug: "dashboard-interne",
+    org: "frequentiel",
     title: "Suivre l’usage d’un SaaS, du clic jusqu’à Elasticsearch",
     date: "2024 — 2025",
     description:
@@ -777,6 +780,7 @@ export const projects: Project[] = [
 
   {
     slug: "formation-cypress-frequentiel",
+    org: "frequentiel",
     title: "Apprendre à une équipe de test à automatiser",
     date: "2025",
     description:
@@ -834,6 +838,7 @@ export const projects: Project[] = [
 
   {
     slug: "site-vitrine-omena",
+    org: "omena",
     title: "Site vitrine Omena — refonte statique",
     date: "2025 — 2026",
     description: "Un WordPress remplacé par un site statique rapide, sans cookie, qui garde son référencement.",
@@ -962,6 +967,7 @@ export const projects: Project[] = [
   // creation d'une application de monitoring des taches en java springboot + angular
   {
     slug: "app-monitoring-taches",
+    org: "frequentiel",
     title: "Monitoring des tâches en temps réel",
     date: "2022 - 2023",
     description:
