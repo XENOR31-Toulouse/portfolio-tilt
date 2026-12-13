@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import Image from "next/image"
 import type { Org } from "@/components/OrgBadge"
 import {
   SaasOverview,
@@ -68,6 +69,11 @@ export const projects: Project[] = [
       "Site d’un atelier de covering automobile, avec une visite 3D de la voiture pilotée au défilement.",
     tags: ["Three.js", "WebGL", "Vite", "JavaScript", "Design éditorial"],
     cover: "/images/projects/frenchy-cover/frenchy-cover.jpg",
+    gallery: [
+      "/images/projects/frenchy-cover/page-covering.webp",
+      "/images/projects/frenchy-cover/page-realisations.webp",
+      "/images/projects/frenchy-cover/page-atelier.webp",
+    ],
     content: (
       <>
         <h2>Contexte</h2>
@@ -93,6 +99,16 @@ export const projects: Project[] = [
             la demande de devis.
           </li>
         </ul>
+        <figure className="project-shot">
+          <Image
+            src="/images/projects/frenchy-cover/visite-3d.webp"
+            alt="Visite 3D au défilement : la berline change de teinte et de cadrage à chaque étape de l’atelier."
+            width={960}
+            height={600}
+            unoptimized
+          />
+          <figcaption>La visite au défilement, capturée sur la démo du site.</figcaption>
+        </figure>
         <h2>Pages et parcours</h2>
         <p>
           Pages intérieures en mise en page éditoriale : grandes photos en tête

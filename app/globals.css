@@ -641,6 +641,21 @@ h3 {
   border-radius: 4px;
   padding: 1px 6px;
 }
+.project-shot {
+  margin: 34px 0 8px;
+}
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.project-shot figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
 .project-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
