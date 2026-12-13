@@ -31,7 +31,7 @@ export default function LegalPage() {
           </span>
         </h1>
         <p className="intro muted enter" style={delay(4)}>
-          Dernière mise à jour : novembre 2026.
+          Dernière mise à jour : décembre 2026.
         </p>
       </section>
 
@@ -50,12 +50,12 @@ export default function LegalPage() {
 
           <h2>Hébergement</h2>
           <p>
-            Vercel Inc.
+            OVH SAS
             <br />
-            440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis
+            2 rue Kellermann, 59100 Roubaix, France
             <br />
-            <a href="https://vercel.com" target="_blank" rel="noreferrer">
-              vercel.com
+            <a href="https://www.ovhcloud.com" target="_blank" rel="noreferrer">
+              ovhcloud.com
             </a>
           </p>
 
@@ -80,19 +80,12 @@ export default function LegalPage() {
           </p>
           <ul>
             <li>
-              <strong>Hébergement :</strong> comme tout hébergeur, Vercel
-              enregistre des journaux techniques (adresse IP, navigateur, page
-              consultée) nécessaires au fonctionnement et à la sécurité du site.
-              Ces données peuvent être traitées hors de l’Union européenne,
-              dans le cadre des garanties décrites dans la{" "}
-              <a
-                href="https://vercel.com/legal/privacy-notice"
-                target="_blank"
-                rel="noreferrer"
-              >
-                politique de confidentialité de Vercel
-              </a>
-              .
+              <strong>Journaux du serveur :</strong> le serveur qui héberge le
+              site enregistre des journaux techniques (adresse IP, navigateur,
+              page consultée), nécessaires à son fonctionnement et à sa
+              sécurité. Ils restent sur ce serveur, ne sont ni analysés à des
+              fins de mesure d’audience ni transmis à des tiers, et sont
+              effacés au bout de 14 jours.
             </li>
             <li>
               <strong>Prise de contact :</strong> si vous m’écrivez par e-mail,

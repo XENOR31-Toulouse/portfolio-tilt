@@ -1,0 +1,31 @@
+# Déploie le site sur le VPS (axelibanez.dev) à chaque push sur master.
+# La clé du secret VPS_DEPLOY_KEY ne peut que lancer le déploiement : le serveur
+# lui impose la commande (build puis redémarrage), sans shell ni redirection.
+name: Déploiement VPS
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Préparer la clé SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_DEPLOY_KEY }}" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          echo "159.173.154.127 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH0TlyuSEWvbF0aG5Vi16LjMSjtRvo/dSdy8yp2d+11N" > ~/.ssh/known_hosts
+
+      - name: Construire et redémarrer le site
+        run: ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes portfolio@159.173.154.127
+
+      - name: Vérifier que le site répond
+        run: curl -fsS -o /dev/null -w "%{http_code}\n" -H "Host: axelibanez.dev" http://159.173.154.127/
