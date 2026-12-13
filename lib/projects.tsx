@@ -10,6 +10,7 @@ import {
   Versions,
   Modules,
   Node,
+  ConsoleOverview,
 } from "@/components/SaasDiagrams";
 
 /**
@@ -526,44 +527,114 @@ export const projects: Project[] = [
     ),
   },
   {
+    // Outil pro : on décrit la console, jamais le produit supervisé ni ses clients.
     slug: "application-desktop-rust",
-    title: "Application desktop de supervision — Rust",
+    title: "Console native de supervision et de déploiement — Rust",
     date: "2026",
     category: "Infrastructure",
     featured: true,
     visual: "RUST",
     description:
-      "Application native de visualisation d’indicateurs et d’assistance aux opérations techniques.",
-    tags: ["Rust", "egui", "Desktop", "Monitoring"],
+      "Une application Windows en Rust qui surveille une flotte de VPS, diagnostique les services et déploie sans risque.",
+    tags: ["Rust", "egui", "SQLite", "SSH", "Docker", "PostgreSQL", "Flyway", "GitHub Actions"],
+    banner: <ConsoleOverview />,
+    stats: [
+      { value: "≈ 19 k", label: "lignes de Rust" },
+      { value: "117", label: "tests Rust, plus des scénarios de scripts" },
+      { value: "1", label: "seul .exe : ni navigateur, ni serveur local" },
+      { value: "30 s", label: "entre deux relevés de chaque VPS" },
+    ],
+    facts: [
+      { label: "Type", value: "Outil interne — projet professionnel" },
+      { label: "Mon rôle", value: "Conception et développement de l’application" },
+      { label: "Version", value: "0.15, livrée en exécutable portable" },
+    ],
+    confidential:
+      "Les serveurs, les clients et le produit supervisé ne sont pas présentés. Seules l’architecture et les pratiques sont détaillées.",
+    related: "interfaces-web-et-architecture",
     content: (
       <>
-        <h2>Application native</h2>
+        <h2>Un seul exécutable, rien à installer</h2>
         <p>
-          Création d’une interface graphique avec Rust et egui pour présenter
-          clairement des indicateurs et faciliter la consultation d’états
-          techniques.
+          Une application native Windows en Rust et egui : pas de navigateur, pas de serveur web local, pas de WebView ni de Docker sur le poste. Elle s’appuie sur OpenSSH et l’agent SSH de Windows ; les commandes Docker ne s’exécutent que sur les VPS. Les profils et l’historique restent dans le dossier de l’utilisateur : remplacer l’exe ne perd rien.
         </p>
-        <h2>Conception logicielle</h2>
-        <ul>
-          <li>
-            Architecture modulaire distinguant les composants d’interface,
-            le traitement des données et les opérations applicatives.
-          </li>
-          <li>
-            Gestion des tâches non bloquantes pour conserver une interface
-            fluide pendant les traitements.
-          </li>
-          <li>
-            Gestion des erreurs et restitution compréhensible des informations
-            dans l’interface.
-          </li>
-        </ul>
-        <h2>Qualité et distribution</h2>
+        <h2>Une interface qui ne se fige jamais</h2>
         <p>
-          Organisation du code, tests et processus de compilation
-          reproductible. Les mécanismes d’administration et les détails
-          d’exploitation ne sont pas décrits publiquement.
+          Les relevés partent dans des threads dédiés et reviennent par des canaux : le fil de l’interface ne touche ni au réseau, ni à la base. Une réponse tardive d’un autre serveur est ignorée, chaque résultat porte sa cible et son heure.
         </p>
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Collecte bornée</dt>
+            <dd>Un relevé toutes les 30 secondes par VPS, avec au plus 3 connexions simultanées et une file d’attente.</dd>
+          </div>
+          <div>
+            <dt>Historique SQLite</dt>
+            <dd>30 jours de mesures ; sur les longues périodes, les courbes gardent les maximums par intervalle.</dd>
+          </div>
+          <div>
+            <dt>Arrêt propre</dt>
+            <dd>Fermer l’application arrête le collecteur et les connexions SSH qu’il possède.</dd>
+          </div>
+          <div>
+            <dt>Sauvegarde de la configuration</dt>
+            <dd>Un fichier de profils illisible est signalé et laissé intact, avec une copie de secours.</dd>
+          </div>
+        </dl>
+        <h2>Diagnostiquer, puis dire quoi faire</h2>
+        <p>
+          Pour chaque installation, la console vérifie les conteneurs (en marche, en bonne santé, en erreur), la version réellement déployée lue dans les labels Docker, les sauvegardes et les certificats HTTPS servis par Caddy. Elle en déduit la prochaine action et la propose en un bouton.
+        </p>
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Versions vérifiées</dt>
+            <dd>Un git pull ne prouve rien : la console compare le code, l’image web déployée et l’image Java.</dd>
+          </div>
+          <div>
+            <dt>Certificats surveillés</dt>
+            <dd>Alerte à 21 jours de l’expiration, quand le renouvellement automatique aurait déjà dû passer.</dd>
+          </div>
+          <div>
+            <dt>Page « À faire »</dt>
+            <dd>Les actions de toute la flotte, la plus urgente en premier ; un VPS injoignable ne compte qu’une fois.</dd>
+          </div>
+          <div>
+            <dt>Assistants</dt>
+            <dd>Arrivée et départ d’une installation, étape par étape, avec retour à l’étape en cours.</dd>
+          </div>
+        </dl>
+        <h2>Des opérations risquées, mais encadrées</h2>
+        <p>
+          Déployer, migrer une base ou restaurer une sauvegarde passe par le même écran : ce qui va se passer, la coupure prévue, le retour arrière, puis un texte à retaper qui contient le nom du serveur visé.
+        </p>
+        <Pipeline
+          steps={[
+            ["Pré-vérification", "état réel du serveur", "version installée lue en base"],
+            ["Sauvegarde", "avant toute migration", "validée, sinon arrêt"],
+            ["Confirmation", "texte à retaper", "« MIGRER nom-du-serveur »"],
+            ["Déploiement", "migrations Flyway", "les anciennes ne bougent jamais"],
+          ]}
+        />
+        <h2>Testée comme un produit</h2>
+        <p>
+          La CI GitHub Actions vérifie tout à chaque PR, puis fabrique l’exécutable portable. Une version numérotée n’est préparée en brouillon que si tous les contrôles passent ; sa publication reste une décision humaine.
+        </p>
+        <Pipeline
+          steps={[
+            ["Formatage et Clippy", "Rust 2024", "dépendances verrouillées"],
+            ["Tests", "117 tests Rust", "rendu hors écran de chaque page"],
+            ["Scripts serveur", "commandes simulées", "scénarios de déploiement et de restauration"],
+            ["Exécutable", "build Windows", "auto-test, ZIP et SHA-256"],
+          ]}
+        />
+        <h2>Ce que ce projet démontre</h2>
+        <ol className="arch-skills">
+          <li><strong>Rust en production</strong>Une application native complète, de l’interface aux opérations.</li>
+          <li><strong>Concurrence maîtrisée</strong>Threads, canaux et collecte bornée, interface toujours fluide.</li>
+          <li><strong>Exploitation de SaaS</strong>Docker, Caddy, PostgreSQL et Flyway pilotés à distance par SSH.</li>
+          <li><strong>Sécurité des opérations</strong>Confirmations explicites, sauvegarde avant migration, rien d’automatique.</li>
+          <li><strong>UX d’outil métier</strong>Une prochaine action claire plutôt qu’un mur d’indicateurs.</li>
+          <li><strong>Livraison outillée</strong>CI, tests visuels, binaire vérifié et release en brouillon.</li>
+        </ol>
       </>
     ),
   },
@@ -578,8 +649,8 @@ export const projects: Project[] = [
     cover: "/images/projects/frequentiel/frequentiel.png",
     content: (
       <>
-        <h2 className="text-xl font-semibold text-white mt-8">Contexte</h2>
-        <p className="text-slate-200 leading-relaxed">
+        <h2>Contexte</h2>
+        <p>
           Outil interne de suivi de l’utilisation des services et du suivi du
           parcours client sur Octoplus. L’objectif était de centraliser les
           données clés pour faciliter la prise de décision.
@@ -589,10 +660,10 @@ export const projects: Project[] = [
           parcours typique d’un client ?
         </p>
 
-        <h2 className="text-xl font-semibold text-white mt-8">
+        <h2>
           Implémentation
         </h2>
-        <p className="text-slate-200 leading-relaxed">
+        <p>
           Développement d’un microservice avec Java SpringBoot pour
           l’agrégation des données. Utilisation d’ElasticSearch et Kibana pour
           la visualisation des données en temps réel. Déploiement via Docker
@@ -613,8 +684,8 @@ export const projects: Project[] = [
     cover: "/images/projects/frequentiel/frequentiel.png",
     content: (
       <>
-        <h2 className="text-xl font-semibold text-white mt-8">Contexte</h2>
-        <p className="text-slate-200 leading-relaxed">
+        <h2>Contexte</h2>
+        <p>
           Formation dispensée à l’équipe de testeurs de Frequentiel pour
           automatiser les tests end-to-end de leurs applications web.
           L’objectif était d’améliorer la couverture des tests et de réduire le
@@ -628,10 +699,10 @@ export const projects: Project[] = [
           soient compréhensibles par des non-développeurs.
         </p>
 
-        <h2 className="text-xl font-semibold text-white mt-8">
+        <h2>
           Fonctionnalités
         </h2>
-        <ul className="list-disc list-inside space-y-1 text-slate-200 leading-relaxed">
+        <ul>
           <li>Introduction à Cypress et à son écosystème.</li>
           <li>Création de tests end-to-end pour des scénarios courants.</li>
           <li>
@@ -644,37 +715,88 @@ export const projects: Project[] = [
 
   {
     slug: "site-vitrine-omena",
-    title: "Site Vitrine Omena",
-    date: "2025 — en cours",
-    description: "Refonte, formulaires, correctif.",
+    title: "Site vitrine Omena — refonte statique",
+    date: "2025 — 2026",
+    description: "Un WordPress remplacé par un site statique rapide, sans cookie, qui garde son référencement.",
     category: "Sites web",
-    tags: ["CMS", "Responsive", "Expérience utilisateur"],
+    tags: ["HTML", "CSS", "JavaScript", "Python", "SEO", "Accessibilité"],
     cover: "/images/projects/site-vitrine-omena/omena-cover-top.webp",
     coverFit: "cover",
-    links: [{ label: "Visiter", href: "https://omena.fr" }],
+    links: [{ label: "Visiter le site actuel", href: "https://omena.fr" }],
+    stats: [
+      { value: "11", label: "pages générées par un script de 60 lignes" },
+      { value: "0", label: "cookie ni traceur" },
+      { value: "43 Ko", label: "de CSS et JavaScript au total" },
+      { value: "11", label: "règles de redirection 301 des anciennes adresses" },
+    ],
+    facts: [
+      { label: "Pour", value: "Omena, services aux entreprises et aux particuliers, Toulouse" },
+      { label: "Mon rôle", value: "Maintenance du WordPress, puis refonte complète : design et intégration" },
+      { label: "Statut", value: "Refonte prête ; mise en ligne à venir" },
+    ],
     content: (
       <>
-        <h2 className="text-xl font-semibold text-white mt-8">Contexte</h2>
-        <p className="text-slate-200 leading-relaxed">
-          Refonte du site vitrine d’Omena pour améliorer la lisibilité. Le site
-          devait refléter les valeurs écoresponsables et locales de
-          l’entreprise tout en offrant une expérience fluide sur tous les
-          appareils.
+        <h2>D’un WordPress à un site statique</h2>
+        <p>
+          En 2025, j’ai d’abord maintenu le site WordPress d’Omena : lisibilité, formulaires et correctifs. La refonte de 2026 va plus loin : un site statique en HTML, CSS et un peu de JavaScript, sans CMS, sans extension à mettre à jour et sans base de données à protéger.
         </p>
-
-        <h2 className="text-xl font-semibold text-white mt-8">Objectifs</h2>
-        <ul className="list-disc list-inside space-y-1 text-slate-200 leading-relaxed">
-          <li>Clarifier le parcours (page d’accueil et pages services).</li>
-        </ul>
-
-        <h2 className="text-xl font-semibold text-white mt-8">
-          Implémentation
-        </h2>
-        <p className="text-slate-200 leading-relaxed">
-          Travail sur l’architecture éditoriale, les composants de mise en
-          page et le parcours de navigation. Améliorations de la lisibilité,
-          de l’accessibilité et des performances perçues sur différents
-          formats d’écran.
+        <h2>Un générateur minimal</h2>
+        <p>
+          Chaque page est écrite une fois, avec des blocs communs (en-tête, pied de page, devis, FAQ). Un script Python de 60 lignes assemble le tout, écrit le plan du site et le robots.txt. Rien à installer pour le servir : les fichiers partent tels quels sur l’hébergement Apache.
+        </p>
+        <Pipeline
+          steps={[
+            ["Sources", "pages et blocs communs", "écrits une seule fois"],
+            ["build.py", "Python, sans dépendance", "assemble, plan du site"],
+            ["Site statique", "HTML · CSS · JS", "prêt à envoyer"],
+            ["Hébergement", "Apache", "cache et redirections 301"],
+          ]}
+        />
+        <h2>Rapide et respectueux</h2>
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Images WebP</dt>
+            <dd>Chaque photo en 800 et 1600 px, le navigateur choisit la bonne taille.</dd>
+          </div>
+          <div>
+            <dt>Polices hébergées sur le site</dt>
+            <dd>Aucun appel à Google Fonts.</dd>
+          </div>
+          <div>
+            <dt>Aucun cookie</dt>
+            <dd>Ni traceur ni bandeau de consentement à afficher.</dd>
+          </div>
+          <div>
+            <dt>Animations sobres</dt>
+            <dd>Désactivées quand le visiteur demande moins de mouvement.</dd>
+          </div>
+        </dl>
+        <h2>Pensé pour obtenir des demandes de devis</h2>
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Devis par métier</dt>
+            <dd>Le formulaire s’ouvre sur le métier de la page visitée.</dd>
+          </div>
+          <div>
+            <dt>Barre d’action mobile</dt>
+            <dd>Appeler ou demander un devis reste à portée de pouce.</dd>
+          </div>
+          <div>
+            <dt>Anti-spam discret</dt>
+            <dd>Un champ piège pour les robots, sans captcha pour les visiteurs.</dd>
+          </div>
+          <div>
+            <dt>Erreurs honnêtes</dt>
+            <dd>Si l’envoi n’est pas branché, le formulaire le dit et donne le téléphone.</dd>
+          </div>
+        </dl>
+        <h2>Garder le référencement</h2>
+        <p>
+          Les anciennes adresses WordPress sont redirigées vers les nouvelles pages en 301 : les liens et les positions dans Google ne sont pas perdus. Le plan du site est régénéré à chaque build.
+        </p>
+        <h2>Méthode</h2>
+        <p>
+          Maquette de la refonte dans Figcraft, contrôle du design avec Hallmark, puis intégration page par page. Le README liste ce qui reste à faire avant la mise en ligne et les arguments à ajouter dès qu’on aura une source.
         </p>
       </>
     ),
@@ -692,23 +814,23 @@ export const projects: Project[] = [
     gallery: ["/images/projects/avocat/Domaines.webp", "/images/projects/avocat/Cabinet.webp",],
     content: (
       <>
-        <h2 className="text-xl font-semibold text-white mt-8">Contexte</h2>
-        <p className="text-slate-200 leading-relaxed">
+        <h2>Contexte</h2>
+        <p>
           Création d’un site vitrine pour un avocat. Le site devait refléter le
           professionnalisme et la crédibilité du cabinet tout en offrant une
           expérience utilisateur fluide.
         </p>
 
-        <h2 className="text-xl font-semibold text-white mt-8">Objectifs</h2>
-        <ul className="list-disc list-inside space-y-1 text-slate-200 leading-relaxed">
+        <h2>Objectifs</h2>
+        <ul>
           <li>Présenter les services juridiques offerts.</li>
           <li>Faciliter la prise de contact via un formulaire dédié.</li>
         </ul>
 
-        <h2 className="text-xl font-semibold text-white mt-8">
+        <h2>
           Implémentation
         </h2>
-        <p className="text-slate-200 leading-relaxed">
+        <p>
           Développement grâce à WordPress et Elementor Pro pour une
           personnalisation avancée. Intégration d’un formulaire de contact
           sécurisé avec validation et notifications par e-mail. Optimisation
@@ -729,8 +851,8 @@ export const projects: Project[] = [
     cover: "/images/projects/frequentiel/frequentiel.png",
     content: (
       <>
-        <h2 className="text-xl font-semibold text-white mt-8">Contexte</h2>
-        <p className="text-slate-200 leading-relaxed">
+        <h2>Contexte</h2>
+        <p>
           Développement d’une application web permettant aux équipes de suivre
           leurs tâches en temps réel. L’objectif était d’améliorer la
           productivité et la collaboration au sein des équipes, mais surtout de
@@ -738,19 +860,19 @@ export const projects: Project[] = [
           signale.
         </p>
 
-        <h2 className="text-xl font-semibold text-white mt-8">
+        <h2>
           Fonctionnalités
         </h2>
-        <ul className="list-disc list-inside space-y-1 text-slate-200 leading-relaxed">
+        <ul>
           <li>Tableau de bord interactif pour visualiser l’état des tâches.</li>
           <li>Mise à jour en temps réel via WebSocket.</li>
           <li>Gestion des utilisateurs et des rôles.</li>
         </ul>
 
-        <h2 className="text-xl font-semibold text-white mt-8">
+        <h2>
           Implémentation
         </h2>
-        <p className="text-slate-200 leading-relaxed">
+        <p>
           Backend développé avec Java SpringBoot pour gérer la logique métier et
           les API REST. Frontend réalisé avec Angular pour une interface
           utilisateur réactive. Utilisation de WebSocket pour les mises à jour
@@ -793,38 +915,92 @@ export const projects: Project[] = [
   // projet de site web portfolio (se que vous y etes actuellement)
   {
     slug: "portfolio-personnel",
-    title: "Portfolio Personnel",
-    date: "2025",
-    description: "Site web portfolio personnel développé avec Next.js et Tailwind CSS.",
+    title: "Ce portfolio — de la maquette au code",
+    date: "2025 — 2026",
+    description: "Conçu dans Figcraft, développé en Next.js 16 : chaque refonte part d’une maquette validée.",
     category: "Sites web",
-    tags: ["Next.js", "Tailwind CSS", "TypeScript", "Vercel"],
-    // cover: "/images/projects/portfolio/personal-portfolio.png",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Accessibilité", "Vercel"],
+    stats: [
+      { value: "10", label: "planches Figcraft avant le code" },
+      { value: "13", label: "projets, dont 4 schémas en React" },
+      { value: "0", label: "bibliothèque d’interface" },
+      { value: "74", label: "commits" },
+    ],
+    facts: [
+      { label: "Type", value: "Projet personnel" },
+      { label: "Mon rôle", value: "Design, contenu et développement" },
+    ],
     content: (
       <>
-        <h2 className="text-xl font-semibold text-white mt-8">Contexte</h2>
-        <p className="text-slate-200 leading-relaxed">
-          Création d’un site web portfolio pour présenter mes compétences,
-          expériences et projets. L’objectif était de créer une plateforme
-          professionnelle et attrayante pour attirer des employeurs potentiels
-          et des clients.
+        <h2>La maquette d’abord</h2>
+        <p>
+          Chaque évolution du site commence par une planche Figcraft : un audit de l’existant, une proposition, puis la maquette des pages, desktop et mobile. Le code ne démarre qu’une fois la proposition validée, et le résultat est vérifié dans le navigateur avant d’être poussé.
         </p>
-
-        <h2 className="text-xl font-semibold text-white mt-8">
-          Fonctionnalités
-        </h2>
-        <ul className="list-disc list-inside space-y-1 text-slate-200 leading-relaxed">
-          <li>Présentation claire de mes compétences et expériences.</li>
-          <li>Section dédiée aux projets avec descriptions détaillées.</li>
-        </ul>
-
-        <h2 className="text-xl font-semibold text-white mt-8">
-          Implémentation
-        </h2>
-        <p className="text-slate-200 leading-relaxed">
-          Développement avec Next.js pour une performance optimale et une
-          expérience utilisateur fluide. Utilisation de Tailwind CSS pour un
-          design moderne et réactif.
-        </p>
+        <Pipeline
+          steps={[
+            ["Audit", "captures et constats", "ce qui freine le visiteur"],
+            ["Maquette", "Figcraft", "desktop et mobile"],
+            ["Code", "Next.js 16", "composants sur mesure"],
+            ["Vérification", "navigateur", "desktop, mobile, types, lint"],
+          ]}
+        />
+        <h2>Une stack actuelle, sans superflu</h2>
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Next.js 16 et React 19</dt>
+            <dd>Pages statiques, transitions entre une carte et sa fiche grâce aux View Transitions.</dd>
+          </div>
+          <div>
+            <dt>Tailwind 4 et CSS sur mesure</dt>
+            <dd>Une palette et des composants maison, aucune bibliothèque d’interface.</dd>
+          </div>
+          <div>
+            <dt>Données typées</dt>
+            <dd>Tous les projets dans un seul fichier TypeScript ; les compteurs de compétences sont calculés à partir des tags.</dd>
+          </div>
+          <div>
+            <dt>Schémas en React</dt>
+            <dd>Les schémas d’architecture des fiches sont du HTML et du SVG, pas des images.</dd>
+          </div>
+        </dl>
+        <h2>Une expérience pensée pour un recruteur</h2>
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Contact sans friction</dt>
+            <dd>L’email se copie en un clic, avec repli vers la messagerie.</dd>
+          </div>
+          <div>
+            <dt>Filtres partageables</dt>
+            <dd>Catégorie et compétence dans l’URL : un lien ouvre la liste déjà filtrée, et le retour depuis une fiche la retrouve.</dd>
+          </div>
+          <div>
+            <dt>Mobile allégé</dt>
+            <dd>Parcours en accordéon, barre d’action qui s’efface au bon moment.</dd>
+          </div>
+          <div>
+            <dt>Projets confidentiels</dt>
+            <dd>Les projets professionnels sont expliqués par leur architecture, sans exposer le métier des clients.</dd>
+          </div>
+        </dl>
+        <h2>Accessible par défaut</h2>
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Navigation au clavier</dt>
+            <dd>Lien d’évitement, menu qui se ferme avec Échap et rend le focus.</dd>
+          </div>
+          <div>
+            <dt>Repères</dt>
+            <dd>La section visible et la page en cours sont signalées aux lecteurs d’écran.</dd>
+          </div>
+          <div>
+            <dt>Moins de mouvement</dt>
+            <dd>Les animations se coupent quand le système le demande.</dd>
+          </div>
+          <div>
+            <dt>Contrastes</dt>
+            <dd>Revus sur le thème sombre, états de survol compris.</dd>
+          </div>
+        </dl>
       </>
     ),
   },

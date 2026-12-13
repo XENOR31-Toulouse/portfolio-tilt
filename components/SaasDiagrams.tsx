@@ -308,3 +308,39 @@ export function Modules() {
     </div>
   );
 }
+
+/** Console native : interface egui, collecteur en tâche de fond, VPS joints en SSH. */
+export function ConsoleOverview() {
+  return (
+    <figure className="arch-overview" aria-label="Architecture : une application Windows en Rust, dont l’interface egui reste fluide pendant qu’un collecteur interroge les VPS en SSH et range l’historique dans SQLite">
+      <figcaption>
+        <span>Vue d’ensemble</span>
+        <small>schéma simplifié</small>
+      </figcaption>
+      <div className="arch-flow">
+        <div className="arch-clients">
+          <Node title="Interface egui" sub="fil de l’interface" items={["jamais bloquée par le réseau", "courbes et alertes"]} />
+          <Node title="Historique" sub="SQLite embarqué" items={["30 jours de relevés", "lu hors du fil d’interface"]} />
+        </div>
+        <Link label="threads · canaux" />
+        <Node
+          accent
+          title="Collecteur & opérations"
+          sub="Rust · un seul .exe"
+          items={["relevé toutes les 30 s", "3 connexions au plus", "déploiements confirmés"]}
+        />
+        <Link label="OpenSSH Windows" />
+        <div className="arch-server">
+          <p className="arch-server-label">
+            <b>VPS</b> plusieurs serveurs, plusieurs installations
+          </p>
+          <div className="arch-stack">
+            <Node title="Conteneurs" sub="Docker Compose" items={["santé et versions déployées"]} />
+            <Node title="HTTPS" sub="Caddy" items={["certificats surveillés"]} />
+            <Node title="Données" sub="PostgreSQL" items={["sauvegardes et migrations"]} />
+          </div>
+        </div>
+      </div>
+    </figure>
+  );
+}

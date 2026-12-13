@@ -3166,3 +3166,17 @@ button.nav-contact {
     width: 100%;
   }
 }
+.arch-stack {
+  display: grid;
+  gap: 10px;
+  width: 230px;
+}
+.arch-flow > .arch-node.is-accent {
+  width: 230px;
+}
+@media (max-width: 1000px) {
+  .arch-stack,
+  .arch-flow > .arch-node.is-accent {
+    width: auto;
+  }
+}
