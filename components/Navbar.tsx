@@ -4,10 +4,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import CopyEmail from "./CopyEmail";
 
+// Projets ouvre la page dédiée ; Parcours et Compétences sont des sections de l'accueil
 const sections = [
-  { id: "projets", label: "Projets" },
-  { id: "parcours", label: "Parcours" },
-  { id: "competences", label: "Compétences" },
+  { id: "projets", label: "Projets", href: "/projects" },
+  { id: "parcours", label: "Parcours", href: "/#parcours" },
+  { id: "competences", label: "Compétences", href: "/#competences" },
 ];
 
 export default function Navbar() {
@@ -71,7 +72,7 @@ export default function Navbar() {
           {sections.map((s) => (
             <Link
               key={s.id}
-              href={`/#${s.id}`}
+              href={s.href}
               aria-current={
                 home && active === s.id
                   ? "location"

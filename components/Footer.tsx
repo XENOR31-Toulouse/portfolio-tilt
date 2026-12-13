@@ -8,7 +8,8 @@ export default function Footer() {
       </Link>
       <span>© {new Date().getFullYear()} Axel Ibanez</span>
       <div>
-        <Link href="/cv">CV ↗</Link>
+        <Link href="/projects">Projets</Link>
+        <Link href="/cv">CV</Link>
         <a href={profile.links.github} target="_blank" rel="noreferrer">
           GitHub ↗
         </a>

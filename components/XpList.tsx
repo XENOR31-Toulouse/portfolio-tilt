@@ -19,9 +19,13 @@ export default function XpList({ experience }: { experience: readonly Experience
 
   useEffect(() => {
     if (!window.matchMedia(mobile).matches) return;
-    list.current
-      ?.querySelectorAll("details")
-      .forEach((d, i) => i > 0 && d.removeAttribute("open"));
+    const el = list.current;
+    el?.querySelectorAll("details").forEach((d, i) => i > 0 && d.removeAttribute("open"));
+    // Le repli raccourcit la page : une ancre située plus bas (#competences, #contact) serait dépassée
+    const target = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (el && target && el.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      requestAnimationFrame(() => target.scrollIntoView());
+    }
   }, []);
 
   return (

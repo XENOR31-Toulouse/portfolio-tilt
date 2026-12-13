@@ -8,6 +8,7 @@ import { delay, stagger } from "@/lib/motion";
 import Tilt from "@/components/Tilt";
 import Scramble from "@/components/Scramble";
 import HeroGlow from "@/components/HeroGlow";
+import BackToProjects from "@/components/BackToProjects";
 
 function getProjectBySlug(slug: string) {
   return projects.find((p) => p.slug === slug);
@@ -54,9 +55,7 @@ export default async function ProjectPage({
     <main id="main-content" className="project-detail">
       <section className="shell project-hero hero-stage">
         <HeroGlow />
-        <Link className="back-link enter" href="/projects" style={delay(0)}>
-          ← Tous les projets
-        </Link>
+        <BackToProjects className="back-link enter" style={delay(0)} />
         <p className="eyebrow enter" style={delay(1)}>
           <Scramble
             text={`${String(index + 1).padStart(2, "0")} / ${project.category ?? project.tags[0]}${date ? ` / ${date}` : ""}`}

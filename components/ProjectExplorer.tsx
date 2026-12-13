@@ -1,9 +1,10 @@
 "use client";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import ProjectCard from "./ProjectCard";
 import type { Project } from "@/lib/projects";
 import { delay } from "@/lib/motion";
+import { LIST_KEY } from "./BackToProjects";
 const categories = [
   "Tous",
   "Applications",
@@ -39,6 +40,11 @@ export default function ProjectExplorer({ projects }: { projects: Projects }) {
 function FromUrl({ projects }: { projects: Projects }) {
   const q = useSearchParams();
   const cat = q.get("cat");
+  // Mémorise les filtres pour que « ← Tous les projets » y ramène
+  const query = q.toString();
+  useEffect(() => {
+    sessionStorage.setItem(LIST_KEY, query ? `?${query}` : "");
+  }, [query]);
   return (
     <Explorer
       projects={projects}
