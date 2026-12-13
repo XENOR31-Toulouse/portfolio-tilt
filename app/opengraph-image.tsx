@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { projects } from "@/lib/projects";
+import { experienceYears, profile } from "@/lib/profile";
 import { Asterisk, C, OgFrame, Pill, Scribble, ogFonts, ogSize } from "@/lib/og";
 
 export const alt = "Axel Ibanez — Développeur Full Stack. Des idées. Du code. Du concret.";
@@ -10,9 +11,9 @@ const line = { fontSize: 96, fontWeight: 700, lineHeight: 1, letterSpacing: -4 }
 
 export default async function Image() {
   const stats = [
-    { value: `${new Date().getFullYear() - 2022} ans`, label: "d’expérience" },
+    { value: `${experienceYears} ans`, label: "d’expérience" },
     { value: String(projects.length), label: "projets" },
-    { value: "BAC+5", label: "MBA Full Stack" },
+    { value: profile.degree.level, label: profile.degree.short },
   ];
   return new ImageResponse(
     (

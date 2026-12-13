@@ -14,18 +14,11 @@ import { JsonLd, homeJsonLd } from "@/lib/jsonld";
 import { projectCount, skillTag } from "@/lib/skills";
 
 export const metadata = { alternates: { canonical: "/" } };
-const stack = [
-  "Java / Spring Boot",
-  "React & Angular",
-  "PostgreSQL",
-  "Docker / CI-CD",
-  "Rust & automatisation",
-];
 const years = experienceYears;
 const stats = [
   { value: `${years} ans`, label: "d’expérience full stack" },
   { value: String(projects.length), label: "projets à explorer", href: "/projects" },
-  { value: "BAC+5", label: "MBA Développeur Full Stack" },
+  { value: profile.degree.level, label: profile.degree.label },
 ];
 export default function Home() {
   return (
@@ -47,8 +40,8 @@ export default function Home() {
                 <strong className="hero-name">Axel Ibanez</strong>
                 <p className="hero-status">
                   <span className="status-dot" aria-hidden="true" />
-                  Ouvert aux opportunités · Toulouse
-                  <span className="hero-status-extra"> · actuellement chez Omena</span>
+                  {profile.status} · Toulouse
+                  <span className="hero-status-extra"> · actuellement chez {profile.company}</span>
                 </p>
               </div>
             </div>
@@ -65,8 +58,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="intro muted enter" style={delay(5)}>
-              Développeur full stack Java / Spring et React / Angular, {years}{" "}
-              ans d’expérience. Je conçois des applications web et des outils
+              {profile.headline}, {years} ans d’expérience. Je conçois des applications web et des outils
               logiciels maintenables, de l’API à l’interface.
             </p>
             <div className="actions enter" style={delay(6)}>
@@ -124,7 +116,7 @@ export default function Home() {
           <div className="marquee">
             <ul className="marquee-track">
               {[0, 1, 2, 3].flatMap((copy) =>
-                stack.map((s) => (
+                profile.stack.map((s) => (
                   <li key={`${copy}-${s}`} aria-hidden={copy > 0 || undefined}>
                     {s}
                   </li>

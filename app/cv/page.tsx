@@ -18,7 +18,7 @@ import CvMobileBar from "@/components/CvMobileBar";
 export const metadata: Metadata = {
   title: "CV — Axel Ibanez | Développeur Full Stack",
   description:
-    "Parcours, compétences et réalisations techniques d’Axel Ibanez, développeur Full Stack chez Omena à Toulouse. CV disponible en PDF.",
+    `Parcours, compétences et réalisations techniques d’Axel Ibanez, développeur Full Stack chez ${profile.company} à Toulouse. CV disponible en PDF.`,
   alternates: { canonical: "/cv" },
 };
 
@@ -53,8 +53,8 @@ export default function CvPage() {
             </span>
           </h1>
           <p className="intro muted enter" style={delay(4)}>
-            Développeur full stack Java / Spring et React / Angular, {experienceYears} ans
-            d’expérience. En poste chez Omena à Toulouse, je conçois des applications web et des
+            {profile.headline}, {experienceYears} ans d’expérience. En poste chez{" "}
+            {profile.company} à Toulouse, je conçois des applications web et des
             outils logiciels, de l’interface au déploiement.
           </p>
           <div className="actions enter" style={delay(5)}>
@@ -88,7 +88,7 @@ export default function CvPage() {
             </div>
             <p className="cv-status">
               <span className="status-dot" aria-hidden="true" />
-              En poste chez Omena · ouvert aux opportunités
+              En poste chez {profile.company} · {profile.status.toLowerCase()}
             </p>
             <dl className="cv-figures">
               <div>
@@ -100,8 +100,8 @@ export default function CvPage() {
                 <dd>{projects.length}</dd>
               </div>
               <div>
-                <dt>MBA full stack</dt>
-                <dd>BAC+5</dd>
+                <dt>{profile.degree.short}</dt>
+                <dd>{profile.degree.level}</dd>
               </div>
             </dl>
             <div className="cv-contact-links">

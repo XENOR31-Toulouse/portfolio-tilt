@@ -5,6 +5,13 @@ export const profile = {
   name: "Axel Ibanez",
   title: "Développeur Full Stack",
   location: "Toulouse (Compans Caffarelli)",
+  // Statut et accroche : affichés sur l'accueil, le CV et dans les données pour Google
+  company: "Omena", // employeur actuel
+  status: "Ouvert aux opportunités",
+  headline: "Développeur full stack Java / Spring et React / Angular",
+  degree: { level: "BAC+5", label: "MBA Développeur Full Stack", short: "MBA full stack" },
+  // Bandeau défilant de l'accueil (« Mon terrain de jeu »)
+  stack: ["Java / Spring Boot", "React & Angular", "PostgreSQL", "Docker / CI-CD", "Rust & automatisation"],
   about:
     "Je conçois et fais évoluer des applications web et des outils logiciels, de l’interface jusqu’au déploiement, avec une attention particulière à la maintenabilité, à la qualité du code et à l’expérience utilisateur. Développeur full stack chez Omena depuis 2025, je mène aussi des projets indépendants : plateforme web, sites vitrines, visite 3D.",
   contact: {

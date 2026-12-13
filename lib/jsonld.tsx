@@ -21,7 +21,7 @@ export const homeJsonLd = {
       jobTitle: profile.title,
       image: `${siteUrl}/images/profile.webp`,
       address: { "@type": "PostalAddress", addressLocality: "Toulouse", addressCountry: "FR" },
-      worksFor: { "@type": "Organization", name: "Omena" },
+      worksFor: { "@type": "Organization", name: profile.company },
       alumniOf: { "@type": "EducationalOrganization", name: "MyDigitalSchool" },
       knowsAbout: ["Java", "Spring Boot", "React", "Angular", "TypeScript", "Next.js", "PostgreSQL", "Docker", "Kafka", "Rust"],
       sameAs: [profile.links.linkedin, profile.links.github],
