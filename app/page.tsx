@@ -27,8 +27,11 @@ const stats = [
   { value: "BAC+5", label: "MBA Développeur Full Stack" },
 ];
 // Nombre de projets qui utilisent chaque compétence (tags de lib/projects)
+// Compétence → étiquette des fiches projet, quand les noms diffèrent
+const skillTag = (skill: string) =>
+  ({ "HTML / CSS": "HTML", "API REST": "API" } as Record<string, string>)[skill] ?? skill;
 const projectCount = (skill: string) =>
-  projects.filter((p) => p.tags.includes(skill)).length;
+  projects.filter((p) => p.tags.includes(skillTag(skill))).length;
 export default function Home() {
   return (
     <main id="main-content">
@@ -192,7 +195,7 @@ export default function Home() {
                   {g.items.map((s) => {
                     const n = projectCount(s);
                     return n ? (
-                      <Link key={s} href={`/projects?tag=${encodeURIComponent(s)}`}>
+                      <Link key={s} href={`/projects?tag=${encodeURIComponent(skillTag(s))}`}>
                         {s}
                         <small>
                           {n} projet{n > 1 ? "s" : ""} →

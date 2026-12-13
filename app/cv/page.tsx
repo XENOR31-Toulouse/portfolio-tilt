@@ -17,12 +17,8 @@ export const metadata: Metadata = {
 
 const cvPdf = "/cv/Axel_Ibanez_CV.pdf";
 
-const expertise = [
-  { label: "Front-end", skills: ["React", "Angular", "Next.js", "TypeScript"] },
-  { label: "Back-end", skills: ["Java", "Spring Boot", "API REST", "Architecture hexagonale"] },
-  { label: "Data & infrastructure", skills: ["PostgreSQL", "Flyway", "Docker", "GitHub Actions"] },
-  { label: "Automatisation & outils", skills: ["Rust", "Workflows", "Linux", "Git"] },
-];
+// Mêmes familles de compétences que la page d'accueil
+const expertise = profile.skills.groups;
 
 const featuredProjects = projects.filter((project) => project.featured);
 
@@ -130,8 +126,8 @@ export default function CvPage() {
               <h2 id="cv-projects-title">La technique <em className="scribble">en action.</em></h2>
             </div>
             <p className="muted cv-section-intro" data-reveal>
-              Une sélection de réalisations professionnelles présentées par leur
-              architecture et leur stack, sans exposer leur finalité métier.
+              Une sélection de projets, en entreprise et en indépendant, présentés
+              par leur architecture et leur stack.
             </p>
             <div className="cv-project-list">
               {featuredProjects.map((project, index) => (
@@ -164,7 +160,7 @@ export default function CvPage() {
               <div className="cv-skill-group" key={group.label}>
                 <h3>{group.label}</h3>
                 <div className="cv-skill-tags">
-                  {group.skills.map((skill) => <span key={skill}>{skill}</span>)}
+                  {group.items.map((skill) => <span key={skill}>{skill}</span>)}
                 </div>
               </div>
             ))}
