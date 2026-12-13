@@ -20,6 +20,9 @@
   --accent-600: #8053ca;
   --accent-700: #6d4fb0;
   --on-accent: #181021;
+  /* 3e couleur : le jaune marque ce qu'il faut retenir (chiffres, mot clé, signal). Jamais sur un bouton ni sur du violet. */
+  --yellow: #ffe08a;
+  --scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 7.5C25 3.5 60 2 99 5' fill='none' stroke='%23ffe08a' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
   --line-strong: #6e597e;
   --shadow: #00000055;
   --asterisk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07'/%3E%3C/svg%3E");
@@ -68,8 +71,8 @@ button:focus-visible {
   outline-offset: 6px;
 }
 ::selection {
-  background: var(--accent-600);
-  color: var(--ink);
+  background: var(--yellow);
+  color: var(--on-accent);
 }
 .shell {
   width: min(1200px, calc(100% - 96px));
@@ -255,7 +258,7 @@ h3 {
   bottom: -22px;
   left: -24px;
   right: 24px;
-  background: var(--accent);
+  background: var(--yellow);
   color: var(--on-accent);
   padding: 24px 30px;
   border-radius: 7px;
@@ -1423,7 +1426,7 @@ h3 {
   width: 10px;
   height: 10px;
   margin-inline: 34px;
-  background: var(--accent);
+  background: var(--yellow);
   -webkit-mask: var(--asterisk) center / contain no-repeat;
   mask: var(--asterisk) center / contain no-repeat;
 }
@@ -1628,7 +1631,7 @@ h3 {
   width: 34px;
   height: 34px;
   margin: -17px 0 0 -17px;
-  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--yellow) 70%, transparent);
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
@@ -1642,7 +1645,7 @@ h3 {
 }
 .cursor-ring.is-hover {
   scale: 1.6;
-  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  background-color: color-mix(in srgb, var(--yellow) 12%, transparent);
 }
 .cursor-dot {
   position: fixed;
@@ -1653,7 +1656,7 @@ h3 {
   height: 6px;
   margin: -3px 0 0 -3px;
   border-radius: 3px;
-  background: var(--accent);
+  background: var(--yellow);
   box-shadow: 0 0 0 1.5px var(--bg);
   pointer-events: none;
   opacity: 0;
@@ -1839,8 +1842,8 @@ html.custom-cursor :is(input, textarea, select, [contenteditable]) {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #6ee7a8;
-  box-shadow: 0 0 0 4px color-mix(in srgb, #6ee7a8 18%, transparent);
+  background: var(--yellow);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--yellow) 18%, transparent);
 }
 .hero-stats {
   display: flex;
@@ -1859,6 +1862,7 @@ html.custom-cursor :is(input, textarea, select, [contenteditable]) {
 }
 .hero-stats dd {
   margin: 0;
+  color: var(--yellow);
   font-family: var(--font-display), var(--font-body), sans-serif;
   font-size: 32px;
   font-weight: 600;
@@ -2658,6 +2662,7 @@ button.nav-contact {
 }
 .project-stats dd {
   margin: 0;
+  color: var(--yellow);
   font-family: var(--font-display), var(--font-body), sans-serif;
   font-size: 38px;
   font-weight: 700;
@@ -4331,5 +4336,39 @@ button.nav-contact {
   .row-cat,
   .row-period {
     font-size: 11px;
+  }
+}
+
+/* ===== Jaune : numéros de section et mot souligné à la main ===== */
+.eyebrow-num {
+  color: var(--yellow);
+}
+.scribble {
+  padding-bottom: 0.12em;
+  background: var(--scribble) left bottom / 100% 0.2em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Le titre du hero masque ce qui dépasse de sa ligne : le trait remonte sous la ligne de base. */
+.hero-line .scribble {
+  background-position: left 84%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scribble {
+    animation: scribble 0.8s var(--ease-out) both;
+  }
+  .hero-line .scribble {
+    animation-delay: 1.4s;
+  }
+  @supports (animation-timeline: view()) {
+    h2 .scribble {
+      animation-timeline: view();
+      animation-range: entry 60% cover 40%;
+    }
+  }
+}
+@keyframes scribble {
+  from {
+    background-size: 0 0.2em;
   }
 }

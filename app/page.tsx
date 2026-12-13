@@ -57,7 +57,9 @@ export default function Home() {
                 </span>
               ))}
               <span className="hero-line">
-                <em style={delay(3)}>Du concret.</em>
+                <em style={delay(3)}>
+                  Du <span className="scribble">concret.</span>
+                </em>
               </span>
             </h1>
             <p className="intro muted enter" style={delay(5)}>
@@ -133,11 +135,11 @@ export default function Home() {
       <section id="projets" className="shell section">
         <div className="section-heading" data-reveal="title">
           <div>
-            <p className="eyebrow"><Scramble text="01 / PROJETS SÉLECTIONNÉS" /></p>
+            <p className="eyebrow"><span className="eyebrow-num">01 /</span> <Scramble text="PROJETS SÉLECTIONNÉS" /></p>
             <h2>
               Du code, mais surtout
               <br />
-              <em>des solutions.</em>
+              <em className="scribble">des solutions.</em>
             </h2>
           </div>
           <Link className="text-link" href="/projects">
@@ -152,13 +154,13 @@ export default function Home() {
       </section>
       <section id="parcours" className="shell section journey">
         <div className="journey-intro" data-reveal="title">
-          <p className="eyebrow"><Scramble text="02 / PARCOURS" /></p>
+          <p className="eyebrow"><span className="eyebrow-num">02 /</span> <Scramble text="PARCOURS" /></p>
           <h2>
             Apprendre.
             <br />
             Construire.
             <br />
-            <em>Évoluer.</em>
+            <em className="scribble">Évoluer.</em>
           </h2>
           <p className="intro muted">{profile.about}</p>
           <Link className="button" href="/cv">
@@ -170,9 +172,9 @@ export default function Home() {
       <section id="competences" className="section skills-section">
         <div className="shell">
           <div data-reveal="title">
-            <p className="eyebrow"><Scramble text="03 / COMPÉTENCES & CURIOSITÉ" /></p>
+            <p className="eyebrow"><span className="eyebrow-num">03 /</span> <Scramble text="COMPÉTENCES & CURIOSITÉ" /></p>
             <h2>
-              Une vision <em>full stack.</em>
+              Une vision <em className="scribble">full stack.</em>
             </h2>
           </div>
           <div className="skill-grid">
@@ -221,11 +223,13 @@ export default function Home() {
       <section id="contact" className="shell contact-section">
         <div className="contact-card">
           <div data-reveal="title">
-            <p className="eyebrow"><Scramble text="04 / ET SI ON ÉCHANGEAIT ?" /></p>
+            <p className="eyebrow"><span className="eyebrow-num">04 /</span> <Scramble text="ET SI ON ÉCHANGEAIT ?" /></p>
             <h2>
               Votre prochain projet
               <br />
-              <em>commence ici.</em>
+              <em>
+                commence <span className="scribble">ici.</span>
+              </em>
             </h2>
           </div>
           <a className="contact-email" href={`mailto:${profile.contact.email}`}>
