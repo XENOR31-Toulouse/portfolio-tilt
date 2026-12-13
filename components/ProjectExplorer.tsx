@@ -82,9 +82,12 @@ function FromUrl({ projects }: { projects: Projects }) {
 
 function Explorer({ projects, filters: f }: { projects: Projects; filters: Filters }) {
   const sheet = useRef<HTMLDialogElement>(null);
+  // Au chargement, la grille entre avec le reste de la page ; ensuite, chaque filtre la rejoue
+  const [touched, setTouched] = useState(false);
 
   // replaceState met à jour useSearchParams sans recharger la page
   const update = (patch: Partial<Filters>) => {
+    setTouched(true);
     const n = { ...f, ...patch };
     const q = new URLSearchParams();
     if (n.cat !== "Tous") q.set("cat", n.cat);
@@ -139,7 +142,7 @@ function Explorer({ projects, filters: f }: { projects: Projects; filters: Filte
 
   return (
     <>
-      <div className="explorer-bar enter" style={delay(5)}>
+      <div className="explorer-bar enter" style={delay(4)}>
         <div className="filters" role="group" aria-label="Filtrer par catégorie">
           {catButtons}
         </div>
@@ -159,7 +162,7 @@ function Explorer({ projects, filters: f }: { projects: Projects; filters: Filte
       </div>
 
       {featured.length > 0 && (
-        <section className="featured-block" aria-labelledby="a-la-une">
+        <section className="featured-block enter" style={delay(5)} aria-labelledby="a-la-une">
           <div className="block-head">
             <div>
               <p className="eyebrow">À la une</p>
@@ -174,7 +177,7 @@ function Explorer({ projects, filters: f }: { projects: Projects; filters: Filte
         </section>
       )}
 
-      <div className="block-head">
+      <div className={`block-head${touched ? "" : " enter"}`} style={delay(6)}>
         {featured.length > 0 ? (
           <div>
             <p className="eyebrow">Tous les projets</p>
@@ -237,7 +240,8 @@ function Explorer({ projects, filters: f }: { projects: Projects; filters: Filte
           <span>Stack</span>
           <span>Période</span>
         </div>
-        <ul key={`${f.cat}-${f.tag}-${f.org}-${f.sort}`} className="project-list swap">
+        <ul key={`${f.cat}-${f.tag}-${f.org}-${f.sort}`} className={`project-list ${touched ? "swap" : "enter"}`}
+          style={delay(6)}>
           {visible.map((p) => (
             <ProjectRow key={p.slug} project={p} />
           ))}
@@ -246,7 +250,8 @@ function Explorer({ projects, filters: f }: { projects: Projects; filters: Filte
       ) : (
         <div
           key={`${f.cat}-${f.tag}-${f.org}-${f.sort}`}
-          className="project-grid is-compact explorer swap"
+          className={`project-grid is-compact explorer ${touched ? "swap" : "enter"}`}
+          style={delay(6)}
         >
           {rest.map((p) => (
             <ProjectCard key={p.slug} project={p} index={projects.indexOf(p)} variant="compact" />

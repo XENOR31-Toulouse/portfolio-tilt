@@ -3540,9 +3540,9 @@ button.nav-contact {
   color: var(--muted);
 }
 
-/* Barre collante, fond pleine largeur (ombre + clip-path, sans débordement horizontal) */
+/* Barre collante, fond pleine largeur via ::before (html coupe le débordement horizontal).
+   Pas de clip-path : il couperait le menu Entreprise qui déborde sous la barre. */
 .explorer-bar {
-  --bar-bg: color-mix(in srgb, var(--bg) 94%, transparent);
   position: sticky;
   top: 64px;
   z-index: 30;
@@ -3552,24 +3552,14 @@ button.nav-contact {
   gap: 16px;
   margin-top: 36px;
   padding-block: 14px;
-  background: var(--bar-bg);
-  box-shadow: 0 0 0 100vmax var(--bar-bg);
-  clip-path: inset(0 -100vmax);
-}
-.explorer-bar::before,
-.explorer-bar::after {
-  content: "";
-  position: absolute;
-  left: -100vmax;
-  right: -100vmax;
-  height: 1px;
-  background: var(--line);
 }
 .explorer-bar::before {
-  top: 0;
-}
-.explorer-bar::after {
-  bottom: 0;
+  content: "";
+  position: absolute;
+  inset: 0 -100vmax;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  border-block: 1px solid var(--line);
 }
 .explorer-bar .filters {
   flex: 1;
@@ -3903,6 +3893,10 @@ button.nav-contact {
 }
 
 /* À la une : une grande carte, deux petites */
+/* Visibles dès l'arrivée : elles entrent avec le bloc, pas au défilement */
+.featured-bento .project-card {
+  animation: none;
+}
 .featured-bento {
   display: grid;
   grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
@@ -4014,7 +4008,6 @@ button.nav-contact {
 .project-row {
   padding-block: 14px;
   border-bottom: 1px solid var(--line);
-  border-radius: 12px;
   transition: background 0.2s;
 }
 .project-row:hover,
