@@ -89,11 +89,11 @@ export default function NotFound() {
                 </span>
                 <span className="nf-arrow" aria-hidden="true">→</span>
               </Link>
-              <Link className="nf-link" href="/#contact">
+              <Link className="nf-link" href="/contact">
                 <span className="nf-logo nf-icon" aria-hidden="true">↗</span>
                 <span className="nf-text">
                   <strong>Me contacter</strong>
-                  <span>Email et LinkedIn</span>
+                  <span>Formulaire, email ou LinkedIn</span>
                 </span>
                 <span className="nf-arrow" aria-hidden="true">→</span>
               </Link>

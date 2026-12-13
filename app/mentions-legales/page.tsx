@@ -25,7 +25,7 @@ const sections = [
 const brief = [
   { title: "Aucun cookie", text: "Rien n’est déposé sur votre appareil." },
   { title: "Aucune mesure d’audience", text: "Ni statistiques, ni publicité." },
-  { title: "Aucun formulaire", text: "Le contact passe par votre messagerie." },
+  { title: "Un formulaire sans traceur", text: "Votre message m’arrive par email, rien n’est stocké sur le site." },
   { title: "Journaux effacés à 14 jours", text: "Ceux du serveur, pour la sécurité." },
 ];
 
@@ -145,7 +145,7 @@ export default function LegalPage() {
             <Heading num="04">Données personnelles</Heading>
             <p>
               Ce site ne dépose aucun cookie, n’utilise aucun outil de mesure
-              d’audience ou de publicité et ne contient aucun formulaire.
+              d’audience ou de publicité. Le formulaire de contact n’utilise ni cookie ni captcha.
             </p>
             <div className="legal-cards">
               <article>
@@ -162,8 +162,12 @@ export default function LegalPage() {
               <article>
                 <h3>Si vous m’écrivez</h3>
                 <p>
-                  Vos coordonnées et votre message servent uniquement à vous
-                  répondre. Ils ne sont ni cédés ni utilisés à d’autres fins.
+                  Par email ou par le formulaire de contact, vos coordonnées et
+                  votre message servent uniquement à vous répondre. Le formulaire
+                  les transmet par email à ma boîte (hébergée par OVH) sans les
+                  enregistrer sur le site ; votre adresse IP est seulement gardée
+                  en mémoire 10 minutes pour limiter les abus. Rien n’est cédé ni
+                  utilisé à d’autres fins.
                 </p>
                 <span className="legal-tag">Conservés le temps de nos échanges</span>
               </article>

@@ -232,7 +232,10 @@ export default function Home() {
             {profile.contact.email}
           </a>
           <div className="actions">
-            <CopyEmail className="button primary" />
+            <Link className="button primary" href="/contact">
+              Écrire un message <span aria-hidden="true">→</span>
+            </Link>
+            <CopyEmail className="button" />
             <a className="button" href="/cv/Axel_Ibanez_CV.pdf" download>
               Télécharger mon CV
             </a>

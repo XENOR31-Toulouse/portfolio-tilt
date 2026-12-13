@@ -255,10 +255,10 @@ export default function CvPage() {
           <p className="cv-final-kicker">Et maintenant ?</p>
           <h2>Un poste ou une mission à me proposer ?</h2>
           <div className="cv-final-actions">
-            <CopyEmail className="button cv-final-copy" />
-            <a className="button cv-final-link" href={profile.links.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn ↗
-            </a>
+            <Link className="button cv-final-copy" href="/contact">
+              Écrire un message →
+            </Link>
+            <CopyEmail className="button cv-final-link" />
           </div>
           <a className="cv-final-pdf" href={cvPdf} download="Axel_Ibanez_CV.pdf">
             ou télécharger le CV (PDF) ↓

@@ -88,6 +88,9 @@ export default function Navbar() {
           <Link href="/cv" aria-current={path === "/cv" ? "page" : undefined} onClick={close}>
             Mon CV
           </Link>
+          <Link href="/contact" aria-current={path === "/contact" ? "page" : undefined} onClick={close}>
+            Contact
+          </Link>
           <CopyEmail className="nav-contact" onCopied={close} />
         </div>
       </nav>
