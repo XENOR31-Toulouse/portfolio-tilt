@@ -1108,11 +1108,22 @@ export const projects: Project[] = [
     description: "Conçu dans Figcraft, développé en Next.js 16 : chaque refonte part d’une maquette validée.",
     category: "Sites web",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Accessibilité", "Nginx"],
+    cover: "/images/projects/portfolio/cover.webp",
+    coverFit: "cover",
+    gallery: [
+      "/images/projects/portfolio/projets.webp",
+      "/images/projects/portfolio/fiche-schema.webp",
+      "/images/projects/portfolio/avant-apres.webp",
+      "/images/projects/portfolio/cv.webp",
+      "/images/projects/portfolio/cv-experience.webp",
+      "/images/projects/portfolio/404.webp",
+      "/images/projects/portfolio/mobile.webp",
+    ],
     stats: [
-      { value: "10", label: "planches Figcraft avant le code" },
+      { value: "25", label: "planches Figcraft avant le code" },
       { value: "13", label: "projets, dont 4 schémas en React" },
       { value: "0", label: "bibliothèque d’interface" },
-      { value: "74", label: "commits" },
+      { value: "110+", label: "commits" },
     ],
     facts: [
       { label: "Type", value: "Projet personnel" },
@@ -1130,6 +1141,37 @@ export const projects: Project[] = [
             ["Maquette", "Figcraft", "desktop et mobile"],
             ["Code", "Next.js 16", "composants sur mesure"],
             ["Vérification", "navigateur", "desktop, mobile, types, lint"],
+          ]}
+        />
+        <h2>De la maquette au site</h2>
+        <p>
+          Deux pages telles qu’elles ont été dessinées dans Figcraft, puis telles qu’elles sont en ligne. Les annotations numérotées de la maquette renvoient aux explications de la planche.
+        </p>
+        <BeforeAfter
+          base="/images/projects/portfolio/maquette"
+          before="Maquette"
+          after="En ligne"
+          views={false}
+          screens={false}
+          caption="Glissez la poignée pour passer de la maquette Figcraft au site en ligne."
+          pages={[
+            { id: "projets", label: "Page Projets" },
+            { id: "cv", label: "Page CV" },
+          ]}
+        />
+        <h2>Avant, après : le portfolio de 2025</h2>
+        <p>
+          La première version, en septembre 2025 : trois pages en HTML avec Tailwind chargé depuis un CDN, en anglais, des projets d’exemple et des compétences notées « Advanced » ou « Intermediate ». La version actuelle remplace les niveaux par des preuves : chaque compétence mène aux projets qui l’utilisent.
+        </p>
+        <BeforeAfter
+          base="/images/projects/portfolio/avant-apres"
+          before="2025"
+          after="Aujourd’hui"
+          caption="Glissez la poignée pour passer du portfolio de 2025 à celui d’aujourd’hui."
+          pages={[
+            { id: "accueil", label: "Accueil" },
+            { id: "competences", label: "Compétences" },
+            { id: "contact", label: "Contact" },
           ]}
         />
         <h2>Une stack actuelle, sans superflu</h2>

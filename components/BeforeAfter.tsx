@@ -16,11 +16,17 @@ export default function BeforeAfter({
   base,
   before = "Avant",
   after = "Après",
+  views = true,
+  screens = true,
+  caption = "Glissez la poignée pour passer de l’ancien site à la refonte, puis changez de page.",
 }: {
   pages: Page[];
   base: string;
   before?: string;
   after?: string;
+  views?: boolean; // captures « -2 » (un écran plus bas) disponibles
+  screens?: boolean; // captures mobile « m- » disponibles
+  caption?: string;
 }) {
   const [page, setPage] = useState(pages[0].id);
   const [screen, setScreen] = useState<"d" | "m">("d");
@@ -32,7 +38,9 @@ export default function BeforeAfter({
   const label = pages[index]?.label ?? "";
 
   return (
-    <figure className={`before-after is-${screen === "d" ? "desktop" : "mobile"}`}>
+    <figure
+      className={`before-after is-${screen === "d" ? "desktop" : "mobile"}`}
+    >
       <div className="ba-bar">
         <p className="ba-current">
           <strong>{label}</strong>
@@ -41,32 +49,71 @@ export default function BeforeAfter({
           </span>
         </p>
         <div className="ba-toggles">
-          <div className="ba-switch" role="group" aria-label="Partie de la page">
-            <button type="button" aria-pressed={view === 1} onClick={() => setView(1)}>
-              Haut de page
-            </button>
-            <button type="button" aria-pressed={view === 2} onClick={() => setView(2)}>
-              Plus bas
-            </button>
-          </div>
-          <div className="ba-switch" role="group" aria-label="Écran">
-            <button type="button" aria-pressed={screen === "d"} onClick={() => setScreen("d")}>
-              Ordinateur
-            </button>
-            <button type="button" aria-pressed={screen === "m"} onClick={() => setScreen("m")}>
-              Mobile
-            </button>
-          </div>
+          {views && (
+            <div
+              className="ba-switch"
+              role="group"
+              aria-label="Partie de la page"
+            >
+              <button
+                type="button"
+                aria-pressed={view === 1}
+                onClick={() => setView(1)}
+              >
+                Haut de page
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === 2}
+                onClick={() => setView(2)}
+              >
+                Plus bas
+              </button>
+            </div>
+          )}
+          {screens && (
+            <div className="ba-switch" role="group" aria-label="Écran">
+              <button
+                type="button"
+                aria-pressed={screen === "d"}
+                onClick={() => setScreen("d")}
+              >
+                Ordinateur
+              </button>
+              <button
+                type="button"
+                aria-pressed={screen === "m"}
+                onClick={() => setScreen("m")}
+              >
+                Mobile
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
-      <div className="ba-stage" style={{ "--pos": `${pos}%` } as React.CSSProperties}>
+      <div
+        className="ba-stage"
+        style={{ "--pos": `${pos}%` } as React.CSSProperties}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element -- captures déjà au bon format */}
-        <img className="ba-img" src={src("avant")} alt={`${label}, ${before} : capture`} />
+        <img
+          className="ba-img"
+          src={src("avant")}
+          alt={`${label}, ${before} : capture`}
+        />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="ba-img ba-after" src={src("apres")} alt={`${label}, ${after} : capture`} />
-        <span className="ba-tag ba-tag-before" aria-hidden="true">{before}</span>
-        <span className="ba-tag ba-tag-after" aria-hidden="true">{after}</span>
+        <img
+          className="ba-img ba-after"
+          src={src("apres")}
+          alt={`${label}, ${after} : capture`}
+        />
+        <span className="ba-tag ba-tag-before" aria-hidden="true">
+          {before}
+        </span>
+        <span className="ba-tag ba-tag-after" aria-hidden="true">
+          {after}
+        </span>
         <span className="ba-handle" aria-hidden="true" />
         <input
           className="ba-range"
@@ -79,14 +126,24 @@ export default function BeforeAfter({
         />
       </div>
 
-      <figcaption>Glissez la poignée pour passer de l’ancien site à la refonte, puis changez de page.</figcaption>
+      <figcaption>{caption}</figcaption>
 
       <ul className="ba-thumbs" aria-label="Pages comparées">
         {pages.map((p) => (
           <li key={p.id}>
-            <button type="button" aria-pressed={p.id === page} onClick={() => setPage(p.id)}>
+            <button
+              type="button"
+              aria-pressed={p.id === page}
+              onClick={() => setPage(p.id)}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${base}/t-${p.id}.webp`} alt="" width={320} height={200} loading="lazy" />
+              <img
+                src={`${base}/t-${p.id}.webp`}
+                alt=""
+                width={320}
+                height={200}
+                loading="lazy"
+              />
               <span>{p.label}</span>
             </button>
           </li>
