@@ -3,7 +3,7 @@ export const profile = {
   title: "Développeur Full Stack",
   location: "Toulouse (Compans Caffarelli)",
   about:
-    "Je conçois et fais évoluer des applications web et des outils logiciels, avec une attention particulière à la maintenabilité, à la qualité du code et à l’expérience utilisateur. Actuellement chez Omena, je contribue à des projets de développement et d’automatisation.",
+    "Je conçois et fais évoluer des applications web et des outils logiciels, de l’interface jusqu’au déploiement, avec une attention particulière à la maintenabilité, à la qualité du code et à l’expérience utilisateur. Développeur full stack chez Omena depuis 2025, je mène aussi des projets indépendants : plateforme web, sites vitrines, visite 3D.",
   contact: {
     email: "axel.ibanez31000@gmail.com",
   },
@@ -31,19 +31,29 @@ export const profile = {
   },
   experience: [
     {
-      period: "En cours",
+      period: "Depuis 2025",
       company: "Omena",
       role: "Développeur Full Stack",
       highlights: [
-        "Développement et évolution d’interfaces web adaptées à différents supports",
-        "Conception de services applicatifs et amélioration continue de la qualité logicielle",
-        "Contribution à l’automatisation, aux tests et à l’outillage de développement",
+        "Conception et développement d’un produit SaaS de bout en bout : Java / Spring Boot, Angular, PostgreSQL",
+        "Architecture multi-organisation avec isolation des données dans PostgreSQL, de la V1 à la V2",
+        "Outillage et automatisation : console native en Rust, orchestration de workflows, déploiement continu (GitHub Actions, Docker)",
+      ],
+    },
+    {
+      period: "Depuis 2024",
+      company: "Projets indépendants",
+      role: "Développeur web & designer",
+      highlights: [
+        "Plateforme de commande en temps réel pour Magnova Studio : conception, design, développement et déploiement, seul",
+        "Site vitrine avec showroom 3D au défilement pour un atelier de covering automobile",
+        "Site vitrine WordPress pour un cabinet d’avocat",
       ],
     },
     {
       period: "2023 - 2025",
       company: "Frequentiel",
-      role: "Développeur Full Stack",
+      role: "Développeur Full Stack — alternance",
       highlights: [
         "Mise en place d’un suivi d’utilisation client (front & back) exposé aux équipes produit",
         "Conception et déploiement de microservices en architecture hexagonale pour une solution SaaS",
@@ -53,7 +63,7 @@ export const profile = {
     {
       period: "2022 - 2023",
       company: "Frequentiel",
-      role: "Développeur Web",
+      role: "Développeur Web — alternance",
       highlights: [
         "Création d’interfaces Angular pour de nouvelles features",
         "Développement d’une application interne de monitoring des tâches",
