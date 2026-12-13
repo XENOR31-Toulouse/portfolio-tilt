@@ -70,9 +70,16 @@ export const projects: Project[] = [
     tags: ["Three.js", "WebGL", "Vite", "JavaScript", "Design éditorial"],
     cover: "/images/projects/frenchy-cover/frenchy-cover.jpg",
     gallery: [
-      "/images/projects/frenchy-cover/page-covering.webp",
-      "/images/projects/frenchy-cover/page-realisations.webp",
-      "/images/projects/frenchy-cover/page-atelier.webp",
+      "/images/projects/frenchy-cover/accueil-services.webp",
+      "/images/projects/frenchy-cover/covering.webp",
+      "/images/projects/frenchy-cover/covering-avant-apres.webp",
+      "/images/projects/frenchy-cover/covering-finitions.webp",
+      "/images/projects/frenchy-cover/film-de-protection.webp",
+      "/images/projects/frenchy-cover/vitres-teintes.webp",
+      "/images/projects/frenchy-cover/esthetique-interieur.webp",
+      "/images/projects/frenchy-cover/realisations.webp",
+      "/images/projects/frenchy-cover/atelier-methode.webp",
+      "/images/projects/frenchy-cover/mobile.webp",
     ],
     content: (
       <>
