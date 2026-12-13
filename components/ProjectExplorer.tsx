@@ -61,9 +61,19 @@ function FromUrl({ projects }: { projects: Projects }) {
   const q = useSearchParams();
   const cat = q.get("cat");
   const org = q.get("org");
-  // Mémorise les filtres pour que « ← Tous les projets » y ramène
+  // Mémorise vue, tri et filtres pour la session : on les retrouve en revenant sur /projects,
+  // quel que soit le lien suivi. Une adresse avec ses propres filtres (?tag=Java…) reste prioritaire.
   const query = q.toString();
+  const restored = useRef(false);
   useEffect(() => {
+    if (!restored.current) {
+      restored.current = true;
+      const saved = sessionStorage.getItem(LIST_KEY);
+      if (!query && saved) {
+        window.history.replaceState(null, "", saved);
+        return;
+      }
+    }
     sessionStorage.setItem(LIST_KEY, query ? `?${query}` : "");
   }, [query]);
   return (
