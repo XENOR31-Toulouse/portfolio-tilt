@@ -26,6 +26,7 @@ export default function ProjectCard({
             <Image
               src={cover}
               alt=""
+              className={p.coverFit === "cover" ? "is-full" : undefined}
               fill
               sizes="(max-width: 760px) 90vw, 40vw"
             />
@@ -59,6 +60,7 @@ export default function ProjectCard({
           <span key={t}>{t}</span>
         ))}
       </div>
+      <span className="card-cta">Voir le projet →</span>
     </Link>
   );
 }

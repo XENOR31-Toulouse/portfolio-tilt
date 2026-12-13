@@ -6,6 +6,9 @@ import ProjectCard from "@/components/ProjectCard";
 import Tilt from "@/components/Tilt";
 import HeroGlow from "@/components/HeroGlow";
 import Scramble from "@/components/Scramble";
+import CopyEmail from "@/components/CopyEmail";
+import MobileCta from "@/components/MobileCta";
+import XpList from "@/components/XpList";
 import { delay, stagger } from "@/lib/motion";
 const stack = [
   "Java / Spring Boot",
@@ -14,13 +17,15 @@ const stack = [
   "Docker / CI-CD",
   "Rust & n8n",
 ];
+const years = new Date().getFullYear() - 2022;
 const stats = [
-  { value: `${new Date().getFullYear() - 2022} ans`, label: "d’expérience full stack" },
-  { value: String(projects.length), label: "projets présentés" },
+  { value: `${years} ans`, label: "d’expérience full stack" },
+  { value: String(projects.length), label: "projets à explorer", href: "/projects" },
   { value: "BAC+5", label: "MBA Développeur Full Stack" },
 ];
-const periodLabel = (period: string) =>
-  period.includes("**") ? "Avant 2022" : period.replace(" - ", " – ");
+// Nombre de projets qui utilisent chaque compétence (tags de lib/projects)
+const projectCount = (skill: string) =>
+  projects.filter((p) => p.tags.includes(skill)).length;
 export default function Home() {
   return (
     <main id="main-content">
@@ -28,10 +33,23 @@ export default function Home() {
         <HeroGlow />
         <section className="shell hero">
           <div>
-            <p className="hero-status enter" style={delay(0)}>
-              <span className="status-dot" aria-hidden="true" />
-              Développeur full stack · Toulouse · Chez Omena
-            </p>
+            <div className="hero-id enter" style={delay(0)}>
+              <Image
+                className="hero-avatar"
+                src="/images/profile.webp"
+                alt=""
+                width={56}
+                height={56}
+              />
+              <div>
+                <strong className="hero-name">Axel Ibanez</strong>
+                <p className="hero-status">
+                  <span className="status-dot" aria-hidden="true" />
+                  Ouvert aux opportunités · Toulouse
+                  <span className="hero-status-extra"> · actuellement chez Omena</span>
+                </p>
+              </div>
+            </div>
             <h1>
               {["Des idées.", "Du code."].map((l, i) => (
                 <span key={l} className="hero-line">
@@ -43,23 +61,32 @@ export default function Home() {
               </span>
             </h1>
             <p className="intro muted enter" style={delay(5)}>
-              Je conçois des applications web et des outils logiciels en
-              privilégiant la qualité, l’ergonomie et des architectures
-              maintenables.
+              Développeur full stack Java / Spring et React / Angular, {years}{" "}
+              ans d’expérience. Je conçois des applications web et des outils
+              logiciels maintenables, de l’API à l’interface.
             </p>
             <div className="actions enter" style={delay(6)}>
               <Link className="button primary" href="#projets">
-                Explorer mes projets ↗
+                Voir mes projets ↓
               </Link>
-              <a className="button" href={`mailto:${profile.contact.email}`}>
-                Discutons ensemble
+              <CopyEmail />
+              <a className="cv-link" href="/cv/Axel_Ibanez_CV.pdf" download>
+                ou télécharger le CV ↗
               </a>
             </div>
             <dl className="hero-stats enter" style={delay(7)}>
               {stats.map((s) => (
                 <div key={s.label}>
                   <dt>{s.label}</dt>
-                  <dd>{s.value}</dd>
+                  <dd>
+                    {s.href ? (
+                      <Link href={s.href}>
+                        {s.value} <span aria-hidden="true">→</span>
+                      </Link>
+                    ) : (
+                      s.value
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -117,7 +144,7 @@ export default function Home() {
             Tous les projets ({projects.length}) ↗
           </Link>
         </div>
-        <div className="project-grid bento">
+        <div className="project-grid featured-grid">
           {projects.filter((p) => p.featured).slice(0, 3).map((p, i) => (
             <ProjectCard key={p.slug} project={p} index={i} />
           ))}
@@ -138,27 +165,7 @@ export default function Home() {
             Voir mon CV ↗
           </Link>
         </div>
-        <div className="xp-list">
-          {profile.experience.map((e, i) => (
-            <article
-              key={`${e.company}-${e.period}-${e.role}`}
-              className={`xp-card${i === 0 ? " is-current" : ""}`}
-              data-reveal
-              style={stagger(i)}
-            >
-              <p className="xp-top">
-                <span className="xp-period">{periodLabel(e.period)}</span>
-                <span className="xp-company">{e.company}</span>
-              </p>
-              <h3>{e.role}</h3>
-              <ul>
-                {e.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+        <XpList experience={profile.experience} />
       </section>
       <section id="competences" className="section skills-section">
         <div className="shell">
@@ -176,9 +183,19 @@ export default function Home() {
                   {g.label}
                 </h3>
                 <div className="tags">
-                  {g.items.map((s) => (
-                    <span key={s}>{s}</span>
-                  ))}
+                  {g.items.map((s) => {
+                    const n = projectCount(s);
+                    return n ? (
+                      <Link key={s} href={`/projects?tag=${encodeURIComponent(s)}`}>
+                        {s}
+                        <small>
+                          {n} projet{n > 1 ? "s" : ""} →
+                        </small>
+                      </Link>
+                    ) : (
+                      <span key={s}>{s}</span>
+                    );
+                  })}
                 </div>
               </article>
             ))}
@@ -215,9 +232,7 @@ export default function Home() {
             {profile.contact.email}
           </a>
           <div className="actions">
-            <a className="button primary" href={`mailto:${profile.contact.email}`}>
-              Écrivez-moi ↗
-            </a>
+            <CopyEmail className="button primary" />
             <a className="button" href="/cv/Axel_Ibanez_CV.pdf" download>
               Télécharger mon CV
             </a>
@@ -235,6 +250,7 @@ export default function Home() {
           </p>
         </div>
       </section>
+      <MobileCta />
     </main>
   );
 }

@@ -1,14 +1,52 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import CopyEmail from "./CopyEmail";
+
+const sections = [
+  { id: "projets", label: "Projets" },
+  { id: "parcours", label: "Parcours" },
+  { id: "competences", label: "Compétences" },
+];
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
   const button = useRef<HTMLButtonElement>(null);
   const path = usePathname();
+  const home = path === "/";
+
+  // Barre plus fine dès qu'on défile
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Scroll-spy : souligne la section visible de l'accueil
+  useEffect(() => {
+    if (!home) return;
+    const els = [...sections.map((s) => s.id), "contact"]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [home]);
+
+  const close = () => setOpen(false);
+
   return (
     <header
-      className="site-header"
+      className={`site-header${compact ? " is-compact" : ""}`}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           setOpen(false);
@@ -17,7 +55,7 @@ export default function Navbar() {
       }}
     >
       <nav className="shell nav" aria-label="Navigation principale">
-        <Link className="brand" href="/" onClick={() => setOpen(false)}>
+        <Link className="brand" href="/" onClick={close}>
           axel<span>.</span>ibanez
         </Link>
         <button
@@ -30,33 +68,26 @@ export default function Navbar() {
           {open ? "Fermer ✕" : "Menu ☰"}
         </button>
         <div id="nav-links" className={`nav-links ${open ? "is-open" : ""}`}>
-          <Link
-            href="/projects"
-            aria-current={path.startsWith("/projects") ? "page" : undefined}
-            onClick={() => setOpen(false)}
-          >
-            Projets
-          </Link>
-          <Link href="/#parcours" onClick={() => setOpen(false)}>
-            Parcours
-          </Link>
-          <Link href="/#competences" onClick={() => setOpen(false)}>
-            Compétences
-          </Link>
-          <Link
-            href="/cv"
-            aria-current={path === "/cv" ? "page" : undefined}
-            onClick={() => setOpen(false)}
-          >
+          {sections.map((s) => (
+            <Link
+              key={s.id}
+              href={`/#${s.id}`}
+              aria-current={
+                home && active === s.id
+                  ? "location"
+                  : s.id === "projets" && path.startsWith("/projects")
+                    ? "page"
+                    : undefined
+              }
+              onClick={close}
+            >
+              {s.label}
+            </Link>
+          ))}
+          <Link href="/cv" aria-current={path === "/cv" ? "page" : undefined} onClick={close}>
             Mon CV
           </Link>
-          <Link
-            className="nav-contact"
-            href="/#contact"
-            onClick={() => setOpen(false)}
-          >
-            Discutons ↗
-          </Link>
+          <CopyEmail className="nav-contact" onCopied={close} />
         </div>
       </nav>
     </header>
