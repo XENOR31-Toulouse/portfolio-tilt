@@ -11,6 +11,11 @@ import {
   Modules,
   Node,
   ConsoleOverview,
+  UsageOverview,
+  ToolsTable,
+  LoggingHexagon,
+  LoggingVersions,
+  Correlation,
 } from "@/components/SaasDiagrams";
 
 /**
@@ -640,75 +645,189 @@ export const projects: Project[] = [
   },
 
   {
+    // Sujet de mémoire de MBA : aucune capture interne, aucun client, rien sur le modèle économique.
     slug: "dashboard-interne",
-    title: "Dashboard Interne (Frequentiel)",
-    date: "2025",
-    description: "Application de suivi d’indicateurs et filtres avancés.",
+    title: "Suivre l’usage d’un SaaS, du clic jusqu’à Elasticsearch",
+    date: "2024 — 2025",
+    description:
+      "Étude de sept outils, un service de suivi en architecture hexagonale, puis le passage de REST à Kafka pour encaisser des millions d’événements. Mon sujet de mémoire de MBA.",
     category: "Applications",
-    tags: ["Java", "Spring Boot", "Angular", "Elasticsearch", "Kibana", "Docker", "Architecture hexagonale"],
-    cover: "/images/projects/frequentiel/frequentiel.png",
+    visual: "LOGS",
+    tags: ["Java", "Spring Boot", "Architecture hexagonale", "Kafka", "Elasticsearch", "Kibana", "Grafana", "Angular", "Docker", "Kubernetes"],
+    banner: <UsageOverview />,
+    stats: [
+      { value: "7", label: "outils étudiés avant de coder" },
+      { value: "3", label: "sorties prototypées : Elasticsearch, Amplitude, Matomo" },
+      { value: "V1 → V2", label: "de l’appel REST à Kafka" },
+      { value: "millions", label: "d’événements par jour à anticiper" },
+    ],
+    facts: [
+      { label: "Entreprise", value: "Frequentiel, éditeur d’un SaaS de traçabilité RFID" },
+      { label: "Cadre", value: "Alternance — sujet de mon mémoire de MBA" },
+      { label: "Mon rôle", value: "Étude, architecture et prototypage du service de suivi" },
+      { label: "Statut", value: "Prototype validé à mon départ" },
+    ],
+    confidential:
+      "Les clients, les données et les documents internes ne sont pas présentés. Les schémas sont redessinés et simplifiés.",
+    related: "formation-cypress-frequentiel",
     content: (
       <>
-        <h2>Contexte</h2>
+        <h2>Le besoin : comprendre l’usage réel</h2>
         <p>
-          Outil interne de suivi de l’utilisation des services et du suivi du
-          parcours client sur Octoplus. L’objectif était de centraliser les
-          données clés pour faciliter la prise de décision.
+          Quels services sont les plus utilisés ? Quel est le parcours type d’un utilisateur ? Pour y répondre, il fallait collecter les événements du front comme du back, sur un produit déjà riche, sans dégrader ses performances.
         </p>
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Des sources hétérogènes</dt>
+            <dd>Back-end Java, front Angular et AngularJS, applications mobiles Flutter et iOS, terminaux Android.</dd>
+          </div>
+          <div>
+            <dt>Du volume</dt>
+            <dd>Plusieurs millions d’événements par jour à prévoir à terme.</dd>
+          </div>
+          <div>
+            <dt>Des indicateurs choisis avec le produit</dt>
+            <dd>Une liste de KPI construite avec l’équipe produit, triée selon ce qui était faisable vite.</dd>
+          </div>
+          <div>
+            <dt>Un cadre exigeant</dt>
+            <dd>Clean Architecture, TDD, DDD et BDD, imposés par l’équipe.</dd>
+          </div>
+        </dl>
+        <h2>Sept outils étudiés, un retenu</h2>
         <p>
-          Exemple : Quels sont les services les plus utilisés ? Quel est le
-          parcours typique d’un client ?
+          Avant d’écrire du code, j’ai comparé les solutions du marché, puis monté des tableaux de bord de test dans Kibana, Grafana et Amplitude pour juger si une personne non technique pouvait s’en servir.
         </p>
-
-        <h2>
-          Implémentation
-        </h2>
+        <ToolsTable />
+        <h2>Un service hexagonal aux sorties interchangeables</h2>
         <p>
-          Développement d’un microservice avec Java SpringBoot pour
-          l’agrégation des données. Utilisation d’ElasticSearch et Kibana pour
-          la visualisation des données en temps réel. Déploiement via Docker
-          pour une scalabilité optimale.
+          Le service de suivi isole sa logique métier derrière des ports. Elasticsearch, Amplitude ou Matomo ne sont que des adaptateurs : on a pu les essayer côte à côte, et en changer sans toucher au cœur. Des tests Spring avec des mocks simulaient les événements sans démarrer tous les microservices.
         </p>
+        <LoggingHexagon />
+        <h2>De REST à Kafka</h2>
+        <p>
+          La V1 reliait les services par un appel REST, suffisant pour valider l’idée. Face aux volumes annoncés, j’ai étudié trois pistes avant de passer à une architecture événementielle.
+        </p>
+        <LoggingVersions />
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Envoi par lots</dt>
+            <dd>Moins d’appels, mais ne suffit pas aux pics.</dd>
+          </div>
+          <div>
+            <dt>File d’attente locale</dt>
+            <dd>Résiste aux coupures, plus complexe côté client.</dd>
+          </div>
+          <div>
+            <dt>WebSocket</dt>
+            <dd>Un flux continu, mais des milliers de connexions à tenir.</dd>
+          </div>
+          <div>
+            <dt>Kafka, retenu</dt>
+            <dd>Découplage total : l’émetteur ne connaît pas le consommateur.</dd>
+          </div>
+        </dl>
+        <h2>Relier le front et le back</h2>
+        <p>
+          Un composant Angular expose une méthode de suivi aux écrans, sans savoir où partent les données. L’identifiant de l’utilisateur est créé côté serveur puis transmis au front : un même parcours se lit d’un bout à l’autre.
+        </p>
+        <Correlation />
+        <h2>Tenir la charge</h2>
+        <p>
+          Elasticsearch, laissé par défaut, consommait trop de disque, de CPU et de mémoire. J’ai défini une stratégie de stockage, puis préparé des tests de performance avec Rally, l’outil de benchmark d’Elastic.
+        </p>
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Index organisés</dt>
+            <dd>Un index par type d’événement, ou un seul index avec un champ event_type et un mapping contrôlé.</dd>
+          </div>
+          <div>
+            <dt>Requêtes rapides</dt>
+            <dd>Index sur les champs clés : type d’événement, date, utilisateur.</dd>
+          </div>
+          <div>
+            <dt>Rétention automatique</dt>
+            <dd>Rollover et Index Lifecycle Management pour archiver, puis supprimer.</dd>
+          </div>
+          <div>
+            <dt>Pics lissés</dt>
+            <dd>Kafka puis Logstash avant l’ingestion, pour ne pas saturer Elasticsearch.</dd>
+          </div>
+          <div>
+            <dt>Benchmarks Rally</dt>
+            <dd>Indexation en masse, requêtes Kibana sur des millions d’entrées, plusieurs nœuds.</dd>
+          </div>
+          <div>
+            <dt>Réglages</dt>
+            <dd>refresh_interval, taille des lots, réplicas, partitions des topics Kafka.</dd>
+          </div>
+        </dl>
+        <h2>Ce que ce projet démontre</h2>
+        <ol className="arch-skills">
+          <li><strong>Étude comparative argumentée</strong>Sept outils évalués, prototypés, puis arbitrés en réunion.</li>
+          <li><strong>Architecture hexagonale</strong>Un cœur métier isolé, des adaptateurs qu’on remplace.</li>
+          <li><strong>Événementiel avec Kafka</strong>Producteurs, consommateurs et schémas validés.</li>
+          <li><strong>Elasticsearch en charge</strong>Mapping, ILM, rollover et benchmarks Rally.</li>
+          <li><strong>Suivi de bout en bout</strong>Un identifiant commun au front Angular et au back Java.</li>
+          <li><strong>Défendre ses choix</strong>Présentations régulières aux responsables techniques et à la direction.</li>
+        </ol>
       </>
     ),
   },
 
   {
     slug: "formation-cypress-frequentiel",
-    title: "Formation Cypress à l'équipe de testeurs de Frequentiel",
+    title: "Apprendre à une équipe de test à automatiser",
     date: "2025",
     description:
-      "Formation interne sur Cypress pour automatiser les tests end-to-end.",
+      "Tout le front préparé avec des attributs data-test, puis une formation Cypress pensée pour des testeurs qui ne codaient pas.",
     category: "Formation",
-    tags: ["Cypress", "Testing", "Formation"],
-    cover: "/images/projects/frequentiel/frequentiel.png",
+    visual: "E2E",
+    tags: ["Cypress", "Angular", "Tests end-to-end", "Formation"],
+    stats: [
+      { value: "3", label: "testeurs formés" },
+      { value: "0", label: "prérequis en programmation" },
+      { value: "data-test", label: "sur tout le front" },
+      { value: "E2E", label: "sur les vrais parcours du produit" },
+    ],
+    facts: [
+      { label: "Entreprise", value: "Frequentiel" },
+      { label: "Cadre", value: "Alternance" },
+      { label: "Mon rôle", value: "Préparation du front et formation de l’équipe de test" },
+    ],
+    related: "dashboard-interne",
     content: (
       <>
-        <h2>Contexte</h2>
+        <h2>Le contexte</h2>
         <p>
-          Formation dispensée à l’équipe de testeurs de Frequentiel pour
-          automatiser les tests end-to-end de leurs applications web.
-          L’objectif était d’améliorer la couverture des tests et de réduire le
-          temps consacré aux tests manuels.
+          L’équipe de test travaille au plus près des développeurs : chaque ticket fait des allers-retours entre développement et validation. Automatiser les scénarios répétitifs libère du temps pour les tests exploratoires.
         </p>
+        <h2>Préparer tout le front</h2>
         <p>
-          J’ai dû implémenter des balises <code>data-test</code> sur
-          l’application Octoplus pour faciliter la sélection des éléments à
-          tester. Pour l’équipe de testeurs qui n’avait pas de connaissances en
-          programmation, j’ai adapté mon discours et mes exemples afin qu’ils
-          soient compréhensibles par des non-développeurs.
+          J’ai d’abord ajouté des attributs <code>data-test</code> dans tout le front Angular de l’application : des sélecteurs stables, qui ne cassent pas quand le style ou le texte change.
         </p>
-
-        <h2>
-          Fonctionnalités
-        </h2>
-        <ul>
-          <li>Introduction à Cypress et à son écosystème.</li>
-          <li>Création de tests end-to-end pour des scénarios courants.</li>
-          <li>
-            Meilleures pratiques pour la maintenance des tests automatisés.
-          </li>
-        </ul>
+        <pre className="arch-code" aria-label="Exemple de test Cypress avec des sélecteurs data-test">
+          <code>
+            <span className="is-accent">{"it(\"crée un élément\", () => {"}</span>
+            {"\n  cy.get('[data-test=bouton-nouveau]').click()"}
+            {"\n  cy.get('[data-test=champ-nom]').type('Test')"}
+            {"\n  cy.get('[data-test=enregistrer]').click()"}
+            {"\n  cy.contains('Enregistré')\n"}
+            <span className="is-accent">{"})"}</span>
+          </code>
+        </pre>
+        <h2>Une formation pour des non-développeurs</h2>
+        <p>
+          Les trois testeurs de l’équipe n’avaient jamais programmé. J’ai adapté le discours et les exemples : partir d’un scénario qu’ils testaient déjà à la main, puis l’automatiser pas à pas.
+        </p>
+        <Pipeline
+          steps={[
+            ["Pourquoi automatiser", "le temps gagné", "sur les tests répétés"],
+            ["Premier test", "pas à pas", "un scénario connu"],
+            ["Sélecteurs data-test", "des tests robustes", "indépendants du style"],
+            ["Maintenir", "bonnes pratiques", "des tests lisibles"],
+          ]}
+        />
       </>
     ),
   },
@@ -843,42 +962,56 @@ export const projects: Project[] = [
   // creation d'une application de monitoring des taches en java springboot + angular
   {
     slug: "app-monitoring-taches",
-    title: "Application de Monitoring des Tâches",
+    title: "Monitoring des tâches en temps réel",
     date: "2022 - 2023",
-    description: "Application web pour le suivi des tâches en temps réel.",
+    description:
+      "Voir l’état de toutes les tâches d’un microservice en direct, pour réagir avant qu’un client ne signale un problème.",
     category: "Applications",
-    tags: ["Java", "Spring Boot", "Angular", "WebSocket", "Docker"],
-    cover: "/images/projects/frequentiel/frequentiel.png",
+    visual: "TASKS",
+    tags: ["Java", "Spring Boot", "Architecture hexagonale", "Angular", "WebSocket", "Docker"],
+    facts: [
+      { label: "Entreprise", value: "Frequentiel" },
+      { label: "Cadre", value: "Alternance, première année" },
+      { label: "Mon rôle", value: "Développement de l’application et intégration complète dans un microservice" },
+    ],
+    related: "dashboard-interne",
     content: (
       <>
-        <h2>Contexte</h2>
+        <h2>Réagir avant le client</h2>
         <p>
-          Développement d’une application web permettant aux équipes de suivre
-          leurs tâches en temps réel. L’objectif était d’améliorer la
-          productivité et la collaboration au sein des équipes, mais surtout de
-          réagir rapidement en cas de problème, avant même qu’un client ne le
-          signale.
+          Quand une tâche échoue sans bruit, c’est souvent un client qui le remarque le premier. L’objectif : que l’équipe voie l’état de chaque tâche en direct, et puisse réagir avant d’être appelée.
         </p>
-
-        <h2>
-          Fonctionnalités
-        </h2>
-        <ul>
-          <li>Tableau de bord interactif pour visualiser l’état des tâches.</li>
-          <li>Mise à jour en temps réel via WebSocket.</li>
-          <li>Gestion des utilisateurs et des rôles.</li>
-        </ul>
-
-        <h2>
-          Implémentation
-        </h2>
+        <h2>Dans un logiciel en microservices hexagonaux</h2>
         <p>
-          Backend développé avec Java SpringBoot pour gérer la logique métier et
-          les API REST. Frontend réalisé avec Angular pour une interface
-          utilisateur réactive. Utilisation de WebSocket pour les mises à jour
-          en temps réel. Déploiement via Docker pour une scalabilité et une
-          portabilité optimales.
+          Le logiciel est découpé en microservices, chacun en architecture hexagonale. J’ai intégré le suivi de bout en bout dans l’un d’eux : toutes ses tâches remontent dans le tableau de bord.
         </p>
+        <Pipeline
+          steps={[
+            ["Tâche", "dans le microservice", "chaque changement d’état"],
+            ["Diffusion", "WebSocket", "sans recharger la page"],
+            ["Tableau de bord", "Angular", "l’état de toutes les tâches"],
+            ["Réaction", "l’équipe", "avant le signalement client"],
+          ]}
+        />
+        <h2>Fonctionnalités</h2>
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Tableau de bord interactif</dt>
+            <dd>L’état des tâches d’un coup d’œil.</dd>
+          </div>
+          <div>
+            <dt>Temps réel</dt>
+            <dd>Mises à jour poussées par WebSocket.</dd>
+          </div>
+          <div>
+            <dt>Utilisateurs et rôles</dt>
+            <dd>Chacun voit et fait ce qui le concerne.</dd>
+          </div>
+          <div>
+            <dt>Déploiement</dt>
+            <dd>Conteneurisé avec Docker.</dd>
+          </div>
+        </dl>
       </>
     ),
   },

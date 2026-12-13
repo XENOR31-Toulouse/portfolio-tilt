@@ -344,3 +344,152 @@ export function ConsoleOverview() {
     </figure>
   );
 }
+
+/** Suivi d'utilisation : front et back émettent, Kafka transporte, le service de suivi indexe. */
+export function UsageOverview() {
+  return (
+    <figure className="arch-overview is-usage" aria-label="Architecture : le front Angular et les microservices Java émettent des événements, Kafka les transporte jusqu’au service de suivi, qui les indexe dans Elasticsearch pour les tableaux de bord Kibana et Grafana">
+      <figcaption>
+        <span>Vue d’ensemble</span>
+        <small>schéma simplifié</small>
+      </figcaption>
+      <div className="arch-flow">
+        <div className="arch-clients">
+          <Node title="Front Angular" sub="composant de suivi" items={["écrans et actions", "même identifiant que le back"]} />
+          <Node title="Microservices Java" sub="Spring Boot · hexagonal" items={["événements métier", "ex. : inventaire créé"]} />
+        </div>
+        <Link label="événements" />
+        <Node title="Kafka" sub="+ Schema Registry" items={["messages validés", "absorbe les pics"]} />
+        <Link label="consommateur" />
+        <Node accent title="Service de suivi" sub="Spring Boot · hexagonal" items={["enrichit et route", "sorties interchangeables"]} />
+        <Link label="indexation" />
+        <div className="arch-clients">
+          <Node title="Elasticsearch" sub="index par type d’événement" items={["rétention gérée (ILM)"]} />
+          <Node title="Kibana · Grafana" sub="tableaux de bord" items={["équipes produit", "alertes"]} />
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+const tools: [name: string, kind: string, verdict: "écarté" | "comparé" | "prototypé" | "retenu", why: string][] = [
+  ["Google Analytics", "analytics web", "écarté", "Trop généraliste, pas assez précis pour suivre un usage métier."],
+  ["Hotjar · LogRocket", "sessions front", "écarté", "Limités au navigateur : rien côté back-end."],
+  ["Prometheus", "métriques", "comparé", "Excellent pour des compteurs, pas pour des événements détaillés ; rétention courte."],
+  ["Matomo", "analytics open source", "prototypé", "Respecte le RGPD et s’héberge en interne ; abandonné après arbitrage en réunion."],
+  ["Amplitude", "product analytics SaaS", "prototypé", "Front et back, capture automatique… mais 10 graphiques en gratuit et des coûts cachés."],
+  ["Stack ELK + Grafana", "logs open source", "retenu", "Données maîtrisées, requêtes riches, passe à l’échelle. Exigeant à configurer."],
+];
+
+/** Les outils étudiés avant de coder, avec leur verdict. */
+export function ToolsTable() {
+  return (
+    <table className="arch-tools">
+      <thead>
+        <tr>
+          <th scope="col">Outil</th>
+          <th scope="col">Type</th>
+          <th scope="col">Verdict</th>
+          <th scope="col">Pourquoi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tools.map(([name, kind, verdict, why]) => (
+          <tr key={name}>
+            <th scope="row">{name}</th>
+            <td>{kind}</td>
+            <td>
+              <span className={`arch-verdict is-${verdict === "écarté" ? "out" : verdict === "retenu" ? "in" : verdict === "comparé" ? "seen" : "try"}`}>
+                {verdict}
+              </span>
+            </td>
+            <td>{why}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** Service de suivi hexagonal : des adaptateurs d'entrée et de sortie autour d'un cœur isolé. */
+export function LoggingHexagon() {
+  const adapter = (title: string, sub: string, solid?: boolean) => (
+    <div className={`arch-adapter${solid ? " is-solid" : ""}`}>
+      <strong>{title}</strong>
+      <span>{sub}</span>
+    </div>
+  );
+  return (
+    <div className="arch-hexa" role="img" aria-label="Le cœur métier du service de suivi reçoit les événements par une API REST puis par Kafka, et les envoie vers Elasticsearch, Amplitude ou Matomo par des adaptateurs interchangeables">
+      <div className="arch-adapters is-in">
+        <b>Adaptateurs d’entrée</b>
+        {adapter("API REST", "V1 · appel Feign")}
+        {adapter("Consommateur Kafka", "V2", true)}
+      </div>
+      <Link label="" />
+      <div className="arch-core">
+        <b>Cœur métier</b>
+        <strong>cas d’usage · services · ports</strong>
+        <span>ne connaît ni Kafka, ni Elasticsearch</span>
+      </div>
+      <Link label="port" />
+      <div className="arch-adapters is-out">
+        <b>Adaptateurs de sortie</b>
+        {adapter("Elasticsearch", "retenu", true)}
+        {adapter("Amplitude", "prototypé")}
+        {adapter("Matomo", "prototypé")}
+      </div>
+    </div>
+  );
+}
+
+/** De la preuve de concept REST à l'architecture événementielle. */
+export function LoggingVersions() {
+  return (
+    <div className="arch-versions">
+      <div className="arch-node">
+        <small>V1 · preuve de concept</small>
+        <strong>REST synchrone</strong>
+        <ul>
+          <li>un client Feign par service émetteur</li>
+          <li>valide l’échange et le format</li>
+          <li>simple, mais couplé</li>
+        </ul>
+      </div>
+      <p className="arch-limit">
+        <b>La limite</b>
+        <strong>un appel HTTP par action</strong>
+        ne tient pas des millions d’événements par jour
+      </p>
+      <div className="arch-node is-accent">
+        <small>V2 · événementiel</small>
+        <strong>Kafka + Schema Registry</strong>
+        <ul>
+          <li>producteur → topic → consommateur</li>
+          <li>messages validés par un schéma</li>
+          <li>Docker, orchestré par Kubernetes</li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/** Un identifiant commun pour relier un clic et son traitement serveur. */
+export function Correlation() {
+  return (
+    <ol className="arch-steps">
+      <li>
+        <strong>Au chargement de l’application</strong>
+        Le front demande au service de suivi l’identifiant de l’utilisateur.
+      </li>
+      <li>
+        <strong>Le même identifiant partout</strong>
+        Il est injecté dans l’outil de suivi du front et porté par les événements du back.
+      </li>
+      <li>
+        <strong>Un parcours lisible de bout en bout</strong>
+        Un clic dans l’interface et le traitement serveur qu’il déclenche se retrouvent côte à côte.
+      </li>
+    </ol>
+  );
+}

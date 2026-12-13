@@ -9,6 +9,7 @@ import Tilt from "@/components/Tilt";
 import Scramble from "@/components/Scramble";
 import HeroGlow from "@/components/HeroGlow";
 import BackToProjects from "@/components/BackToProjects";
+import ProjectVisual, { hasProjectVisual } from "@/components/ProjectVisual";
 
 function getProjectBySlug(slug: string) {
   return projects.find((p) => p.slug === slug);
@@ -85,6 +86,8 @@ export default async function ProjectPage({
                 sizes="(max-width: 1200px) 100vw, 1200px"
                 priority
               />
+            ) : hasProjectVisual(project.visual) ? (
+              <ProjectVisual visual={project.visual!} />
             ) : (
               <div className="project-art" aria-hidden="true">
                 <span>{project.tags[0]}</span>

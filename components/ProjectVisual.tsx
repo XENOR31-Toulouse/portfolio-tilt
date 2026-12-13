@@ -176,12 +176,97 @@ function RlsVisual() {
   );
 }
 
+// Flux d'événements JSON qui se déversent dans un index
+function LogsVisual() {
+  const events = [
+    ["inventaire.créé", "back"],
+    ["écran.ouvert", "front"],
+    ["filtre.appliqué", "front"],
+    ["export.lancé", "back"],
+  ];
+  return (
+    <svg viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
+      <g transform="translate(24 26)">
+        {events.map(([name, src], i) => (
+          <g key={name} transform={`translate(${i % 2 ? 14 : 0} ${i * 38})`}>
+            <rect className={i === 0 ? "pv-accent" : "pv-panel"} width="196" height="30" rx="8" />
+            <text className={`pv-mono${i === 0 ? " pv-on-accent" : ""}`} x="12" y="19">
+              {`{ "${name}" }`}
+            </text>
+            <text className="pv-mono" x="214" y="19">{src}</text>
+          </g>
+        ))}
+      </g>
+      <path className="pv-link" d="M278 60C310 60 310 98 336 98M278 136C310 136 310 98 336 98" />
+      <g transform="translate(336 44)">
+        <rect className="pv-window" width="116" height="108" rx="12" />
+        <text className="pv-mono" x="12" y="22">index</text>
+        {[0, 1, 2, 3].map((i) => (
+          <rect key={i} className={i === 0 ? "pv-strong" : "pv-line"} x="12" y={36 + i * 16} width={i === 0 ? 92 : 70 - i * 8} height="8" rx="4" />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+// Lanceur de tests end-to-end : étapes cochées, une en cours
+function E2eVisual() {
+  const steps = ["visite /stock", "clic [data-test=nouveau]", "saisie [data-test=nom]", "vérifie « Enregistré »"];
+  return (
+    <svg viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
+      <g transform="translate(28 22)">
+        <rect className="pv-window" width="420" height="200" rx="12" />
+        <Dots y={16} />
+        <text className="pv-mono" x="72" y="20">cypress · parcours.cy.ts</text>
+        <rect className="pv-line" y="32" width="420" height="1" />
+        {steps.map((t, i) => (
+          <g key={t} transform={`translate(16 ${48 + i * 30})`}>
+            <rect className={i === 3 ? "pv-accent" : "pv-ok"} width="18" height="18" rx="9" />
+            <text className="pv-mono" x="30" y="13">{t}</text>
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+// Liste de tâches avec leur état, une en erreur repérée
+function TasksVisual() {
+  const tasks = [
+    ["synchronisation", "pv-ok", 0.9],
+    ["import nocturne", "pv-ok", 1],
+    ["export", "pv-warn", 0.45],
+    ["calcul", "pv-accent", 0.7],
+  ] as const;
+  return (
+    <svg viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
+      <g transform="translate(28 22)">
+        <rect className="pv-window" width="420" height="200" rx="12" />
+        <Dots y={16} />
+        <text className="pv-mono" x="72" y="20">tâches · en direct</text>
+        <rect className="pv-line" y="32" width="420" height="1" />
+        {tasks.map(([name, cls, p], i) => (
+          <g key={name} transform={`translate(16 ${48 + i * 30})`}>
+            <circle className={cls} cx="7" cy="8" r="6" />
+            <text className="pv-mono" x="22" y="12">{name}</text>
+            <rect className="pv-faint" x="170" y="3" width="220" height="10" rx="5" />
+            <rect className={cls} x="170" y="3" width={220 * p} height="10" rx="5" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
 const visuals: Record<string, () => React.ReactNode> = {
   WEB: WebVisual,
   FLOW: FlowVisual,
   RUST: DesktopVisual,
   LIVE: LiveVisual,
   RLS: RlsVisual,
+  LOGS: LogsVisual,
+  E2E: E2eVisual,
+  TASKS: TasksVisual,
 };
 
 export function hasProjectVisual(visual?: string) {
