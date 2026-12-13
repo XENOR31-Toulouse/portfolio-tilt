@@ -58,6 +58,7 @@ export const projects: Project[] = [
 
   {
     slug: "frenchy-cover",
+    org: "frenchy",
     title: "Frenchy Cover — site vitrine & showroom 3D",
     date: "2026 — en cours",
     category: "Sites web",
@@ -230,6 +231,7 @@ export const projects: Project[] = [
   {
     // Produit personnel : on détaille l'architecture, jamais l'activité ni la marque.
     slug: "plateforme-commande-temps-reel",
+    org: "magnova",
     title: "Plateforme de commande en temps réel",
     date: "2026",
     category: "Applications",
@@ -251,7 +253,7 @@ export const projects: Project[] = [
       { label: "Statut", value: "Version 1 terminée, mise en ligne en préparation" },
     ],
     confidential:
-      "L’activité, le nom du produit et les données ne sont pas présentés. Seules l’architecture et les pratiques sont détaillées.",
+      "L’activité et les données ne sont pas présentées. Seules l’architecture et les pratiques sont détaillées.",
     related: "interfaces-web-et-architecture",
     content: (
       <>
