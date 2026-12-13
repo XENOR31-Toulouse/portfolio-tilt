@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { experienceYears, profile } from "@/lib/profile";
+import { experienceYears, profile, statusLine } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import ProjectCard from "@/components/ProjectCard";
 import Tilt from "@/components/Tilt";
@@ -40,8 +40,10 @@ export default function Home() {
                 <strong className="hero-name">Axel Ibanez</strong>
                 <p className="hero-status">
                   <span className="status-dot" aria-hidden="true" />
-                  {profile.status} · Toulouse
-                  <span className="hero-status-extra"> · actuellement chez {profile.company}</span>
+                  <span>
+                    {statusLine}
+                    <span className="hero-status-extra"> · Toulouse</span>
+                  </span>
                 </p>
               </div>
             </div>

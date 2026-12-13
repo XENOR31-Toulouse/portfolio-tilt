@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { experienceYears, profile } from "@/lib/profile";
+import { experienceYears, profile, statusLine } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import { period } from "@/lib/period";
 import { projectCount, skillTag } from "@/lib/skills";
@@ -88,7 +88,7 @@ export default function CvPage() {
             </div>
             <p className="cv-status">
               <span className="status-dot" aria-hidden="true" />
-              En poste chez {profile.company} · {profile.status.toLowerCase()}
+              {statusLine}
             </p>
             <dl className="cv-figures">
               <div>

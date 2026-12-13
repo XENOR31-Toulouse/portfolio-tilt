@@ -117,3 +117,6 @@ export const profile = {
   ],
   interests: ["Cinéma", "PC building", "Homelabbing", "Automobile"]
 } as const;
+
+// « En poste chez Omena · ouvert aux opportunités » : la même phrase sur l'accueil et le CV
+export const statusLine = `En poste chez ${profile.company} · ${profile.status.toLowerCase()}`;
