@@ -111,6 +111,7 @@ export const projects: Project[] = [
   {
     // Produit SaaS (projet pro) : on détaille l'architecture, jamais le métier ni le client.
     slug: "interfaces-web-et-architecture",
+    org: "omena",
     title: "Produit SaaS — de l’interface au serveur",
     date: "2025 — 2026",
     category: "Applications",
@@ -131,7 +132,7 @@ export const projects: Project[] = [
       { label: "Mon rôle", value: "Développeur full stack : conception et développement, du front au déploiement" },
     ],
     confidential:
-      "Le métier, le client et les données ne sont pas présentés. Seules l’architecture et les pratiques sont détaillées.",
+      "Le métier et les données ne sont pas présentés. Seules l’architecture et les pratiques sont détaillées.",
     related: "application-desktop-rust",
     content: (
       <>
@@ -371,6 +372,7 @@ export const projects: Project[] = [
   {
     // Produit personnel : on détaille l'architecture, jamais le domaine ni ses règles.
     slug: "saas-multi-organisation",
+    org: "omena",
     title: "SaaS multi-organisation",
     date: "2026",
     category: "Applications",
@@ -387,7 +389,7 @@ export const projects: Project[] = [
       { value: "2", label: "versions : prototype puis SaaS" },
     ],
     facts: [
-      { label: "Type", value: "Produit SaaS — projet personnel" },
+      { label: "Type", value: "Produit SaaS — projet professionnel" },
       { label: "Mon rôle", value: "Conception, architecture et développement, de la V1 à la V2" },
       { label: "Statut", value: "V1 utilisée ; V2 fonctionnelle, pas encore déployée" },
     ],
@@ -502,6 +504,7 @@ export const projects: Project[] = [
   },
   {
     slug: "orchestration-workflows-applicatifs",
+    org: "omena",
     title: "Orchestration et automatisation applicative",
     date: "2026",
     category: "Automatisation",
@@ -536,6 +539,7 @@ export const projects: Project[] = [
   {
     // Outil pro : on décrit la console, jamais le produit supervisé ni ses clients.
     slug: "application-desktop-rust",
+    org: "omena",
     title: "Console native de supervision et de déploiement — Rust",
     date: "2026",
     category: "Infrastructure",
@@ -1023,6 +1027,7 @@ export const projects: Project[] = [
   },
   {
     slug: "integration-saas-automatisation",
+    org: "omena",
     title: "Intégration SaaS & automatisation",
     date: "2025 — en cours",
     category: "Automatisation",
