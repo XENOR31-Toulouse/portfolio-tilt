@@ -1031,7 +1031,7 @@ export const projects: Project[] = [
     slug: "integration-saas-automatisation",
     org: "omena",
     title: "Intégration SaaS & automatisation",
-    date: "2025 — en cours",
+    date: "2025",
     category: "Automatisation",
     description:
       "Connexion d’outils SaaS à travers des scénarios automatisés et des échanges de données contrôlés.",
