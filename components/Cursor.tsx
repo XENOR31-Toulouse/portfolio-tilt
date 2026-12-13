@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 const magnetic = ".button, .nav-contact";
 const interactive = "a, button, label, summary, select, [role='button']";
-// Là où le curseur texte du système s'affiche : le curseur du site s'efface pour ne pas en montrer deux
+// Champs de saisie : le curseur du site prend la forme d'une barre de texte
 const textField =
   "textarea, [contenteditable], input:not([type='radio']):not([type='checkbox']):not([type='submit']):not([type='button'])";
 

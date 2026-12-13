@@ -1888,17 +1888,21 @@ h3 {
 .cursor-dot.is-visible {
   opacity: 1;
 }
+/* Le curseur du site partout : celui du système ne réapparaît nulle part (pas même sur les champs) */
 html.custom-cursor,
 html.custom-cursor * {
-  cursor: none;
+  cursor: none !important;
 }
-/* Champs de saisie : curseur texte du système, le curseur du site s'efface */
-html.custom-cursor :is(input:not([type="radio"], [type="checkbox"], [type="submit"], [type="button"]), textarea, [contenteditable]) {
-  cursor: auto;
+/* Sur un champ de saisie, le point devient une barre de texte et l'anneau se resserre */
+.cursor-dot.is-text {
+  width: 2px;
+  height: 22px;
+  margin: -11px 0 0 -1px;
+  border-radius: 1px;
 }
-.cursor-dot.is-text,
 .cursor-ring.is-text {
-  opacity: 0;
+  scale: 0.55;
+  opacity: 0.45;
 }
 .next-project {
   position: relative;
