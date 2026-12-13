@@ -1373,6 +1373,13 @@ h3 {
   background: var(--on-accent);
   color: var(--yellow);
 }
+/* Le bouton « Copier l'email » garde l'encre sombre sur le jaune */
+.cv-final-cta .button.copy-email:not(.is-copied),
+.cv-final-cta .button.copy-email:not(.is-copied):hover {
+  border-color: var(--on-accent);
+  background: transparent;
+  color: var(--on-accent);
+}
 .cv-final-pdf {
   width: fit-content;
   margin-top: 16px;
