@@ -41,7 +41,8 @@ export default async function ProjectPage({
   if (!project) return notFound();
 
   const index = projects.indexOf(project);
-  const next = projects[(index + 1) % projects.length];
+  const related = project.related ? getProjectBySlug(project.related) : undefined;
+  const next = related ?? projects[(index + 1) % projects.length];
   const nextIndex = projects.indexOf(next);
   const nextCover = next.cover ?? next.gallery?.[0];
   const [banner, ...gallery] = project.cover
@@ -73,6 +74,9 @@ export default async function ProjectPage({
 
       <div className="shell">
         <ViewTransition name={`project-${project.slug}`} share="morph" default="none">
+          {project.banner ? (
+            <div className="project-banner is-diagram">{project.banner}</div>
+          ) : (
           <Tilt className={`project-banner visual-${index % 3}`} max={4}>
             {banner ? (
               <Image
@@ -91,11 +95,28 @@ export default async function ProjectPage({
             )}
             <span className="glare" aria-hidden="true" />
           </Tilt>
+          )}
         </ViewTransition>
+        {project.stats && (
+          <dl className="project-stats">
+            {project.stats.map((s) => (
+              <div key={s.label} data-reveal>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
 
       <section className="shell project-body">
         <aside className="project-facts" data-reveal>
+          {project.facts?.map((f) => (
+            <div key={f.label}>
+              <p className="eyebrow">{f.label.toUpperCase()}</p>
+              <p>{f.value}</p>
+            </div>
+          ))}
           {project.category && (
             <div>
               <p className="eyebrow">CATÉGORIE</p>
@@ -132,6 +153,12 @@ export default async function ProjectPage({
               ))}
             </div>
           ) : null}
+          {project.confidential && (
+            <div className="project-confidential">
+              <p className="eyebrow">CONFIDENTIALITÉ</p>
+              <p>{project.confidential}</p>
+            </div>
+          )}
         </aside>
 
         <div>
@@ -161,7 +188,7 @@ export default async function ProjectPage({
         className="shell next-project"
         data-reveal="title"
       >
-        <span className="eyebrow">PROJET SUIVANT</span>
+        <span className="eyebrow">{related ? "PROJET LIÉ" : "PROJET SUIVANT"}</span>
         <strong>
           {next.title} <span aria-hidden="true">↗</span>
         </strong>

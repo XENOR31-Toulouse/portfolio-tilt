@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { SaasOverview, Hexagon, DeliveryPipeline } from "@/components/SaasDiagrams";
 
 /**
  * Project type definition
@@ -24,6 +25,11 @@ export type Project = {
   gallery?: string[];
   links?: { label: string; href: string }[];
   content?: ReactNode; // long text or JSX structure
+  banner?: ReactNode; // visuel sur mesure (schéma) à la place de la couverture
+  stats?: { value: string; label: string }[];
+  facts?: { label: string; value: string }[];
+  confidential?: string;
+  related?: string; // slug du projet lié, affiché à la place du « projet suivant »
 };
 
 /**
@@ -84,45 +90,120 @@ export const projects: Project[] = [
     ),
   },
   {
+    // Produit SaaS (projet pro) : on détaille l'architecture, jamais le métier ni le client.
     slug: "interfaces-web-et-architecture",
-    title: "Interfaces web & architecture applicative",
-    date: "2026",
+    title: "Produit SaaS — de l’interface au serveur",
+    date: "2025 — 2026",
     category: "Applications",
     featured: true,
     visual: "WEB",
     description:
-      "Interfaces complémentaires, composants réutilisables et services applicatifs découplés.",
-    tags: ["React", "Angular", "TypeScript", "Java", "Architecture logicielle"],
+      "Une application mobile installable, un back-office web et une API Java partagée, déployés en conteneurs.",
+    tags: ["React", "Angular", "Spring Boot", "PWA", "Vite", "TypeScript", "Java 21", "PostgreSQL", "Flyway", "Docker Compose", "GitHub Actions", "VPS"],
+    banner: <SaasOverview />,
+    stats: [
+      { value: "2", label: "interfaces : mobile et back-office" },
+      { value: "1", label: "API REST centrale en Java" },
+      { value: "3", label: "couches d’architecture hexagonale" },
+      { value: "100 %", label: "des services conteneurisés" },
+    ],
+    facts: [
+      { label: "Type", value: "Produit SaaS — projet professionnel" },
+      { label: "Mon rôle", value: "Développeur full stack : conception et développement, du front au déploiement" },
+    ],
+    confidential:
+      "Le métier, le client et les données ne sont pas présentés. Seules l’architecture et les pratiques sont détaillées.",
+    related: "application-desktop-rust",
     content: (
       <>
-        <h2>Conception des interfaces</h2>
+        <h2>Un produit, deux usages, une seule source de vérité</h2>
         <p>
-          Développement d’interfaces adaptées à plusieurs formats et contextes
-          d’utilisation. Attention portée à la navigation, à la cohérence
-          des composants et à la gestion des états.
+          Le produit s’utilise dans deux contextes : en mobilité sur
+          téléphone, et au bureau pour administrer et piloter. Plutôt que deux
+          back-ends, une seule API porte les règles et les données ; chaque
+          interface est optimisée pour son usage.
         </p>
-        <h2>Organisation du code</h2>
-        <ul>
-          <li>
-            Séparation entre présentation, règles applicatives et échanges de
-            données afin de limiter le couplage.
-          </li>
-          <li>
-            Définition de contrats explicites entre les modules et
-            réutilisation de composants lorsque cela est pertinent.
-          </li>
-          <li>
-            Traitement des erreurs, validation des données et prise en compte
-            des usages mobiles.
-          </li>
-        </ul>
-        <h2>Qualité</h2>
+        <h2>Deux interfaces adaptées à leur contexte</h2>
+        <div className="arch-cards">
+          <div className="arch-node">
+            <strong>PWA · React + Vite</strong>
+            <span>Application mobile</span>
+            <ul>
+              <li>installable, sans passer par un store</li>
+              <li>pensée mobile d’abord</li>
+              <li>gestion des états applicatifs</li>
+              <li>contraintes propres aux PWA : installation, cache, mises à jour</li>
+            </ul>
+          </div>
+          <div className="arch-node">
+            <strong>Dashboard · Angular</strong>
+            <span>Back-office web</span>
+            <ul>
+              <li>écrans d’administration et de pilotage</li>
+              <li>composants réutilisables</li>
+              <li>échanges typés avec l’API (TypeScript)</li>
+              <li>validation des saisies</li>
+            </ul>
+          </div>
+        </div>
+        <h2>Une API Java en architecture hexagonale</h2>
         <p>
-          Maintenabilité, revues de code, tests et documentation : des choix
-          pensés pour faciliter les évolutions du produit. La description
-          porte sur les pratiques de développement, sans dévoiler de schéma
-          d’exploitation interne.
+          L’API centrale en Java 21 et Spring Boot sépare le domaine, les cas
+          d’usage et les adaptateurs techniques. C’est ce qui permet au produit
+          d’évoluer sans tout réécrire.
         </p>
+        <div className="arch-hex-block">
+          <Hexagon />
+          <dl className="arch-points">
+            <div>
+              <dt>Domaine indépendant</dt>
+              <dd>Les règles métier ne dépendent ni de Spring, ni de la base : elles se testent seules, vite.</dd>
+            </div>
+            <div>
+              <dt>Cas d’usage explicites</dt>
+              <dd>Chaque action de l’application est un cas d’usage nommé, qui passe par des ports (interfaces).</dd>
+            </div>
+            <div>
+              <dt>Adaptateurs remplaçables</dt>
+              <dd>Contrôleurs REST en entrée, persistance PostgreSQL en sortie : on peut changer l’un sans toucher au cœur.</dd>
+            </div>
+            <div>
+              <dt>Pourquoi pour un SaaS</dt>
+              <dd>Le produit évolue souvent : le cœur reste stable pendant que les interfaces et l’infrastructure bougent.</dd>
+            </div>
+          </dl>
+        </div>
+        <h2>Des données versionnées et protégées</h2>
+        <dl className="arch-points">
+          <div>
+            <dt>PostgreSQL</dt>
+            <dd>Base relationnelle unique, partagée par les deux interfaces à travers l’API.</dd>
+          </div>
+          <div>
+            <dt>Migrations Flyway</dt>
+            <dd>Chaque évolution du schéma est un script versionné, appliqué de la même façon en développement et en production.</dd>
+          </div>
+          <div>
+            <dt>Accès contrôlés côté serveur</dt>
+            <dd>Les droits sont vérifiés par l’API, jamais seulement dans l’interface.</dd>
+          </div>
+        </dl>
+        <h2>Livrer souvent, sans casse</h2>
+        <p>
+          Les environnements de développement et de production sont décrits
+          avec Docker Compose. Chaque push passe par des validations
+          automatiques avant d’être déployé sur le VPS.
+        </p>
+        <DeliveryPipeline />
+        <h2>Ce que ce projet démontre</h2>
+        <ol className="arch-skills">
+          <li><strong>Concevoir un SaaS de bout en bout</strong>De l’interface au serveur : découpage, contrats d’API, déploiement.</li>
+          <li><strong>Back-end Java structuré</strong>Spring Boot en architecture hexagonale, domaine testable.</li>
+          <li><strong>Deux front-ends, deux usages</strong>PWA React pour le mobile, back-office Angular pour le bureau.</li>
+          <li><strong>Données qui évoluent proprement</strong>PostgreSQL et migrations Flyway versionnées.</li>
+          <li><strong>Livrer en continu</strong>GitHub Actions, images Docker, VPS en Docker Compose.</li>
+          <li><strong>Garder le secret</strong>Expliquer une architecture sans exposer le métier d’un client.</li>
+        </ol>
       </>
     ),
   },

@@ -5,8 +5,10 @@ import Scramble from "@/components/Scramble";
 import HeroGlow from "@/components/HeroGlow";
 export const metadata = { title: "Projets — Axel Ibanez" };
 export default function ProjectsIndex() {
-  const summaries = projects.map(({ content, ...p }) => {
+  // Les cartes n'ont besoin ni du contenu ni du schéma de la page détail
+  const summaries = projects.map(({ content, banner, ...p }) => {
     void content;
+    void banner;
     return p;
   });
   return (
