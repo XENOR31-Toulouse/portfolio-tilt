@@ -25,7 +25,9 @@ export default function LegalPage() {
             <span style={delay(1)}>Mentions légales</span>
           </span>
           <span className="hero-line">
-            <em style={delay(2)}>& confidentialité.</em>
+            <em style={delay(2)}>
+              & <span className="scribble">confidentialité.</span>
+            </em>
           </span>
         </h1>
         <p className="intro muted enter" style={delay(4)}>

@@ -30,7 +30,9 @@ export default function ProjectsIndex() {
             <span style={delay(1)}>Des idées qui</span>
           </span>{" "}
           <span className="hero-line">
-            <em style={delay(2)}>prennent forme.</em>
+            <em style={delay(2)}>
+              prennent <span className="scribble">forme.</span>
+            </em>
           </span>
         </h1>
         <div className="projects-sub">

@@ -24,7 +24,9 @@ export default function NotFound() {
             <span style={delay(2)}>Cette page</span>
           </span>
           <span className="hero-line">
-            <em style={delay(3)}>n’existe pas (encore).</em>
+            <em style={delay(3)}>
+              n’existe pas <span className="scribble">(encore).</span>
+            </em>
           </span>
         </h1>
         <p className="intro muted enter" style={delay(5)}>

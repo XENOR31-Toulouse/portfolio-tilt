@@ -39,7 +39,9 @@ export default function CvPage() {
               <span style={delay(1)}>Du parcours.</span>
             </span>
             <span className="hero-line">
-              <em style={delay(2)}>À la pratique.</em>
+              <em style={delay(2)}>
+                À la <span className="scribble">pratique.</span>
+              </em>
             </span>
           </h1>
           <p className="intro muted enter" style={delay(4)}>
@@ -100,8 +102,8 @@ export default function CvPage() {
         <div className="cv-main-column">
           <section className="cv-block" aria-labelledby="cv-experience-title">
             <div data-reveal="title">
-              <p className="eyebrow"><Scramble text="01 / EXPÉRIENCE" /></p>
-              <h2 id="cv-experience-title">Concevoir. Développer. <em>Livrer.</em></h2>
+              <p className="eyebrow"><span className="eyebrow-num">01 /</span> <Scramble text="EXPÉRIENCE" /></p>
+              <h2 id="cv-experience-title">Concevoir. Développer. <em className="scribble">Livrer.</em></h2>
             </div>
             <ol className="cv-experience-list">
               {profile.experience.map((experience) => (
@@ -126,8 +128,8 @@ export default function CvPage() {
 
           <section className="cv-block" aria-labelledby="cv-projects-title">
             <div data-reveal="title">
-              <p className="eyebrow"><Scramble text="02 / RÉALISATIONS RÉCENTES" /></p>
-              <h2 id="cv-projects-title">La technique <em>en action.</em></h2>
+              <p className="eyebrow"><span className="eyebrow-num">02 /</span> <Scramble text="RÉALISATIONS RÉCENTES" /></p>
+              <h2 id="cv-projects-title">La technique <em className="scribble">en action.</em></h2>
             </div>
             <p className="muted cv-section-intro" data-reveal>
               Une sélection de réalisations professionnelles présentées par leur
@@ -158,7 +160,7 @@ export default function CvPage() {
 
         <aside className="cv-side-column">
           <section className="cv-side-card" data-reveal aria-labelledby="cv-skills-title">
-            <p className="eyebrow"><Scramble text="03 / BOÎTE À OUTILS" /></p>
+            <p className="eyebrow"><span className="eyebrow-num">03 /</span> <Scramble text="BOÎTE À OUTILS" /></p>
             <h2 id="cv-skills-title">Compétences</h2>
             {expertise.map((group) => (
               <div className="cv-skill-group" key={group.label}>
@@ -171,7 +173,7 @@ export default function CvPage() {
           </section>
 
           <section className="cv-side-card" data-reveal aria-labelledby="cv-training-title">
-            <p className="eyebrow"><Scramble text="04 / FORMATION" /></p>
+            <p className="eyebrow"><span className="eyebrow-num">04 /</span> <Scramble text="FORMATION" /></p>
             <h2 id="cv-training-title">Diplômes</h2>
             <div className="cv-education-list">
               {profile.education.map((education) => (
@@ -185,7 +187,7 @@ export default function CvPage() {
           </section>
 
           <section className="cv-side-card" data-reveal aria-labelledby="cv-about-title">
-            <p className="eyebrow"><Scramble text="05 / EN DEHORS DU CODE" /></p>
+            <p className="eyebrow"><span className="eyebrow-num">05 /</span> <Scramble text="EN DEHORS DU CODE" /></p>
             <h2 id="cv-about-title">Curiosité & échanges</h2>
             <h3 className="cv-subheading">Langues</h3>
             <ul className="cv-mini-list">
@@ -205,7 +207,7 @@ export default function CvPage() {
       <section className="shell cv-final-cta" data-reveal="title" aria-label="Télécharger mon CV">
         <div>
           <p className="eyebrow"><Scramble text="GARDONS LE CONTACT" /></p>
-          <h2>Un parcours à découvrir, <em>un projet à construire.</em></h2>
+          <h2>Un parcours à découvrir, <em className="scribble">un projet à construire.</em></h2>
           <p className="muted">Vous pouvez consulter cette page ou récupérer mon CV au format PDF.</p>
         </div>
         <a className="button primary" href={cvPdf} download="Axel_Ibanez_CV.pdf">
