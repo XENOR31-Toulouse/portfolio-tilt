@@ -31,6 +31,56 @@ export type Project = {
 export const projects: Project[] = [
 
   {
+    slug: "frenchy-cover",
+    title: "Frenchy Cover — site vitrine & showroom 3D",
+    date: "2026 — en cours",
+    category: "Sites web",
+    description:
+      "Site d’un atelier de covering automobile, avec une visite 3D de la voiture pilotée au défilement.",
+    tags: ["Three.js", "WebGL", "Vite", "JavaScript", "Design éditorial"],
+    cover: "/images/projects/frenchy-cover/frenchy-cover.jpg",
+    content: (
+      <>
+        <h2>Contexte</h2>
+        <p>
+          Site vitrine pour Frenchy Cover, un atelier de covering, film de
+          protection, vitres teintées et esthétique automobile. L’objectif :
+          un site premium qui donne envie de confier sa voiture à l’atelier et
+          qui mène naturellement vers une demande de devis.
+        </p>
+        <h2>Showroom 3D</h2>
+        <ul>
+          <li>
+            Scène Three.js d’une berline dans un studio éclairé sur mesure, avec
+            des cadrages qui s’adaptent à la taille de l’écran.
+          </li>
+          <li>
+            Visite au défilement dans l’ordre de l’atelier : préparation,
+            covering, film de protection, vitres teintées, puis finale sur les
+            phares.
+          </li>
+          <li>
+            Choix de la couleur et de la finition en direct, repris jusque dans
+            la demande de devis.
+          </li>
+        </ul>
+        <h2>Pages et parcours</h2>
+        <p>
+          Pages intérieures en mise en page éditoriale : grandes photos en tête
+          de page, chapitres alternés, avant/après au défilement. Devis en trois
+          étapes avec envoi de photos, galerie de réalisations filtrable et
+          barre d’appel sur mobile.
+        </p>
+        <h2>Méthode</h2>
+        <p>
+          Maquettes comparées puis validées avec le client avant chaque
+          intégration. Le site est en démonstration auprès du client ; les
+          contenus définitifs et l’hébergement restent à finaliser.
+        </p>
+      </>
+    ),
+  },
+  {
     slug: "interfaces-web-et-architecture",
     title: "Interfaces web & architecture applicative",
     date: "2026",
