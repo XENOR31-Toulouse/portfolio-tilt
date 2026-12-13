@@ -15,7 +15,7 @@ export const profile = {
   about:
     "Je conçois et fais évoluer des applications web et des outils logiciels, de l’interface jusqu’au déploiement, avec une attention particulière à la maintenabilité, à la qualité du code et à l’expérience utilisateur. Développeur full stack chez Omena depuis 2025, je mène aussi des projets indépendants : plateforme web, sites vitrines, visite 3D.",
   contact: {
-    email: "axel.ibanez31000@gmail.com",
+    email: "contact@axelibanez.dev",
   },
   links: {
     linkedin: "https://www.linkedin.com/in/axel-ibanez-9a2918193",
