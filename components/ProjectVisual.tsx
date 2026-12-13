@@ -117,10 +117,71 @@ function DesktopVisual() {
   );
 }
 
+// Tableau de commandes en direct, en trois colonnes
+function LiveVisual() {
+  const cols = [
+    ["à valider", [1, 1, 0]],
+    ["en cours", [2, 0]],
+    ["prêt", [1]],
+  ] as const;
+  return (
+    <svg viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
+      <g transform="translate(28 30)">
+        <rect className="pv-window" width="420" height="200" rx="12" />
+        <Dots y={16} />
+        <text className="pv-mono" x="72" y="20">direct · 3 écrans synchronisés</text>
+        <rect className="pv-line" y="32" width="420" height="1" />
+        {cols.map(([label, cards], c) => (
+          <g key={label} transform={`translate(${14 + c * 136} 44)`}>
+            <text className="pv-mono" x="2" y="10">{label}</text>
+            {cards.map((k, i) => (
+              <g key={i} transform={`translate(0 ${20 + i * 40})`}>
+                <rect className={k === 2 ? "pv-accent" : "pv-panel"} width="124" height="32" rx="8" />
+                <rect className={k === 2 ? "pv-window" : "pv-strong"} x="10" y="10" width="34" height="12" rx="4" />
+                <rect className="pv-soft" x="52" y="14" width="56" height="4" rx="2" />
+              </g>
+            ))}
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+// Plusieurs organisations, une table : seules les lignes de l'organisation A ressortent
+function RlsVisual() {
+  const rows = ["a", "b", "a", "c", "a"];
+  return (
+    <svg viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
+      {["A", "B", "C"].map((o, i) => (
+        <g key={o} transform={`translate(24 ${34 + i * 46})`} className={i === 0 ? "pv-node is-hot" : "pv-node"}>
+          <rect width="84" height="34" rx="10" />
+          <circle cx="18" cy="17" r="3.5" />
+          <text x="30" y="21.5">Org. {o}</text>
+        </g>
+      ))}
+      <path className="pv-link" d="M108 51C150 51 150 98 196 98" />
+      <g transform="translate(196 22)">
+        <rect className="pv-window" width="256" height="152" rx="12" />
+        <text className="pv-mono" x="14" y="20">table · RLS</text>
+        <rect className="pv-line" y="30" width="256" height="1" />
+        {rows.map((r, i) => (
+          <g key={i} transform={`translate(14 ${42 + i * 21})`}>
+            <rect className={r === "a" ? "pv-accent" : "pv-faint"} width="12" height="12" rx="6" />
+            <rect className={r === "a" ? "pv-strong" : "pv-faint"} x="22" y="3" width={r === "a" ? 150 : 120} height="6" rx="3" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
 const visuals: Record<string, () => React.ReactNode> = {
   WEB: WebVisual,
   FLOW: FlowVisual,
   RUST: DesktopVisual,
+  LIVE: LiveVisual,
+  RLS: RlsVisual,
 };
 
 export function hasProjectVisual(visual?: string) {

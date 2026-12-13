@@ -1949,8 +1949,13 @@ html.custom-cursor :is(input, textarea, select, [contenteditable]) {
   background: var(--surface);
   padding: 18px;
 }
-.pv-rust {
+.pv-rust,
+.pv-live {
   background: var(--surface-3);
+}
+.pv-rls {
+  background: var(--surface);
+  padding: 12px;
 }
 .pv-window {
   fill: #100e15;
@@ -2742,7 +2747,7 @@ button.nav-contact {
 }
 .arch-pipeline {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr));
   gap: 28px;
   margin: 24px 0 0;
   padding: 0;
@@ -2881,5 +2886,283 @@ button.nav-contact {
     left: 50%;
     top: -20px;
     translate: -50% 0;
+  }
+}
+
+/* Schémas des autres fiches produit */
+.arch-overview.is-wide .arch-flow {
+  gap: 12px;
+}
+.arch-overview.is-wide .arch-clients {
+  width: 200px;
+}
+.arch-overview.is-wide .arch-services .arch-node {
+  width: 220px;
+}
+.arch-overview.is-wide .arch-services .arch-node + .arch-link + .arch-node,
+.arch-overview.is-wide .arch-flow > .arch-node {
+  width: 180px;
+}
+.arch-overview.is-wide .arch-link {
+  min-width: 70px;
+}
+.arch-exts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.arch-ext {
+  padding: 8px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  font-size: 11px;
+  color: var(--faint);
+}
+.arch-ext strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.arch-orgs {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+.arch-orgs b {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+}
+.arch-orgs b:nth-child(2) {
+  background: var(--accent-light);
+}
+.arch-orgs b:nth-child(3) {
+  background: #8f7ab8;
+}
+.arch-node small,
+.arch-versions small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.arch-node.is-accent small {
+  color: var(--accent);
+}
+.arch-versions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.arch-versions .arch-link {
+  min-width: 70px;
+}
+.arch-rls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 28px 0 24px;
+}
+.arch-rls > .arch-node {
+  flex: 0 0 170px;
+}
+.arch-rls .arch-link {
+  min-width: 44px;
+}
+.arch-rls .arch-link:nth-of-type(2) {
+  min-width: 90px;
+}
+.arch-policy {
+  flex: 0 0 150px;
+  padding: 12px;
+  border: 1px solid var(--accent-600);
+  border-radius: 12px;
+  background: #1d1726;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.arch-policy b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.arch-rls table {
+  flex: 1;
+  min-width: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.arch-rls th {
+  padding: 8px 12px;
+  background: var(--surface-2);
+  text-align: left;
+  font-weight: 700;
+  color: var(--ink);
+}
+.arch-rls th + th,
+.arch-rls td + td {
+  text-align: right;
+  color: var(--faint);
+  font-weight: 500;
+}
+.arch-rls td {
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+}
+.arch-rls tr.is-visible td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+.arch-rls tr:not(.is-visible) {
+  opacity: 0.55;
+}
+.arch-rls i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+.dot-a {
+  background: var(--accent);
+}
+.dot-b {
+  background: var(--accent-light);
+}
+.dot-c {
+  background: #8f7ab8;
+}
+.arch-modules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.arch-modules > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.arch-modules > p b {
+  margin-right: 8px;
+  color: var(--ink);
+}
+.arch-layers {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.project-content .arch-layers li {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.arch-layers li::before {
+  content: none;
+}
+.arch-cards.is-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.arch-cards.is-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.arch-points.is-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+  margin-top: 24px;
+}
+.project-content p + .arch-points,
+.project-content .arch-pipeline + .arch-points {
+  margin-top: 24px;
+}
+
+@media (max-width: 1000px) {
+  .arch-overview.is-wide .arch-clients,
+  .arch-overview.is-wide .arch-services .arch-node,
+  .arch-overview.is-wide .arch-services .arch-node + .arch-link + .arch-node,
+  .arch-overview.is-wide .arch-flow > .arch-node {
+    width: auto;
+  }
+  .arch-overview.is-wide .arch-clients {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .arch-overview.is-wide .arch-services .arch-node {
+    flex: 1;
+  }
+  .arch-cards.is-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .arch-rls {
+    flex-wrap: wrap;
+  }
+  .arch-rls table {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .arch-overview.is-wide .arch-clients,
+  .arch-cards.is-3,
+  .arch-cards.is-4,
+  .arch-points.is-2,
+  .arch-modules {
+    grid-template-columns: 1fr;
+  }
+  .arch-versions {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+  .arch-versions .arch-link {
+    justify-self: center;
+  }
+  .arch-versions .arch-link::after,
+  .arch-rls .arch-link::after {
+    width: 2px;
+    height: 22px;
+    background: linear-gradient(180deg, var(--accent-700), var(--accent));
+    mask: linear-gradient(180deg, #000 calc(100% - 6px), transparent 0);
+  }
+  .arch-rls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .arch-rls > .arch-node,
+  .arch-policy {
+    flex: none;
+  }
+  .arch-rls .arch-link {
+    align-self: center;
+  }
+  .arch-rls table {
+    flex: none;
+    width: 100%;
   }
 }

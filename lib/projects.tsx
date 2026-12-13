@@ -1,5 +1,16 @@
 import type { ReactNode } from "react"
-import { SaasOverview, Hexagon, DeliveryPipeline } from "@/components/SaasDiagrams";
+import {
+  SaasOverview,
+  Hexagon,
+  DeliveryPipeline,
+  Pipeline,
+  OrderOverview,
+  MultiTenantOverview,
+  RlsDiagram,
+  Versions,
+  Modules,
+  Node,
+} from "@/components/SaasDiagrams";
 
 /**
  * Project type definition
@@ -99,7 +110,7 @@ export const projects: Project[] = [
     visual: "WEB",
     description:
       "Une application mobile installable, un back-office web et une API Java partagée, déployés en conteneurs.",
-    tags: ["React", "Angular", "Spring Boot", "PWA", "Vite", "TypeScript", "Java 21", "PostgreSQL", "Flyway", "Docker Compose", "GitHub Actions", "VPS"],
+    tags: ["React", "Angular", "Spring Boot", "PWA", "Vite", "TypeScript", "Java", "Architecture hexagonale", "PostgreSQL", "Flyway", "Docker Compose", "GitHub Actions", "VPS"],
     banner: <SaasOverview />,
     stats: [
       { value: "2", label: "interfaces : mobile et back-office" },
@@ -208,6 +219,280 @@ export const projects: Project[] = [
     ),
   },
   {
+    // Produit personnel : on détaille l'architecture, jamais l'activité ni la marque.
+    slug: "plateforme-commande-temps-reel",
+    title: "Plateforme de commande en temps réel",
+    date: "2026",
+    category: "Applications",
+    featured: true,
+    visual: "LIVE",
+    description:
+      "Le client commande depuis son téléphone, l’équipe suit tout en direct, et la production part seule vers un poste local.",
+    tags: ["SvelteKit", "TypeScript", "SQLite", "SSE", "Stripe", "Vitest", "Docker", "Caddy", "VPS"],
+    banner: <OrderOverview />,
+    stats: [
+      { value: "3", label: "interfaces : client, équipe, écran public" },
+      { value: "1", label: "seul déployable, SvelteKit + SQLite" },
+      { value: "17", label: "fichiers de tests automatisés" },
+      { value: "≈ 12 k", label: "lignes de Svelte et TypeScript" },
+    ],
+    facts: [
+      { label: "Type", value: "Produit SaaS — projet personnel" },
+      { label: "Mon rôle", value: "Conception, design, développement et déploiement, seul" },
+      { label: "Statut", value: "Version 1 terminée, mise en ligne en préparation" },
+    ],
+    confidential:
+      "L’activité, le nom du produit et les données ne sont pas présentés. Seules l’architecture et les pratiques sont détaillées.",
+    related: "interfaces-web-et-architecture",
+    content: (
+      <>
+        <h2>Un monolithe simple, pensé pour le terrain</h2>
+        <p>
+          Une seule application SvelteKit rend les pages, sert l’API et pousse
+          le temps réel ; les données tiennent dans SQLite. Pas de
+          microservices : le produit se déploie sur le plus petit VPS, se
+          sauvegarde en un fichier et se met à jour en une commande.
+        </p>
+        <dl className="arch-points">
+          <div>
+            <dt>Taille d’architecture assumée</dt>
+            <dd>Le bon outil pour le volume réel : un déployable, une base embarquée, zéro service à orchestrer.</dd>
+          </div>
+          <div>
+            <dt>Logique métier testée à part</dt>
+            <dd>Calculs, commandes et génération de documents sont des modules purs, couverts par Vitest.</dd>
+          </div>
+          <div>
+            <dt>Données qui évoluent</dt>
+            <dd>Migrations de schéma au démarrage, testées comme le reste.</dd>
+          </div>
+        </dl>
+        <h2>Trois interfaces, une seule application</h2>
+        <div className="arch-cards is-3">
+          <Node title="Parcours client" sub="web mobile, ouvert par QR code" items={["3 étapes, sans compte ni installation", "édition d’image au geste : glisser, pincer, pivoter", "contrôle de qualité avant envoi", "envoi image par image, avec reprise"]} />
+          <Node title="Espace équipe" sub="tablette, mode sombre" items={["tableau en direct à 3 colonnes", "validation en un clic, sons et vibration", "stock, alertes et réassort", "bilan, comparaisons et export CSV"]} />
+          <Node title="Écran public" sub="tourné vers les clients" items={["commandes prêtes en grand", "mise à jour en direct", "aucune action requise"]} />
+        </div>
+        <h2>Le temps réel, sans infrastructure en plus</h2>
+        <p>
+          Les écrans suivent les commandes par un flux Server-Sent Events,
+          servi par l’application elle-même et relayé par Caddy sans mise en
+          tampon. Pas de broker ni de WebSocket à maintenir.
+        </p>
+        <h2>Une chaîne de production qui ne perd rien</h2>
+        <p>
+          Une fois validée, une commande devient un document PDF haute
+          définition, mis en file. Un agent installé sur un poste local le
+          récupère et le produit, même si le réseau tombe un moment.
+        </p>
+        <Pipeline
+          steps={[
+            ["Commande", "client ou équipe", "validée et payée"],
+            ["Document", "pdf-lib · sharp", "PDF 300 dpi, mis en page"],
+            ["File d’attente", "côté serveur", "suivie en direct"],
+            ["Agent local", "Node · poste sur site", "file hors ligne, idempotent"],
+          ]}
+        />
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Jamais deux fois le même travail</dt>
+            <dd>Chaque demande a un identifiant : l’agent ignore ce qu’il a déjà traité.</dd>
+          </div>
+          <div>
+            <dt>Coupure réseau tolérée</dt>
+            <dd>L’agent garde sa file et reprend tout seul au retour du réseau.</dd>
+          </div>
+          <div>
+            <dt>Mode essai à blanc</dt>
+            <dd>Pour tester toute la chaîne sans rien produire.</dd>
+          </div>
+        </dl>
+        <h2>Paiement, emails et données personnelles</h2>
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Paiement en ligne Stripe</dt>
+            <dd>Checkout, webhooks signés, remboursement automatique à l’annulation, et validation de secours au retour du client.</dd>
+          </div>
+          <div>
+            <dt>Emails transactionnels</dt>
+            <dd>Confirmation puis « c’est prêt », via SMTP ; désactivés tant que rien n’est configuré.</dd>
+          </div>
+          <div>
+            <dt>Mots de passe argon2</dt>
+            <dd>Liens publics non devinables et limites d’envoi par client.</dd>
+          </div>
+          <div>
+            <dt>Images protégées</dt>
+            <dd>Ré-encodées sans métadonnées EXIF, servies par liens signés temporaires.</dd>
+          </div>
+          <div>
+            <dt>RGPD par défaut</dt>
+            <dd>Suppression automatique des images quelques jours après usage, mentions légales générées.</dd>
+          </div>
+          <div>
+            <dt>Sauvegardes</dt>
+            <dd>Copie quotidienne de la base, 7 jours gardés, et export manuel depuis l’interface.</dd>
+          </div>
+        </dl>
+        <h2>Déployé en une commande</h2>
+        <p>
+          Docker Compose lance l’application et Caddy, qui obtient le
+          certificat HTTPS tout seul (indispensable pour l’appareil photo des
+          téléphones). Journaux plafonnés, données dans un volume, mise à jour
+          par git pull.
+        </p>
+        <Pipeline
+          steps={[
+            ["Code", "GitHub", "dépôt privé, revues par PR"],
+            ["Image", "Docker", "build multi-étapes"],
+            ["Production", "VPS · Compose", "app + Caddy, HTTPS auto"],
+          ]}
+        />
+        <h2>Ce que ce projet démontre</h2>
+        <ol className="arch-skills">
+          <li><strong>Un produit complet, seul</strong>Du parcours client à la mise en production, design compris.</li>
+          <li><strong>La bonne taille d’architecture</strong>Un monolithe simple quand il suffit, sans dette d’infrastructure.</li>
+          <li><strong>Temps réel léger</strong>Server-Sent Events relayés par Caddy, sans broker.</li>
+          <li><strong>Images et documents</strong>Traitement d’images (sharp) et génération de PDF (pdf-lib).</li>
+          <li><strong>Paiement en ligne</strong>Stripe Checkout et webhooks signés, remboursements compris.</li>
+          <li><strong>Sécurité et RGPD</strong>argon2, liens signés, suppression automatique, sauvegardes.</li>
+        </ol>
+      </>
+    ),
+  },
+  {
+    // Produit personnel : on détaille l'architecture, jamais le domaine ni ses règles.
+    slug: "saas-multi-organisation",
+    title: "SaaS multi-organisation",
+    date: "2026",
+    category: "Applications",
+    featured: true,
+    visual: "RLS",
+    description:
+      "Plusieurs organisations sur un même serveur, isolées par PostgreSQL. D’un prototype Next.js à une V2 Java et Angular.",
+    tags: ["Java", "Spring Boot", "Architecture hexagonale", "PostgreSQL", "Flyway", "Angular", "PWA", "GitHub Actions", "Docker", "Next.js", "React"],
+    banner: <MultiTenantOverview />,
+    stats: [
+      { value: "3", label: "décisions d’architecture documentées (ADR)" },
+      { value: "24", label: "migrations Flyway versionnées" },
+      { value: "121", label: "réponses d’API figées en tests de contrat" },
+      { value: "2", label: "versions : prototype puis SaaS" },
+    ],
+    facts: [
+      { label: "Type", value: "Produit SaaS — projet personnel" },
+      { label: "Mon rôle", value: "Conception, architecture et développement, de la V1 à la V2" },
+      { label: "Statut", value: "V1 utilisée ; V2 fonctionnelle, pas encore déployée" },
+    ],
+    confidential:
+      "Le domaine, les règles et les utilisateurs ne sont pas présentés. Seules l’architecture et les pratiques sont détaillées.",
+    related: "interfaces-web-et-architecture",
+    content: (
+      <>
+        <h2>Du prototype au SaaS</h2>
+        <p>
+          La V1 a validé l’usage : une PWA Next.js qui marche hors ligne et se
+          synchronise dès que le réseau revient. Ses limites (pas de comptes,
+          une seule communauté) ont décidé d’une V2 repensée pour accueillir
+          plusieurs organisations.
+        </p>
+        <Versions />
+        <h2>Chaque organisation isolée par PostgreSQL</h2>
+        <p>
+          L’isolation ne repose pas sur un « WHERE » qu’on pourrait oublier :
+          PostgreSQL applique lui-même une politique Row Level Security sur
+          chaque table métier.
+        </p>
+        <RlsDiagram />
+        <dl className="arch-points is-2">
+          <div>
+            <dt>RLS forcé partout</dt>
+            <dd>Chaque nouvelle table appelle la fonction d’isolation dans sa migration ; un test fait échouer le build sinon.</dd>
+          </div>
+          <div>
+            <dt>Compte applicatif bridé</dt>
+            <dd>L’API se connecte avec un compte sans droit de contournement, et refuse de démarrer si on lui en donne un autre.</dd>
+          </div>
+          <div>
+            <dt>Deux comptes en base</dt>
+            <dd>Le propriétaire des tables ne sert qu’aux migrations Flyway.</dd>
+          </div>
+          <div>
+            <dt>Comptes multi-organisations</dt>
+            <dd>Une même personne peut appartenir à plusieurs organisations et passer de l’une à l’autre sans se reconnecter.</dd>
+          </div>
+        </dl>
+        <h2>Hexagonal, découpé en modules</h2>
+        <p>
+          Le back-end Java est un Maven multi-module : un socle commun et un
+          module métier, chacun en domaine / cas d’usage / infrastructure. Le
+          tout reste un seul déployable. ArchUnit vérifie à chaque build que
+          personne ne franchit les frontières.
+        </p>
+        <Modules />
+        <dl className="arch-points is-2">
+          <div>
+            <dt>SQL écrit à la main</dt>
+            <dd>JdbcTemplate, records Java pour les DTO : ni JPA, ni Lombok, aucune magie.</dd>
+          </div>
+          <div>
+            <dt>Une route, des actions</dt>
+            <dd>POST /api avec <code>{"{ action, … }"}</code> : un contrat simple à tester et à faire évoluer.</dd>
+          </div>
+        </dl>
+        <h2>Le serveur calcule, l’interface affiche</h2>
+        <p>
+          Classements, filtres et pagination sont calculés en Java ; Angular ne
+          fait qu’afficher. Un test garde-fou fait échouer le build si un
+          calcul métier apparaît dans le front.
+        </p>
+        <dl className="arch-points is-2">
+          <div>
+            <dt>Angular moderne</dt>
+            <dd>Sans zone.js, composants autonomes OnPush, état en signals, aucune bibliothèque d’interface.</dd>
+          </div>
+          <div>
+            <dt>Direct par SSE</dt>
+            <dd>Les écrans en direct se mettent à jour par un flux serveur qui se rouvre tout seul.</dd>
+          </div>
+          <div>
+            <dt>Hors ligne</dt>
+            <dd>La PWA ressert la dernière réponse connue avec un bandeau « hors ligne », et accepte une saisie à synchroniser.</dd>
+          </div>
+          <div>
+            <dt>Comptes et invitations</dt>
+            <dd>Invitation par lien et QR code (dessiné côté serveur), mot de passe oublié, sessions à jeton opaque.</dd>
+          </div>
+        </dl>
+        <h2>Un filet de tests qui tient l’architecture</h2>
+        <div className="arch-cards is-4">
+          <Node title="Domaine" sub="tests unitaires" items={["règles métier isolées"]} />
+          <Node title="Architecture" sub="ArchUnit" items={["couches et modules"]} />
+          <Node title="Isolation" sub="Testcontainers · PostgreSQL 18" items={["scénarios entre deux organisations"]} />
+          <Node title="Contrat d’API" sub="121 réponses JSON" items={["une action sans contrat fait échouer"]} />
+        </div>
+        <h2>Des décisions écrites</h2>
+        <p>
+          Chaque choix structurant a son ADR, relu avant de coder. La CI GitHub
+          Actions vérifie back et front à chaque PR.
+        </p>
+        <div className="arch-cards is-3">
+          <Node title="Hexagonal, modules, un seul déployable" sub="ADR 0001" items={["frontières vérifiées par ArchUnit", "une route unique à actions"]} />
+          <Node title="Java calcule, Angular affiche" sub="ADR 0002" items={["ce qui grossit est filtré et paginé côté serveur"]} />
+          <Node accent title="Organisations séparées par RLS" sub="ADR 0003" items={["l’isolation est garantie par la base, pas par le code"]} />
+        </div>
+        <h2>Ce que ce projet démontre</h2>
+        <ol className="arch-skills">
+          <li><strong>SaaS multi-tenant sécurisé</strong>Isolation par Row Level Security, compte applicatif bridé.</li>
+          <li><strong>Faire évoluer un produit</strong>D’un prototype qui marche à une architecture qui tient.</li>
+          <li><strong>Architecture vérifiée</strong>ArchUnit, tests d’isolation et contrats d’API en CI.</li>
+          <li><strong>Hors ligne et temps réel</strong>PWA qui ressert ses données, direct par SSE.</li>
+          <li><strong>Angular actuel</strong>Sans zone.js, signals, OnPush, zéro dépendance d’interface.</li>
+          <li><strong>Documenter ses choix</strong>Des ADR courts, relus avant chaque évolution.</li>
+        </ol>
+      </>
+    ),
+  },
+  {
     slug: "orchestration-workflows-applicatifs",
     title: "Orchestration et automatisation applicative",
     date: "2026",
@@ -288,14 +573,8 @@ export const projects: Project[] = [
     title: "Dashboard Interne (Frequentiel)",
     date: "2025",
     description: "Application de suivi d’indicateurs et filtres avancés.",
-    tags: [
-      "Angular",
-      "Java SpringBoot",
-      "ElasticSearch",
-      "Kibana",
-      "Docker",
-      "architecture hexagonale",
-    ],
+    category: "Applications",
+    tags: ["Java", "Spring Boot", "Angular", "Elasticsearch", "Kibana", "Docker", "Architecture hexagonale"],
     cover: "/images/projects/frequentiel/frequentiel.png",
     content: (
       <>
@@ -324,11 +603,12 @@ export const projects: Project[] = [
   },
 
   {
-    slug: "Formation-Cypress-testeur-Frequentiel",
+    slug: "formation-cypress-frequentiel",
     title: "Formation Cypress à l'équipe de testeurs de Frequentiel",
     date: "2025",
     description:
       "Formation interne sur Cypress pour automatiser les tests end-to-end.",
+    category: "Formation",
     tags: ["Cypress", "Testing", "Formation"],
     cover: "/images/projects/frequentiel/frequentiel.png",
     content: (
@@ -369,7 +649,8 @@ export const projects: Project[] = [
     description: "Refonte, formulaires, correctif.",
     category: "Sites web",
     tags: ["CMS", "Responsive", "Expérience utilisateur"],
-    // cover: "/images/projects/site-vitrine-omena/omena_cover.webp",
+    cover: "/images/projects/site-vitrine-omena/omena-cover-top.webp",
+    coverFit: "cover",
     links: [{ label: "Visiter", href: "https://omena.fr" }],
     content: (
       <>
@@ -404,8 +685,10 @@ export const projects: Project[] = [
     title: "Site Vitrine Avocat",
     date: "2024 — en cours",
     description: "Création d'un site vitrine pour un avocat.",
+    category: "Sites web",
     tags: ["WordPress", "Elementor"],
-    // cover: "/images/projects/avocat/Cabinet.webp",
+    cover: "/images/projects/avocat/avocat-cover.webp",
+    coverFit: "cover",
     gallery: ["/images/projects/avocat/Domaines.webp", "/images/projects/avocat/Cabinet.webp",],
     content: (
       <>
@@ -441,7 +724,8 @@ export const projects: Project[] = [
     title: "Application de Monitoring des Tâches",
     date: "2022 - 2023",
     description: "Application web pour le suivi des tâches en temps réel.",
-    tags: ["Java SpringBoot", "Angular", "WebSocket", "Docker"],
+    category: "Applications",
+    tags: ["Java", "Spring Boot", "Angular", "WebSocket", "Docker"],
     cover: "/images/projects/frequentiel/frequentiel.png",
     content: (
       <>
@@ -512,7 +796,8 @@ export const projects: Project[] = [
     title: "Portfolio Personnel",
     date: "2025",
     description: "Site web portfolio personnel développé avec Next.js et Tailwind CSS.",
-    tags: ["Next.js", "Tailwind CSS", "TypeScript"," Vercel"],
+    category: "Sites web",
+    tags: ["Next.js", "Tailwind CSS", "TypeScript", "Vercel"],
     // cover: "/images/projects/portfolio/personal-portfolio.png",
     content: (
       <>

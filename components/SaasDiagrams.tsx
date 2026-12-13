@@ -1,6 +1,8 @@
-// Schémas de la fiche « Produit SaaS » : architecture uniquement, rien sur le métier.
+import type { CSSProperties } from "react";
 
-function Node({
+// Schémas des fiches produit : architecture uniquement, rien sur le métier.
+
+export function Node({
   title,
   sub,
   items,
@@ -24,7 +26,7 @@ function Node({
   );
 }
 
-const Link = ({ label }: { label: string }) => (
+export const Link = ({ label }: { label: string }) => (
   <span className="arch-link" aria-hidden="true">
     <small>{label}</small>
   </span>
@@ -100,16 +102,12 @@ export function Hexagon() {
   );
 }
 
-/** Chaîne de livraison : du push au VPS. */
-export function DeliveryPipeline() {
-  const steps = [
-    ["Code", "GitHub", "branches et revues"],
-    ["Intégration continue", "GitHub Actions", "build et validations automatiques"],
-    ["Conteneurs", "Docker", "mêmes images en dev et en prod"],
-    ["Production", "VPS · Docker Compose", "services isolés"],
-  ];
+type Step = [title: string, sub: string, item: string];
+
+/** Chaîne d'étapes reliées par des flèches ; la dernière est mise en avant. */
+export function Pipeline({ steps }: { steps: Step[] }) {
   return (
-    <ol className="arch-pipeline">
+    <ol className="arch-pipeline" style={{ "--steps": steps.length } as CSSProperties}>
       {steps.map(([title, sub, item], i) => (
         <li key={title} className={i === steps.length - 1 ? "is-accent" : undefined}>
           <strong>{title}</strong>
@@ -118,5 +116,195 @@ export function DeliveryPipeline() {
         </li>
       ))}
     </ol>
+  );
+}
+
+/** Chaîne de livraison : du push au VPS. */
+export function DeliveryPipeline() {
+  return (
+    <Pipeline
+      steps={[
+        ["Code", "GitHub", "branches et revues"],
+        ["Intégration continue", "GitHub Actions", "build et validations automatiques"],
+        ["Conteneurs", "Docker", "mêmes images en dev et en prod"],
+        ["Production", "VPS · Docker Compose", "services isolés"],
+      ]}
+    />
+  );
+}
+
+const External = ({ title, sub }: { title: string; sub: string }) => (
+  <div className="arch-ext">
+    <strong>{title}</strong>
+    <span>{sub}</span>
+  </div>
+);
+
+/** Plateforme de commande : trois interfaces, un monolithe SvelteKit, un agent local. */
+export function OrderOverview() {
+  return (
+    <figure className="arch-overview is-wide" aria-label="Architecture : trois interfaces web reliées à une application SvelteKit avec SQLite, conteneurisée sur un VPS, qui envoie les documents à produire à un agent local">
+      <figcaption>
+        <span>Vue d’ensemble</span>
+        <small>schéma simplifié</small>
+      </figcaption>
+      <div className="arch-flow">
+        <div className="arch-clients">
+          <Node title="Parcours client" sub="web mobile · via QR code" items={["sans installation", "envoi avec reprise"]} />
+          <Node title="Espace équipe" sub="tablette · temps réel" items={["commandes en direct", "bilan et export"]} />
+          <Node title="Écran public" sub="affichage" items={["commandes prêtes", "mis à jour en direct"]} />
+        </div>
+        <Link label="HTTPS · SSE" />
+        <div className="arch-server">
+          <p className="arch-server-label">
+            <b>VPS</b> Docker Compose · Caddy (HTTPS automatique)
+          </p>
+          <div className="arch-services">
+            <Node
+              accent
+              title="Application SvelteKit"
+              sub="Svelte 5 · Node 24"
+              items={["rendu serveur + API", "flux temps réel (SSE)", "images (sharp) · PDF (pdf-lib)"]}
+            />
+            <Link label="SQL" />
+            <Node title="SQLite" sub="node:sqlite" items={["sauvegarde quotidienne", "volume Docker"]} />
+          </div>
+          <div className="arch-exts">
+            <External title="Stripe" sub="paiement · webhooks" />
+            <External title="SMTP" sub="emails" />
+          </div>
+        </div>
+        <Link label="documents" />
+        <Node title="Agent local" sub="Node · poste sur site" items={["file hors ligne", "jamais deux fois"]} />
+      </div>
+    </figure>
+  );
+}
+
+/** SaaS multi-organisation : une PWA, une API Java, PostgreSQL avec RLS. */
+export function MultiTenantOverview() {
+  return (
+    <figure className="arch-overview" aria-label="Architecture : plusieurs organisations utilisent une application Angular reliée à une API Spring Boot et à PostgreSQL, qui isole chaque organisation">
+      <figcaption>
+        <span>Vue d’ensemble</span>
+        <small>schéma simplifié</small>
+      </figcaption>
+      <div className="arch-flow">
+        <div className="arch-clients">
+          <p className="arch-orgs" aria-hidden="true">
+            <b>Org. A</b>
+            <b>Org. B</b>
+            <b>Org. C</b>
+          </p>
+          <Node
+            title="Application web"
+            sub="Angular 22 · PWA"
+            items={["sans zone.js, état en signals", "fonctionne hors ligne", "affiche, ne calcule pas"]}
+          />
+        </div>
+        <Link label="POST /api · SSE" />
+        <div className="arch-server">
+          <p className="arch-server-label">
+            <b>VPS</b> Docker · un seul déployable
+          </p>
+          <div className="arch-services">
+            <Node
+              accent
+              title="API Spring Boot 4.1"
+              sub="Java 21 · Maven multi-module"
+              items={["hexagonal, vérifié par ArchUnit", "une route, des actions", "flux en direct (SSE)"]}
+            />
+            <Link label="SQL" />
+            <Node title="PostgreSQL 18" sub="Row Level Security" items={["chaque organisation isolée", "migrations Flyway"]} />
+          </div>
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+/** Row Level Security : la base ne renvoie que les lignes de l'organisation de la session. */
+export function RlsDiagram() {
+  const rows: [string, string][] = [["A", "a"], ["B", "b"], ["A", "a"], ["C", "c"]];
+  return (
+    <figure className="arch-rls" aria-label="Une requête de l’organisation A passe par la politique RLS de PostgreSQL et ne voit que les lignes de A">
+      <Node title="Requête de l’API" sub="session de l’Org. A" items={["SET app.org = A"]} />
+      <Link label="" />
+      <div className="arch-policy">
+        <b>Politique RLS</b>
+        <span>filtre imposé par PostgreSQL, pas par le code</span>
+      </div>
+      <Link label="ne voit que A" />
+      <table>
+        <thead>
+          <tr>
+            <th>une table métier</th>
+            <th>org_id</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([org, c], i) => (
+            <tr key={i} className={org === "A" ? "is-visible" : undefined}>
+              <td>
+                <i className={`dot-${c}`} /> Org. {org}
+              </td>
+              <td>{org === "A" ? "visible" : "filtrée"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
+  );
+}
+
+/** Deux versions du produit, du prototype au SaaS. */
+export function Versions() {
+  return (
+    <div className="arch-versions">
+      <div className="arch-node">
+        <small>V1 · prototype</small>
+        <strong>Next.js 16 · React 19</strong>
+        <ul>
+          <li>PWA hors ligne d’abord</li>
+          <li>sauvegarde locale + synchronisation (Postgres serverless)</li>
+          <li>une seule communauté, pas de comptes</li>
+        </ul>
+      </div>
+      <Link label="refonte" />
+      <div className="arch-node is-accent">
+        <small>V2 · SaaS</small>
+        <strong>Java 21 · Angular 22</strong>
+        <ul>
+          <li>comptes, rôles, invitations par QR code</li>
+          <li>plusieurs organisations sur un serveur</li>
+          <li>architecture vérifiée par les tests</li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/** Modules Maven, chacun découpé en couches hexagonales. */
+export function Modules() {
+  const layers = ["domain · model, ports", "application · use cases", "infrastructure · web, JDBC"];
+  const mod = (name: string, sub: string, accent?: boolean) => (
+    <div className={`arch-node${accent ? " is-accent" : ""}`}>
+      <strong>{name}</strong>
+      <span>{sub}</span>
+      <ol className="arch-layers">
+        {layers.map((l) => (
+          <li key={l}>{l}</li>
+        ))}
+      </ol>
+    </div>
+  );
+  return (
+    <div className="arch-modules">
+      {mod("socle", "organisations, comptes, sessions, isolation")}
+      {mod("métier", "activité, classements, direct", true)}
+      <p>
+        <b>app</b> assemble les modules en un seul déployable · tests d’architecture et d’isolation
+      </p>
+    </div>
   );
 }
