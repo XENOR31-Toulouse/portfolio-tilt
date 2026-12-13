@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Mentions légales — Axel Ibanez",
   description:
     "Mentions légales et politique de confidentialité du portfolio d’Axel Ibanez.",
+  alternates: { canonical: "/mentions-legales" },
 };
 
 const email = profile.contact.email;

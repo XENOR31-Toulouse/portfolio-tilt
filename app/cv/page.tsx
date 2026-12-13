@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "CV — Axel Ibanez | Développeur Full Stack",
   description:
     "Parcours, compétences et réalisations techniques d’Axel Ibanez, développeur Full Stack chez Omena à Toulouse. CV disponible en PDF.",
+  alternates: { canonical: "/cv" },
 };
 
 const cvPdf = "/cv/Axel_Ibanez_CV.pdf";

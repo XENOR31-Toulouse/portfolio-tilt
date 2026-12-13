@@ -10,7 +10,9 @@ import Scramble from "@/components/Scramble";
 import HeroGlow from "@/components/HeroGlow";
 import BackToProjects from "@/components/BackToProjects";
 import ProjectVisual, { hasProjectVisual } from "@/components/ProjectVisual";
-import OrgBadge from "@/components/OrgBadge";
+import OrgBadge, { orgs } from "@/components/OrgBadge";
+import { JsonLd, personRef } from "@/lib/jsonld";
+import { siteUrl } from "@/lib/site";
 
 function getProjectBySlug(slug: string) {
   return projects.find((p) => p.slug === slug);
@@ -29,8 +31,9 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Projet introuvable" };
   return {
-    title: `${project.title} – Portfolio`,
+    title: `${project.title} — Axel Ibanez`,
     description: project.description,
+    alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       type: "article",
       locale: "fr_FR",
@@ -62,6 +65,20 @@ export default async function ProjectPage({
 
   return (
     <main id="main-content" className="project-detail">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.title,
+          description: project.description,
+          url: `${siteUrl}/projects/${project.slug}`,
+          image: `${siteUrl}/projects/${project.slug}/opengraph-image`,
+          keywords: project.tags.join(", "),
+          inLanguage: "fr-FR",
+          creator: personRef,
+          ...(project.org && { sourceOrganization: { "@type": "Organization", name: orgs[project.org].name } }),
+        }}
+      />
       <section className="shell project-hero hero-stage">
         <HeroGlow />
         <BackToProjects className="back-link enter" style={delay(0)} />
@@ -186,7 +203,7 @@ export default async function ProjectPage({
                 <div key={src} data-reveal style={stagger(i)}>
                   <Image
                     src={src}
-                    alt={project.title}
+                    alt={`${project.title} — capture ${i + 1}`}
                     width={1200}
                     height={800}
                     sizes="(max-width: 760px) 100vw, 400px"

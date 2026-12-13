@@ -10,6 +10,9 @@ import CopyEmail from "@/components/CopyEmail";
 import MobileCta from "@/components/MobileCta";
 import XpList from "@/components/XpList";
 import { delay, stagger } from "@/lib/motion";
+import { JsonLd, homeJsonLd } from "@/lib/jsonld";
+
+export const metadata = { alternates: { canonical: "/" } };
 const stack = [
   "Java / Spring Boot",
   "React & Angular",
@@ -29,6 +32,7 @@ const projectCount = (skill: string) =>
 export default function Home() {
   return (
     <main id="main-content">
+      <JsonLd data={homeJsonLd} />
       <div className="hero-stage">
         <HeroGlow />
         <section className="shell hero">
