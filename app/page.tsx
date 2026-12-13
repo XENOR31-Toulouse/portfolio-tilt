@@ -18,7 +18,7 @@ const stack = [
   "React & Angular",
   "PostgreSQL",
   "Docker / CI-CD",
-  "Rust & n8n",
+  "Rust & automatisation",
 ];
 const years = new Date().getFullYear() - 2022;
 const stats = [
