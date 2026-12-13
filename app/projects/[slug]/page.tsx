@@ -31,6 +31,13 @@ export async function generateMetadata({
   return {
     title: `${project.title} – Portfolio`,
     description: project.description,
+    openGraph: {
+      type: "article",
+      locale: "fr_FR",
+      siteName: "Axel Ibanez",
+      title: project.title,
+      description: project.description,
+    },
   };
 }
 
