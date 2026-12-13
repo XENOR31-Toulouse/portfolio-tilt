@@ -508,7 +508,7 @@ export const projects: Project[] = [
     slug: "orchestration-workflows-applicatifs",
     org: "omena",
     title: "Orchestration et automatisation applicative",
-    date: "2026 — en cours",
+    date: "2026",
     category: "Automatisation",
     featured: true,
     visual: "FLOW",
