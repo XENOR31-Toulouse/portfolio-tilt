@@ -2,7 +2,10 @@
 import { useEffect, useRef } from "react";
 
 const magnetic = ".button, .nav-contact";
-const interactive = "a, button, label, summary, [role='button']";
+const interactive = "a, button, label, summary, select, [role='button']";
+// Là où le curseur texte du système s'affiche : le curseur du site s'efface pour ne pas en montrer deux
+const textField =
+  "textarea, [contenteditable], input:not([type='radio']):not([type='checkbox']):not([type='submit']):not([type='button'])";
 
 export default function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
@@ -50,12 +53,13 @@ export default function Cursor() {
 
     const hide = () => {
       shown = false;
-      for (const name of ["is-visible", "is-hover"]) setState(name, false);
+      for (const name of ["is-visible", "is-hover", "is-text"]) setState(name, false);
       release();
     };
 
     const update = (target: Element | null) => {
       setState("is-hover", !!target?.closest(interactive));
+      setState("is-text", !!target?.closest(textField));
       const next = target?.closest<HTMLElement>(magnetic) ?? null;
       if (next !== magnet) {
         release();

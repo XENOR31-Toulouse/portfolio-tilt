@@ -1892,8 +1892,13 @@ html.custom-cursor,
 html.custom-cursor * {
   cursor: none;
 }
-html.custom-cursor :is(input, textarea, select, [contenteditable]) {
+/* Champs de saisie : curseur texte du système, le curseur du site s'efface */
+html.custom-cursor :is(input:not([type="radio"], [type="checkbox"], [type="submit"], [type="button"]), textarea, [contenteditable]) {
   cursor: auto;
+}
+.cursor-dot.is-text,
+.cursor-ring.is-text {
+  opacity: 0;
 }
 .next-project {
   position: relative;
@@ -5295,7 +5300,6 @@ a.contact-channel:hover,
   background: none;
   border: 0;
   padding: 6px 4px;
-  cursor: pointer;
 }
 .contact-promises {
   display: grid;
@@ -5467,7 +5471,6 @@ a.contact-channel:hover,
 .select select {
   appearance: none;
   padding-right: 36px;
-  cursor: pointer;
 }
 .select::after {
   content: "▾";
@@ -5508,7 +5511,6 @@ a.contact-channel:hover,
   opacity: 0;
   inset: 0;
   margin: 0;
-  cursor: pointer;
 }
 .pill span {
   display: inline-flex;
@@ -5547,7 +5549,6 @@ a.contact-channel:hover,
   gap: 12px;
   align-items: flex-start !important;
   font-weight: 400 !important;
-  cursor: pointer;
 }
 .consent input {
   flex: none;
@@ -5555,7 +5556,6 @@ a.contact-channel:hover,
   height: 20px;
   margin: 1px 0 0;
   accent-color: var(--accent);
-  cursor: pointer;
 }
 .consent span {
   color: var(--muted);
@@ -5614,7 +5614,6 @@ a.contact-channel:hover,
   font-size: 15px;
 }
 .contact-submit .button:disabled {
-  cursor: progress;
   opacity: 0.75;
   transform: none;
 }
@@ -5808,4 +5807,11 @@ a.contact-channel:hover,
   .contact-submit p span {
     display: none;
   }
+}
+/* Main du système seulement quand le curseur du site n'est pas actif (tactile, mouvement réduit) */
+html:not(.custom-cursor) :is(.contact-channel-action, .select select, .pill input, .consent, .consent input) {
+  cursor: pointer;
+}
+html:not(.custom-cursor) .contact-submit .button:disabled {
+  cursor: progress;
 }
