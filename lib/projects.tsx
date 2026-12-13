@@ -935,7 +935,7 @@ export const projects: Project[] = [
   {
     slug: "site-avocat",
     title: "Site Vitrine Avocat",
-    date: "2024 — en cours",
+    date: "2024",
     description: "Création d'un site vitrine pour un avocat.",
     category: "Sites web",
     tags: ["WordPress", "Elementor"],
