@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import ProjectCard from "./ProjectCard";
 import type { Project } from "@/lib/projects";
 import { delay } from "@/lib/motion";
@@ -23,14 +24,52 @@ function category(p: Omit<Project, "content">) {
           ? "Sites web"
           : "Applications";
 }
-export default function ProjectExplorer({
+type Projects = Omit<Project, "content">[];
+
+// Le HTML statique affiche tous les projets ; les filtres de l'URL s'appliquent à l'hydratation.
+export default function ProjectExplorer({ projects }: { projects: Projects }) {
+  return (
+    <Suspense fallback={<Explorer projects={projects} active="Tous" tag={null} />}>
+      <FromUrl projects={projects} />
+    </Suspense>
+  );
+}
+
+// Filtres partageables : ?cat=Sites web ou ?tag=Java (liens depuis les compétences)
+function FromUrl({ projects }: { projects: Projects }) {
+  const q = useSearchParams();
+  const cat = q.get("cat");
+  return (
+    <Explorer
+      projects={projects}
+      active={cat && categories.includes(cat) ? cat : "Tous"}
+      tag={q.get("tag")}
+    />
+  );
+}
+
+function Explorer({
   projects,
+  active,
+  tag,
 }: {
-  projects: Omit<Project, "content">[];
+  projects: Projects;
+  active: string;
+  tag: string | null;
 }) {
-  const [active, setActive] = useState("Tous");
+  // replaceState met à jour useSearchParams sans recharger la page
+  const update = (cat: string, t: string | null) => {
+    const q = new URLSearchParams();
+    if (cat !== "Tous") q.set("cat", cat);
+    if (t) q.set("tag", t);
+    const qs = q.toString();
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  };
+
   const visible = projects.filter(
-    (p) => active === "Tous" || category(p) === active,
+    (p) =>
+      (active === "Tous" || category(p) === active) &&
+      (!tag || p.tags.includes(tag)),
   );
   return (
     <>
@@ -43,7 +82,7 @@ export default function ProjectExplorer({
           <button
             key={c}
             aria-pressed={active === c}
-            onClick={() => setActive(c)}
+            onClick={() => update(c, tag)}
           >
             {c}
           </button>
@@ -51,8 +90,16 @@ export default function ProjectExplorer({
       </div>
       <p className="result-count" aria-live="polite">
         {visible.length} projet{visible.length > 1 ? "s" : ""}
+        {tag && (
+          <>
+            {" "}avec <strong>{tag}</strong>{" "}
+            <button className="clear-tag" onClick={() => update(active, null)}>
+              Retirer ce filtre ✕
+            </button>
+          </>
+        )}
       </p>
-      <div key={active} className="project-grid explorer swap">
+      <div key={`${active}-${tag}`} className="project-grid explorer swap">
         {visible.map((p) => (
           <ProjectCard key={p.slug} project={p} index={projects.indexOf(p)} />
         ))}

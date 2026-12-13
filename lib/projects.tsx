@@ -20,6 +20,7 @@ export type Project = {
   description: string;
   tags: string[];
   cover?: string;
+  coverFit?: "cover"; // capture plein cadre (par défaut : logo centré, "contain")
   gallery?: string[];
   links?: { label: string; href: string }[];
   content?: ReactNode; // long text or JSX structure
@@ -35,6 +36,8 @@ export const projects: Project[] = [
     title: "Frenchy Cover — site vitrine & showroom 3D",
     date: "2026 — en cours",
     category: "Sites web",
+    featured: true,
+    coverFit: "cover",
     description:
       "Site d’un atelier de covering automobile, avec une visite 3D de la voiture pilotée au défilement.",
     tags: ["Three.js", "WebGL", "Vite", "JavaScript", "Design éditorial"],
