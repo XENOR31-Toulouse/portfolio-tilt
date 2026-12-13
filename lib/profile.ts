@@ -1,3 +1,6 @@
+// Premier poste de développeur (alternance Frequentiel), pour « X ans d'expérience »
+export const experienceYears = new Date().getFullYear() - 2022;
+
 export const profile = {
   name: "Axel Ibanez",
   title: "Développeur Full Stack",
@@ -35,6 +38,11 @@ export const profile = {
       period: "Depuis 2025",
       company: "Omena",
       role: "Développeur Full Stack",
+      projects: [
+        { slug: "interfaces-web-et-architecture", label: "Produit SaaS" },
+        { slug: "saas-multi-organisation", label: "SaaS multi-organisation" },
+        { slug: "application-desktop-rust", label: "Console Rust" },
+      ],
       highlights: [
         "Conception et développement d’un produit SaaS de bout en bout : Java / Spring Boot, Angular, PostgreSQL",
         "Architecture multi-organisation avec isolation des données dans PostgreSQL, de la V1 à la V2",
@@ -45,6 +53,11 @@ export const profile = {
       period: "Depuis 2024",
       company: "Projets indépendants",
       role: "Développeur web & designer",
+      projects: [
+        { slug: "plateforme-commande-temps-reel", label: "Plateforme de commande" },
+        { slug: "frenchy-cover", label: "Frenchy Cover" },
+        { slug: "site-avocat", label: "Site avocat" },
+      ],
       highlights: [
         "Plateforme de commande en temps réel pour Magnova Studio : conception, design, développement et déploiement, seul",
         "Site vitrine avec showroom 3D au défilement pour un atelier de covering automobile",
@@ -55,6 +68,10 @@ export const profile = {
       period: "2023 - 2025",
       company: "Frequentiel",
       role: "Développeur Full Stack — alternance",
+      projects: [
+        { slug: "dashboard-interne", label: "Suivi de l’usage" },
+        { slug: "formation-cypress-frequentiel", label: "Formation Cypress" },
+      ],
       highlights: [
         "Mise en place d’un suivi d’utilisation client (front & back) exposé aux équipes produit",
         "Conception et déploiement de microservices en architecture hexagonale pour une solution SaaS",
@@ -65,6 +82,7 @@ export const profile = {
       period: "2022 - 2023",
       company: "Frequentiel",
       role: "Développeur Web — alternance",
+      projects: [{ slug: "app-monitoring-taches", label: "Monitoring des tâches" }],
       highlights: [
         "Création d’interfaces Angular pour de nouvelles features",
         "Développement d’une application interne de monitoring des tâches",

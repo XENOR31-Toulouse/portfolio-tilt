@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { profile } from "@/lib/profile";
+import { experienceYears, profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import ProjectCard from "@/components/ProjectCard";
 import Tilt from "@/components/Tilt";
@@ -11,6 +11,7 @@ import MobileCta from "@/components/MobileCta";
 import XpList from "@/components/XpList";
 import { delay, stagger } from "@/lib/motion";
 import { JsonLd, homeJsonLd } from "@/lib/jsonld";
+import { projectCount, skillTag } from "@/lib/skills";
 
 export const metadata = { alternates: { canonical: "/" } };
 const stack = [
@@ -20,18 +21,12 @@ const stack = [
   "Docker / CI-CD",
   "Rust & automatisation",
 ];
-const years = new Date().getFullYear() - 2022;
+const years = experienceYears;
 const stats = [
   { value: `${years} ans`, label: "d’expérience full stack" },
   { value: String(projects.length), label: "projets à explorer", href: "/projects" },
   { value: "BAC+5", label: "MBA Développeur Full Stack" },
 ];
-// Nombre de projets qui utilisent chaque compétence (tags de lib/projects)
-// Compétence → étiquette des fiches projet, quand les noms diffèrent
-const skillTag = (skill: string) =>
-  ({ "HTML / CSS": "HTML", "API REST": "API" } as Record<string, string>)[skill] ?? skill;
-const projectCount = (skill: string) =>
-  projects.filter((p) => p.tags.includes(skillTag(skill))).length;
 export default function Home() {
   return (
     <main id="main-content">
