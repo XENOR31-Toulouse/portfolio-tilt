@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import CopyEmail from "./CopyEmail";
+import Link from "next/link";
 
 /** Barre d'actions collée en bas de l'écran sur mobile. */
 export default function MobileCta() {
@@ -29,7 +29,9 @@ export default function MobileCta() {
       <a className="button primary" href="#projets">
         Voir les projets
       </a>
-      <CopyEmail />
+      <Link className="button is-outline" href="/contact">
+        Contact
+      </Link>
     </div>
   );
 }

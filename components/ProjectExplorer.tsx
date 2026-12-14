@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import ProjectCard, { LiveChip, ProjectArt } from "./ProjectCard";
 import OrgBadge, { orgs, type Org } from "./OrgBadge";
-import CopyEmail from "./CopyEmail";
 import type { Project } from "@/lib/projects";
 import { delay } from "@/lib/motion";
 import { endYear, period } from "@/lib/period";
@@ -429,7 +428,9 @@ function ContactCard() {
         </p>
       </div>
       <div className="contact-card-actions">
-        <CopyEmail className="button primary" />
+        <Link className="button primary" href="/contact">
+          Me contacter
+        </Link>
         <a className="button" href="/cv/Axel_Ibanez_CV.pdf" download>
           Télécharger le CV
         </a>

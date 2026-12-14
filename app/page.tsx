@@ -43,7 +43,9 @@ export default function Home() {
               <Link className="button primary" href="#projets">
                 Voir mes projets
               </Link>
-              <CopyEmail />
+              <Link className="button is-outline" href="/contact">
+                Me contacter
+              </Link>
             </div>
           </div>
           <Tilt className="portrait-tilt" max={9}>

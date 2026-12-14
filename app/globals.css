@@ -2123,7 +2123,8 @@ html.custom-cursor * {
   border-radius: 999px;
   font-weight: 600;
 }
-.nav-links .nav-contact:hover {
+.nav-links .nav-contact:hover,
+.nav-links .nav-contact[aria-current] {
   color: var(--on-accent);
   background: var(--accent);
   border-color: var(--accent);
@@ -2613,7 +2614,7 @@ html.custom-cursor * {
 .copy-email {
   gap: 8px;
 }
-button.nav-contact {
+.nav-contact {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -2625,12 +2626,14 @@ button.nav-contact {
   border-color: var(--green-2);
   color: var(--bg);
 }
-.button.copy-email:not(.primary) {
+.button.copy-email:not(.primary),
+.button.is-outline {
   background: transparent;
   color: var(--ink);
   border-color: var(--line-strong);
 }
-.button.copy-email:not(.primary):hover {
+.button.copy-email:not(.primary):hover,
+.button.is-outline:hover {
   background: var(--accent-light);
   color: var(--on-accent);
 }

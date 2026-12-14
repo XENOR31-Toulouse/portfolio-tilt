@@ -39,7 +39,6 @@ export default function ContactPage() {
               <a className="button primary" href="#formulaire">
                 Écrire mon message
               </a>
-              <CopyEmail />
             </div>
           </>
         }
