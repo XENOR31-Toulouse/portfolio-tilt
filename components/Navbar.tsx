@@ -43,10 +43,30 @@ export default function Navbar() {
     return () => io.disconnect();
   }, [home]);
 
+  // Menu ouvert : un toucher à côté ou un défilement le referme (il couvre la moitié de l'écran)
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const startY = window.scrollY;
+    const onPointer = (e: PointerEvent) => {
+      if (!header.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 60) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [open]);
+
   const close = () => setOpen(false);
 
   return (
     <header
+      ref={header}
       className={`site-header${compact ? " is-compact" : ""}`}
       onKeyDown={(e) => {
         if (e.key === "Escape") {

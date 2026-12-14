@@ -237,6 +237,9 @@ export default async function ProjectPage({
           )}
         </span>
       </Link>
+      <p className="shell project-end">
+        <BackToProjects className="back-link" />
+      </p>
     </main>
   );
 }

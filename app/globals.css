@@ -580,11 +580,30 @@ h3 {
   max-width: 980px;
 }
 .back-link {
-  display: inline-block;
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 40px;
+  /* Cible de 44 px de haut pour le pouce ; le chevron montre la direction */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: -11px 0 29px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
   transition: color 0.2s, translate 0.2s;
+}
+.back-link::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-bottom: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+  rotate: 45deg;
+}
+.project-end {
+  padding-bottom: 80px;
+}
+.project-end .back-link {
+  margin: 0;
 }
 .back-link:hover {
   color: var(--accent);
@@ -752,7 +771,7 @@ h3 {
 }
 .next-project {
   display: block;
-  padding-block: 80px 100px;
+  padding-block: 80px 32px;
   border-top: 1px solid var(--line);
 }
 .next-project > strong {
@@ -1866,7 +1885,10 @@ h3 {
     grid-column: 1 / -1;
   }
   .next-project {
-    padding-block: 55px 70px;
+    padding-block: 55px 24px;
+  }
+  .project-end {
+    padding-bottom: 56px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -4500,6 +4522,11 @@ button.nav-contact {
   .sort-select {
     font-size: 12px;
   }
+  /* 16 px : pas de zoom iOS à l'ouverture du menu, et une cible plus haute pour le pouce */
+  .sort-select select {
+    min-height: 40px;
+    font-size: 16px;
+  }
   /* À la une : carrousel horizontal */
   .featured-bento {
     display: flex;
@@ -5604,7 +5631,8 @@ a.contact-channel:hover,
   background: var(--field);
   color: var(--ink);
   font: inherit;
-  font-size: 15px;
+  /* 16 px minimum : en dessous, Safari iOS zoome sur la page au toucher du champ */
+  font-size: 16px;
   transition: border-color 0.15s;
 }
 .field textarea {
