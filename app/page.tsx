@@ -26,13 +26,6 @@ export default function Home() {
         <section className="shell hero">
           <div>
             <div className="hero-id enter" style={delay(0)}>
-              <Image
-                className="hero-avatar"
-                src="/images/profile.webp"
-                alt=""
-                width={56}
-                height={56}
-              />
               <div>
                 <strong className="hero-name">Axel Ibanez</strong>
                 <p className="hero-status">

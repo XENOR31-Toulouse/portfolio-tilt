@@ -2604,7 +2604,6 @@ button.nav-contact {
 .hero-id .hero-status {
   margin: 0;
 }
-.hero-avatar,
 .hero-name {
   display: none;
 }
@@ -2683,13 +2682,6 @@ button.nav-contact {
     display: flex;
     align-items: center;
     gap: 14px;
-  }
-  .hero-avatar {
-    display: block;
-    flex: none;
-    border-radius: 50%;
-    object-fit: cover;
-    filter: grayscale(1);
   }
   .hero-name {
     display: block;
