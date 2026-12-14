@@ -632,7 +632,6 @@ h3 {
   margin-top: 0;
 }
 .project-content {
-  counter-reset: part;
   max-width: 720px;
   color: var(--ink-2);
   font-size: 16px;
@@ -649,15 +648,6 @@ h3 {
 }
 .project-content h2:first-child {
   margin-top: 0;
-}
-.project-content h2::before {
-  counter-increment: part;
-  content: counter(part, decimal-leading-zero) " /";
-  display: block;
-  margin-bottom: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
 }
 .project-content ul {
   padding-left: 18px;
@@ -2348,8 +2338,13 @@ html.custom-cursor * {
   gap: 12px;
 }
 .xp-card li::before {
-  content: "—";
-  color: var(--accent);
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.65em;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 /* Compétences par familles */

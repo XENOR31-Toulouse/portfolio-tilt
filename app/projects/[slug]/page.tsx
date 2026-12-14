@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { projects } from "@/lib/projects";
+import { period } from "@/lib/period";
 import { delay, stagger } from "@/lib/motion";
 import Tilt from "@/components/Tilt";
 import BackToProjects from "@/components/BackToProjects";
@@ -59,7 +60,8 @@ export default async function ProjectPage({
   const [banner, ...gallery] = project.cover
     ? [project.cover, ...(project.gallery ?? [])]
     : (project.gallery ?? []);
-  const date = project.date?.replace(" - *", "");
+  const when = period(project.date);
+  const date = when.live ? `${when.label}, en cours` : when.label;
 
   return (
     <main id="main-content" className="project-detail">
