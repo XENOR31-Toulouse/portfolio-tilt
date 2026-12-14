@@ -1,4 +1,4 @@
-import { ViewTransition } from "react";
+import { Children, Fragment, ViewTransition, isValidElement, type ReactElement, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -60,6 +60,7 @@ export default async function ProjectPage({
   const [banner, ...gallery] = project.cover
     ? [project.cover, ...(project.gallery ?? [])]
     : (project.gallery ?? []);
+  const parts = project.content ? splitParts(project.content) : [];
   const when = period(project.date);
   const date = when.live ? `${when.label}, en cours` : when.label;
 
@@ -190,7 +191,14 @@ export default async function ProjectPage({
 
         <div>
           {project.content && (
-            <article className="project-content">{project.content}</article>
+            <article className="project-content">
+              {parts.map((part, i) => (
+                <section key={i} className={`part${part.side ? " is-side" : ""}`}>
+                  <div className="part-text">{part.text}</div>
+                  {part.figure.length > 0 && <div className="part-figure">{part.figure}</div>}
+                </section>
+              ))}
+            </article>
           )}
           {gallery.length ? (
             <div className="project-gallery">
@@ -231,4 +239,39 @@ export default async function ProjectPage({
       </Link>
     </main>
   );
+}
+
+type Part = { text: ReactNode[]; figure: ReactNode[]; side: boolean };
+const PROSE = new Set(["h2", "h3", "p", "ul"]);
+/** Listes de points : assez étroites pour se placer à côté du texte de leur partie. */
+const NARROW = new Set(["arch-points", "arch-steps"]);
+
+const classOf = (el: ReactElement) => String((el.props as { className?: string }).className ?? "").split(" ")[0];
+
+/**
+ * Découpe le contenu d'une fiche en parties, une par titre h2 : le titre et ses paragraphes d'un
+ * côté, les schémas et listes de points de l'autre. Une partie dont les seules figures sont des
+ * listes de points se lit en deux colonnes ; les schémas larges restent sous le texte.
+ */
+function splitParts(content: ReactNode): Part[] {
+  const root = isValidElement(content) && content.type === Fragment
+    ? (content.props as { children: ReactNode }).children
+    : content;
+  const parts: Part[] = [];
+  let cur: Part | undefined;
+  for (const node of Children.toArray(root)) {
+    const el = isValidElement(node) ? node : undefined;
+    if (!cur || (el && el.type === "h2")) {
+      cur = { text: [], figure: [], side: false };
+      parts.push(cur);
+    }
+    const prose = el && typeof el.type === "string" && PROSE.has(el.type) && !classOf(el);
+    // Le texte d'introduction s'arrête à la première figure : ce qui suit reste avec elle
+    if ((prose || !el) && cur.figure.length === 0) cur.text.push(node);
+    else cur.figure.push(node);
+  }
+  for (const p of parts) {
+    p.side = p.figure.length > 0 && p.figure.every((n) => isValidElement(n) && NARROW.has(classOf(n)));
+  }
+  return parts;
 }

@@ -613,9 +613,43 @@ h3 {
 .project-body {
   padding-block: 120px 100px;
 }
-.project-body > div {
-  max-width: 860px;
-  margin-inline: auto;
+/* Chaque partie : le titre et le texte, puis ses figures. Les listes de points passent à côté. */
+.project-content .part + .part {
+  margin-top: 120px;
+}
+.part-text {
+  max-width: 760px;
+}
+.part-figure {
+  margin-top: 8px;
+}
+.part.is-side {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 32px 72px;
+  align-items: start;
+}
+.part.is-side .part-text {
+  position: sticky;
+  top: 110px;
+}
+.part.is-side .part-figure {
+  margin-top: 0;
+  padding-top: 76px;
+}
+.part.is-side .arch-points {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 1000px) {
+  .part.is-side {
+    display: block;
+  }
+  .part.is-side .part-text {
+    position: static;
+  }
+  .part.is-side .part-figure {
+    padding-top: 0;
+  }
 }
 .project-facts {
   display: grid;
@@ -650,14 +684,14 @@ h3 {
   font-size: 16px;
   line-height: 1.85;
 }
-.project-content > p {
+.project-content .part-text > p {
   max-width: 62ch;
 }
 .project-content h2 {
   font-size: clamp(32px, 3.4vw, 48px);
   letter-spacing: -1.5px;
   line-height: 1.12;
-  margin: 120px 0 24px;
+  margin: 0 0 24px;
   color: var(--ink);
 }
 .project-content h2:first-child {
@@ -1817,7 +1851,7 @@ h3 {
   .project-body {
     padding-block: 64px 65px;
   }
-  .project-content h2 {
+  .project-content .part + .part {
     margin-top: 72px;
   }
   .project-facts {
