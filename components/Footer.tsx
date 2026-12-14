@@ -18,7 +18,7 @@ export default function Footer() {
           LinkedIn ↗
         </a>
         <Link href="/mentions-legales">Mentions légales</Link>
-        <a href="#main-content">En haut ↑</a>
+        <a href="#main-content">En haut</a>
       </div>
     </footer>
   );

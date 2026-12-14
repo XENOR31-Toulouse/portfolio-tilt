@@ -28,7 +28,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
 
   return new ImageResponse(
     (
-      <OgFrame right={<Pill dot={when.live ? "#6ee7a8" : undefined}>{when.live ? "En cours" : "Fiche projet"}</Pill>}>
+      <OgFrame right={<Pill dot={when.live ? C.green : undefined}>{when.live ? "En cours" : "Fiche projet"}</Pill>}>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 22, fontWeight: 700, letterSpacing: 3, color: C.accent, textTransform: "uppercase" }}>
             {meta || "Projet"}
@@ -52,7 +52,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 </div>
               ))
             : (p?.tags ?? []).slice(0, 5).map((t) => (
-                <div key={t} style={{ fontSize: 22, color: "#d6d0df", padding: "8px 18px", border: `1px solid ${C.line}`, borderRadius: 999 }}>
+                <div key={t} style={{ fontSize: 22, color: C.ink2, padding: "8px 18px", border: `1px solid ${C.line}`, borderRadius: 999 }}>
                   {t}
                 </div>
               ))}

@@ -166,7 +166,7 @@ function Explorer({ projects, filters: f }: { projects: Projects; filters: Filte
           aria-haspopup="dialog"
           onClick={() => sheet.current?.showModal()}
         >
-          <span aria-hidden="true">⚙</span> Filtres
+          <svg className="filters-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h7M13 4h1M2 12h1M7 12h7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /><circle cx="11" cy="4" r="2" fill="none" stroke="currentColor" strokeWidth="1.5" /><circle cx="5" cy="12" r="2" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg> Filtres
           {active > 0 && <span className="count">{active}</span>}
         </button>
       </div>
@@ -175,7 +175,6 @@ function Explorer({ projects, filters: f }: { projects: Projects; filters: Filte
         <section className="featured-block enter" style={delay(5)} aria-labelledby="a-la-une">
           <div className="block-head">
             <div>
-              <p className="eyebrow">À la une</p>
               <h2 id="a-la-une">Trois projets pour commencer</h2>
             </div>
           </div>
@@ -190,7 +189,6 @@ function Explorer({ projects, filters: f }: { projects: Projects; filters: Filte
       <div className={`block-head${touched ? "" : " enter"}`} style={delay(6)}>
         {featured.length > 0 ? (
           <div>
-            <p className="eyebrow">Tous les projets</p>
             <h2>
               {rest.length} autres réalisations
             </h2>
@@ -414,13 +412,10 @@ function ProjectRow({ project: p }: { project: Projects[number] }) {
           </span>
           <span className="row-desc">{p.description}</span>
         </span>
-        <span className="row-org">{p.org ? <OrgBadge org={p.org} /> : <span className="muted">—</span>}</span>
+        <span className="row-org">{p.org ? <OrgBadge org={p.org} /> : <span className="muted">Personnel</span>}</span>
         <span className="row-cat">{p.category}</span>
-        <span className="row-stack">{p.tags.slice(0, 3).join(" · ")}</span>
+        <span className="row-stack">{p.tags.slice(0, 3).join(", ")}</span>
         <span className="row-period">{label}</span>
-        <span className="row-arrow" aria-hidden="true">
-          →
-        </span>
       </Link>
     </li>
   );
@@ -430,7 +425,6 @@ function ContactCard() {
   return (
     <aside className="contact-card" aria-labelledby="contact-card-titre">
       <div>
-        <p className="eyebrow">Et maintenant ?</p>
         <h2 id="contact-card-titre">Un projet du même genre en tête ?</h2>
         <p className="muted">
           Je réponds sous 48 h. Le CV détaille aussi les missions qui ne sont pas présentées ici.
@@ -439,7 +433,7 @@ function ContactCard() {
       <div className="contact-card-actions">
         <CopyEmail className="button primary" />
         <a className="button" href="/cv/Axel_Ibanez_CV.pdf" download>
-          Télécharger le CV ↓
+          Télécharger le CV
         </a>
       </div>
     </aside>

@@ -25,7 +25,7 @@ export default function CvMobileBar({ pdf }: { pdf: string }) {
   return (
     <div className={`mobile-cta cv-mobile-bar${hidden ? " is-hidden" : ""}`} inert={hidden}>
       <a className="button primary" href={pdf} download="Axel_Ibanez_CV.pdf">
-        Télécharger le CV (PDF) <span aria-hidden="true">↓</span>
+        Télécharger le CV (PDF)
       </a>
       <CopyEmail className="button cv-mobile-copy" label="Email" />
     </div>

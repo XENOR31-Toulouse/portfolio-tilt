@@ -61,7 +61,7 @@ export const projects: Project[] = [
   {
     slug: "frenchy-cover",
     org: "frenchy",
-    title: "Frenchy Cover — site vitrine & showroom 3D",
+    title: "Frenchy Cover : site vitrine & showroom 3D",
     date: "2026 — en cours",
     category: "Sites web",
     featured: true,
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     // Produit SaaS (projet pro) : on détaille l'architecture, jamais le métier ni le client.
     slug: "interfaces-web-et-architecture",
     org: "omena",
-    title: "Produit SaaS — de l’interface au serveur",
+    title: "Produit SaaS : de l’interface au serveur",
     date: "2025 — en cours",
     category: "Applications",
     featured: true,
@@ -153,7 +153,7 @@ export const projects: Project[] = [
       { value: "100 %", label: "des services conteneurisés" },
     ],
     facts: [
-      { label: "Type", value: "Produit SaaS — projet professionnel" },
+      { label: "Type", value: "Produit SaaS, projet professionnel" },
       { label: "Mon rôle", value: "Développeur full stack : conception et développement, du front au déploiement" },
     ],
     confidential:
@@ -272,7 +272,7 @@ export const projects: Project[] = [
       { value: "≈ 12 k", label: "lignes de Svelte et TypeScript" },
     ],
     facts: [
-      { label: "Type", value: "Produit SaaS — projet personnel" },
+      { label: "Type", value: "Produit SaaS, projet personnel" },
       { label: "Mon rôle", value: "Conception, design, développement et déploiement, seul" },
       { label: "Statut", value: "Version 1 terminée, mise en ligne en préparation" },
     ],
@@ -415,7 +415,7 @@ export const projects: Project[] = [
       { value: "2", label: "versions : prototype puis SaaS" },
     ],
     facts: [
-      { label: "Type", value: "Produit SaaS — projet professionnel" },
+      { label: "Type", value: "Produit SaaS, projet professionnel" },
       { label: "Mon rôle", value: "Conception, architecture et développement, de la V1 à la V2" },
       { label: "Statut", value: "V1 utilisée ; V2 fonctionnelle, pas encore déployée" },
     ],
@@ -566,7 +566,7 @@ export const projects: Project[] = [
     // Outil pro : on décrit la console, jamais le produit supervisé ni ses clients.
     slug: "application-desktop-rust",
     org: "omena",
-    title: "Console native de supervision et de déploiement — Rust",
+    title: "Console native de supervision et de déploiement en Rust",
     date: "2026 — en cours",
     category: "Infrastructure",
     featured: true,
@@ -582,7 +582,7 @@ export const projects: Project[] = [
       { value: "30 s", label: "entre deux relevés de chaque VPS" },
     ],
     facts: [
-      { label: "Type", value: "Outil interne — projet professionnel" },
+      { label: "Type", value: "Outil interne, projet professionnel" },
       { label: "Mon rôle", value: "Conception et développement de l’application" },
       { label: "Version", value: "0.15, livrée en exécutable portable" },
     ],
@@ -696,7 +696,7 @@ export const projects: Project[] = [
     ],
     facts: [
       { label: "Entreprise", value: "Frequentiel, éditeur d’un SaaS de traçabilité RFID" },
-      { label: "Cadre", value: "Alternance — sujet de mon mémoire de MBA" },
+      { label: "Cadre", value: "Alternance, sujet de mon mémoire de MBA" },
       { label: "Mon rôle", value: "Étude, architecture et prototypage du service de suivi" },
       { label: "Statut", value: "Prototype validé à mon départ" },
     ],
@@ -869,7 +869,7 @@ export const projects: Project[] = [
   {
     slug: "site-vitrine-omena",
     org: "omena",
-    title: "Site vitrine Omena — refonte statique",
+    title: "Site vitrine Omena : refonte statique",
     date: "2025 — en cours",
     description: "Un WordPress remplacé par un site statique rapide, sans cookie, qui garde son référencement.",
     category: "Sites web",
@@ -1103,7 +1103,7 @@ export const projects: Project[] = [
   // projet de site web portfolio (se que vous y etes actuellement)
   {
     slug: "portfolio-personnel",
-    title: "Ce portfolio — de la maquette au code",
+    title: "Ce portfolio, de la maquette au code",
     date: "2025 — en cours",
     description: "Conçu dans Figcraft, développé en Next.js 16 : chaque refonte part d’une maquette validée.",
     category: "Sites web",

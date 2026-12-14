@@ -6,8 +6,6 @@ import Image from "next/image";
 import { projects } from "@/lib/projects";
 import { delay, stagger } from "@/lib/motion";
 import Tilt from "@/components/Tilt";
-import Scramble from "@/components/Scramble";
-import HeroGlow from "@/components/HeroGlow";
 import BackToProjects from "@/components/BackToProjects";
 import ProjectVisual, { hasProjectVisual } from "@/components/ProjectVisual";
 import OrgBadge, { orgs } from "@/components/OrgBadge";
@@ -80,13 +78,7 @@ export default async function ProjectPage({
         }}
       />
       <section className="shell project-hero hero-stage">
-        <HeroGlow />
         <BackToProjects className="back-link enter" style={delay(0)} />
-        <p className="eyebrow enter" style={delay(1)}>
-          <Scramble
-            text={`${String(index + 1).padStart(2, "0")} / ${project.category ?? project.tags[0]}${date ? ` / ${date}` : ""}`}
-          />
-        </p>
         {project.org && (
           <p className="project-org enter" style={delay(2)}>
             <OrgBadge org={project.org} />
@@ -145,24 +137,24 @@ export default async function ProjectPage({
         <aside className="project-facts" data-reveal>
           {project.facts?.map((f) => (
             <div key={f.label}>
-              <p className="eyebrow">{f.label.toUpperCase()}</p>
+              <p className="eyebrow">{f.label}</p>
               <p>{f.value}</p>
             </div>
           ))}
           {project.category && (
             <div>
-              <p className="eyebrow">CATÉGORIE</p>
+              <p className="eyebrow">Catégorie</p>
               <p>{project.category}</p>
             </div>
           )}
           {date && (
             <div>
-              <p className="eyebrow">ANNÉE</p>
+              <p className="eyebrow">Année</p>
               <p>{date}</p>
             </div>
           )}
           <div>
-            <p className="eyebrow">STACK</p>
+            <p className="eyebrow">Stack</p>
             <div className="tags">
               {project.tags.map((t) => (
                 <span key={t}>{t}</span>
@@ -171,7 +163,7 @@ export default async function ProjectPage({
           </div>
           {project.links?.length ? (
             <div>
-              <p className="eyebrow">LIENS</p>
+              <p className="eyebrow">Liens</p>
               {project.links.map((l) => (
                 <a
                   key={l.href}
@@ -187,7 +179,7 @@ export default async function ProjectPage({
           ) : null}
           {project.confidential && (
             <div className="project-confidential">
-              <p className="eyebrow">CONFIDENTIALITÉ</p>
+              <p className="eyebrow">Confidentialité</p>
               <p>{project.confidential}</p>
             </div>
           )}
@@ -220,9 +212,9 @@ export default async function ProjectPage({
         className="shell next-project"
         data-reveal="title"
       >
-        <span className="eyebrow">{related ? "PROJET LIÉ" : "PROJET SUIVANT"}</span>
+        <span className="eyebrow">{related ? "Projet lié" : "Projet suivant"}</span>
         <strong>
-          {next.title} <span aria-hidden="true">↗</span>
+          {next.title}
         </strong>
         <span className={`next-preview visual-${nextIndex % 3}`} aria-hidden="true">
           {nextCover ? (

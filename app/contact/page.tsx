@@ -4,8 +4,6 @@ import type { Metadata } from "next";
 import { profile, statusLine } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import { delay } from "@/lib/motion";
-import Scramble from "@/components/Scramble";
-import HeroGlow from "@/components/HeroGlow";
 import CopyEmail from "@/components/CopyEmail";
 import ContactForm from "@/components/ContactForm";
 
@@ -22,19 +20,15 @@ export default function ContactPage() {
   return (
     <main id="main-content" className="contact-page">
       <section className="shell contact-layout hero-stage" aria-labelledby="contact-heading">
-        <HeroGlow />
         <div className="contact-aside">
-          <p className="eyebrow enter" style={delay(0)}>
-            <span className="eyebrow-num">CONTACT /</span> <Scramble text="RÉPONSE SOUS 48 H OUVRÉES" />
-          </p>
           <h1 id="contact-heading">
             <span className="hero-line">
               <span style={delay(1)}>Un projet,</span>
             </span>
             <span className="hero-line">
-              <em style={delay(2)}>
+              <span className="accent" style={delay(2)}>
                 <span className="scribble">parlons-en.</span>
-              </em>
+              </span>
             </span>
           </h1>
           <p className="intro muted enter" style={delay(4)}>
@@ -47,7 +41,7 @@ export default function ContactPage() {
           </p>
 
           <div className="contact-channels enter" style={delay(6)}>
-            <p className="eyebrow">VOUS PRÉFÉREZ ÉCRIRE VOUS-MÊME ?</p>
+            <h2 className="label-head">Vous préférez écrire vous-même ?</h2>
             <div className="contact-channel">
               <span className="contact-channel-icon" aria-hidden="true">@</span>
               <span className="contact-channel-text">
@@ -75,6 +69,7 @@ export default function ContactPage() {
           </div>
 
           <ul className="contact-promises enter" style={delay(7)}>
+            <li>Réponse sous 48 h ouvrées</li>
             <li>Vos données servent seulement à vous répondre</li>
             <li>Aucun cookie, aucun captcha, aucun service tiers</li>
             <li>Supprimées sur simple demande</li>
@@ -87,9 +82,9 @@ export default function ContactPage() {
       </section>
 
       <section className="shell contact-more" aria-labelledby="contact-more-title">
-        <p className="eyebrow" id="contact-more-title">
-          AVANT D’ÉCRIRE, PEUT-ÊTRE…
-        </p>
+        <h2 className="label-head" id="contact-more-title">
+          Avant d’écrire, peut-être…
+        </h2>
         <div className="contact-more-grid">
           <Link href="/cv" className="contact-more-card">
             <Image src="/images/profile.webp" alt="" width={40} height={40} className="contact-more-photo" />
@@ -97,7 +92,6 @@ export default function ContactPage() {
               <strong>Mon CV</strong>
               <span>Parcours, compétences et PDF</span>
             </span>
-            <span aria-hidden="true">→</span>
           </Link>
           <Link href="/projects?cat=Sites%20web" className="contact-more-card">
             <span className="contact-more-icon" aria-hidden="true">▣</span>
@@ -105,7 +99,6 @@ export default function ContactPage() {
               <strong>Sites web</strong>
               <span>{count("Sites web")} projets, dont des avant / après</span>
             </span>
-            <span aria-hidden="true">→</span>
           </Link>
           <Link href="/projects?cat=Applications" className="contact-more-card">
             <span className="contact-more-icon" aria-hidden="true">◆</span>
@@ -113,7 +106,6 @@ export default function ContactPage() {
               <strong>Applications</strong>
               <span>{count("Applications")} projets, du front à l’infra</span>
             </span>
-            <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>

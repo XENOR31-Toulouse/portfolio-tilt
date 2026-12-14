@@ -74,7 +74,7 @@ export const profile = {
     {
       period: "2023 - 2025",
       company: "Frequentiel",
-      role: "Développeur Full Stack — alternance",
+      role: "Développeur Full Stack en alternance",
       projects: [
         { slug: "dashboard-interne", label: "Suivi de l’usage" },
         { slug: "formation-cypress-frequentiel", label: "Formation Cypress" },
@@ -88,7 +88,7 @@ export const profile = {
     {
       period: "2022 - 2023",
       company: "Frequentiel",
-      role: "Développeur Web — alternance",
+      role: "Développeur Web en alternance",
       projects: [{ slug: "app-monitoring-taches", label: "Monitoring des tâches" }],
       highlights: [
         "Création d’interfaces Angular pour de nouvelles features",

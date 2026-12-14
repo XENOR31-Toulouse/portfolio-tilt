@@ -53,7 +53,7 @@ export default async function Image() {
           >
             <div style={{ display: "flex", flexDirection: "column", fontSize: 26, lineHeight: 1.25 }}>
               <span style={{ fontWeight: 500 }}>Développeur full stack</span>
-              <span style={{ fontWeight: 700 }}>Java · React · Angular</span>
+              <span style={{ fontWeight: 700 }}>Java, React, Angular</span>
             </div>
             <Asterisk size={38} color={C.onAccent} />
           </div>

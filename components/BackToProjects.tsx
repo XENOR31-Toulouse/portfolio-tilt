@@ -21,7 +21,7 @@ export default function BackToProjects({ className, style }: { className?: strin
         router.push(`/projects${query}`);
       }}
     >
-      ← Tous les projets
+      Retour aux projets
     </Link>
   );
 }

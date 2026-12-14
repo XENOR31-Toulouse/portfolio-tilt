@@ -13,6 +13,8 @@ export const C = {
   yellow: "#ffe08a",
   onAccent: "#181021",
   line: "#2a2730",
+  ink2: "#d6d0df",
+  green: "#6ee7a8",
 };
 
 export async function ogFonts() {
@@ -29,7 +31,7 @@ export async function ogFonts() {
 
 export function Scribble({ width }: { width: number }) {
   return (
-    <svg width={width} height={22} viewBox="0 0 100 10" preserveAspectRatio="none">
+    <svg aria-hidden="true" width={width} height={22} viewBox="0 0 100 10" preserveAspectRatio="none">
       <path d="M1 7.5C25 3.5 60 2 99 5" fill="none" stroke={C.yellow} strokeWidth={3.2} strokeLinecap="round" />
     </svg>
   );
@@ -37,7 +39,7 @@ export function Scribble({ width }: { width: number }) {
 
 export function Asterisk({ size, color }: { size: number; color: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24">
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24">
       <path
         d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"
         fill="none"

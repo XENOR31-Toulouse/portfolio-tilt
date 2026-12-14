@@ -5,8 +5,6 @@ import { delay, stagger } from "@/lib/motion";
 import { projects } from "@/lib/projects";
 import { orgs } from "@/components/OrgBadge";
 import { period } from "@/lib/period";
-import HeroGlow from "@/components/HeroGlow";
-import Scramble from "@/components/Scramble";
 import RequestedPath, { ReportLink } from "@/components/RequestedPath";
 import { LiveChip } from "@/components/ProjectCard";
 
@@ -19,12 +17,8 @@ const suggestions = projects.filter((p) => p.featured).slice(0, 3);
 export default function NotFound() {
   return (
     <main id="main-content" className="hero-stage">
-      <HeroGlow />
       <section className="shell not-found">
         <div className="nf-copy">
-          <p className="eyebrow enter" style={delay(0)}>
-            <Scramble text="ERREUR 404 / PAGE INTROUVABLE" />
-          </p>
           <p className="not-found-code enter" style={delay(1)} aria-hidden="true">
             404<span className="asterisk" />
           </p>
@@ -33,9 +27,9 @@ export default function NotFound() {
               <span style={delay(2)}>Cette page</span>
             </span>
             <span className="hero-line">
-              <em style={delay(3)}>
+              <span className="accent" style={delay(3)}>
                 n’existe pas <span className="scribble">(encore).</span>
-              </em>
+              </span>
             </span>
           </h1>
           <div className="enter" style={delay(5)}>
@@ -55,7 +49,7 @@ export default function NotFound() {
         </div>
 
         <nav className="nf-suggest enter" style={delay(6)} aria-labelledby="nf-suggest-title">
-          <p className="eyebrow" id="nf-suggest-title">VOUS CHERCHIEZ PEUT-ÊTRE…</p>
+          <h2 className="label-head" id="nf-suggest-title">Vous cherchiez peut-être…</h2>
           <ul>
             {suggestions.map((p, i) => {
               const org = p.org ? orgs[p.org] : null;
@@ -72,10 +66,9 @@ export default function NotFound() {
                     </span>
                     <span className="nf-text">
                       <strong>{p.title}</strong>
-                      <span>{[p.category, label].filter(Boolean).join(" · ")}</span>
+                      <span>{[p.category, label].filter(Boolean).join(", ")}</span>
                     </span>
                     {live && <LiveChip />}
-                    <span className="nf-arrow" aria-hidden="true">→</span>
                   </Link>
                 </li>
               );
@@ -87,7 +80,6 @@ export default function NotFound() {
                   <strong>Mon CV</strong>
                   <span>Parcours et PDF</span>
                 </span>
-                <span className="nf-arrow" aria-hidden="true">→</span>
               </Link>
               <Link className="nf-link" href="/contact">
                 <span className="nf-logo nf-icon" aria-hidden="true">↗</span>
@@ -95,7 +87,6 @@ export default function NotFound() {
                   <strong>Me contacter</strong>
                   <span>Formulaire, email ou LinkedIn</span>
                 </span>
-                <span className="nf-arrow" aria-hidden="true">→</span>
               </Link>
             </li>
           </ul>

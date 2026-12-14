@@ -429,7 +429,7 @@ export function LoggingHexagon() {
       <Link label="" />
       <div className="arch-core">
         <b>Cœur métier</b>
-        <strong>cas d’usage · services · ports</strong>
+        <strong>cas d’usage, services, ports</strong>
         <span>ne connaît ni Kafka, ni Elasticsearch</span>
       </div>
       <Link label="port" />

@@ -76,7 +76,7 @@ export default function ProjectCard({
             <>
               {live && <LiveChip />}
               <span className="card-open" aria-hidden="true">
-                Voir le projet ↗
+                Voir le projet
               </span>
             </>
           ) : (
@@ -95,9 +95,9 @@ export default function ProjectCard({
       ) : (
         <div className="project-meta">
           <span>
-            {String(index + 1).padStart(2, "0")} / {p.tags[0]}
+            {p.tags[0]}
           </span>
-          <span>{p.date?.replace(" - *", "")}</span>
+          <span>{live ? `${label}, en cours` : label}</span>
         </div>
       )}
       <h3>{p.title}</h3>
@@ -114,7 +114,7 @@ export default function ProjectCard({
           <span key={t}>{t}</span>
         ))}
       </div>
-      {!modern && <span className="card-cta">Voir le projet →</span>}
+      {!modern && <span className="card-cta">Voir le projet</span>}
     </Link>
   );
 }

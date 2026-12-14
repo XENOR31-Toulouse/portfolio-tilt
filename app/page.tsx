@@ -4,8 +4,6 @@ import { experienceYears, profile, statusLine } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import ProjectCard from "@/components/ProjectCard";
 import Tilt from "@/components/Tilt";
-import HeroGlow from "@/components/HeroGlow";
-import Scramble from "@/components/Scramble";
 import CopyEmail from "@/components/CopyEmail";
 import MobileCta from "@/components/MobileCta";
 import XpList from "@/components/XpList";
@@ -25,7 +23,6 @@ export default function Home() {
     <main id="main-content">
       <JsonLd data={homeJsonLd} />
       <div className="hero-stage">
-        <HeroGlow />
         <section className="shell hero">
           <div>
             <div className="hero-id enter" style={delay(0)}>
@@ -54,9 +51,9 @@ export default function Home() {
                 </span>
               ))}
               <span className="hero-line">
-                <em style={delay(3)}>
+                <span className="accent" style={delay(3)}>
                   Du <span className="scribble">concret.</span>
-                </em>
+                </span>
               </span>
             </h1>
             <p className="intro muted enter" style={delay(5)}>
@@ -65,11 +62,11 @@ export default function Home() {
             </p>
             <div className="actions enter" style={delay(6)}>
               <Link className="button primary" href="#projets">
-                Voir mes projets ↓
+                Voir mes projets
               </Link>
               <CopyEmail />
               <a className="cv-link" href="/cv/Axel_Ibanez_CV.pdf" download>
-                ou télécharger le CV ↗
+                ou télécharger le CV
               </a>
             </div>
             <dl className="hero-stats enter" style={delay(7)}>
@@ -79,7 +76,7 @@ export default function Home() {
                   <dd>
                     {s.href ? (
                       <Link href={s.href}>
-                        {s.value} <span aria-hidden="true">→</span>
+                        {s.value}
                       </Link>
                     ) : (
                       s.value
@@ -100,7 +97,7 @@ export default function Home() {
               />
               <span className="glare" aria-hidden="true" />
               <span className="portrait-badge" aria-hidden="true">
-                <b>&lt;/&gt;</b> Java · React · Rust
+                <b>&lt;/&gt;</b> Java, React, Rust
               </span>
               <div className="portrait-caption">
                 De la curiosité
@@ -114,7 +111,7 @@ export default function Home() {
       </div>
       <div className="stack-strip">
         <div className="shell">
-          <span>MON TERRAIN DE JEU</span>
+          <span>Mon terrain de jeu</span>
           <div className="marquee">
             <ul className="marquee-track">
               {[0, 1, 2, 3].flatMap((copy) =>
@@ -131,15 +128,14 @@ export default function Home() {
       <section id="projets" className="shell section">
         <div className="section-heading" data-reveal="title">
           <div>
-            <p className="eyebrow"><span className="eyebrow-num">01 /</span> <Scramble text="PROJETS SÉLECTIONNÉS" /></p>
             <h2>
               Du code, mais surtout
               <br />
-              <em className="scribble">des solutions.</em>
+              des solutions.
             </h2>
           </div>
           <Link className="text-link" href="/projects">
-            Tous les projets ({projects.length}) ↗
+            Tous les projets ({projects.length})
           </Link>
         </div>
         <div className="project-grid featured-grid">
@@ -150,17 +146,16 @@ export default function Home() {
       </section>
       <section id="parcours" className="shell section journey">
         <div className="journey-intro" data-reveal="title">
-          <p className="eyebrow"><span className="eyebrow-num">02 /</span> <Scramble text="PARCOURS" /></p>
           <h2>
             Apprendre.
             <br />
             Construire.
             <br />
-            <em className="scribble">Évoluer.</em>
+            Évoluer.
           </h2>
           <p className="intro muted">{profile.about}</p>
           <Link className="button" href="/cv">
-            Voir mon CV ↗
+            Voir mon CV
           </Link>
         </div>
         <XpList experience={profile.experience} />
@@ -168,9 +163,8 @@ export default function Home() {
       <section id="competences" className="section skills-section">
         <div className="shell">
           <div data-reveal="title">
-            <p className="eyebrow"><span className="eyebrow-num">03 /</span> <Scramble text="COMPÉTENCES & CURIOSITÉ" /></p>
             <h2>
-              Une vision <em className="scribble">full stack.</em>
+              Une vision full stack.
             </h2>
           </div>
           <div className="skill-grid">
@@ -187,7 +181,7 @@ export default function Home() {
                       <Link key={s} href={`/projects?tag=${encodeURIComponent(skillTag(s))}`}>
                         {s}
                         <small>
-                          {n} projet{n > 1 ? "s" : ""} →
+                          {n} projet{n > 1 ? "s" : ""}
                         </small>
                       </Link>
                     ) : (
@@ -201,16 +195,16 @@ export default function Home() {
           <div className="extra-grid">
             {profile.education.map((e, i) => (
               <article key={e.label} data-reveal style={stagger(i)}>
-                <p className="eyebrow">{e.period || "FORMATION"}</p>
+                <p className="eyebrow">{e.period || "Formation"}</p>
                 <h3>{e.label}</h3>
                 <p className="muted">{e.school}</p>
               </article>
             ))}
             <article className="is-beyond" data-reveal style={stagger(3)}>
-              <p className="eyebrow">AU-DELÀ DU CODE</p>
-              <p>{profile.interests.join(" · ")}</p>
+              <h3>Au-delà du code</h3>
+              <p>{profile.interests.join(", ")}</p>
               <p className="muted">
-                {profile.languages.map((l) => `${l.label} — ${l.level}`).join(" / ")}
+                {profile.languages.map((l) => `${l.label} : ${l.level}`).join(" / ")}
               </p>
             </article>
           </div>
@@ -219,13 +213,10 @@ export default function Home() {
       <section id="contact" className="shell contact-section">
         <div className="contact-card">
           <div data-reveal="title">
-            <p className="eyebrow"><span className="eyebrow-num">04 /</span> <Scramble text="ET SI ON ÉCHANGEAIT ?" /></p>
             <h2>
               Votre prochain projet
               <br />
-              <em>
-                commence <span className="scribble">ici.</span>
-              </em>
+              commence ici.
             </h2>
           </div>
           <a className="contact-email" href={`mailto:${profile.contact.email}`}>
@@ -233,7 +224,7 @@ export default function Home() {
           </a>
           <div className="actions">
             <Link className="button primary" href="/contact">
-              Écrire un message <span aria-hidden="true">→</span>
+              Écrire un message
             </Link>
             <CopyEmail className="button" />
             <a className="button" href="/cv/Axel_Ibanez_CV.pdf" download>

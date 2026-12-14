@@ -11,7 +11,7 @@ type Experience = {
 
 const mobile = "(max-width: 760px)";
 const periodLabel = (period: string) =>
-  period.includes("**") ? "Avant 2022" : period.replace(" - ", " – ");
+  period.includes("**") ? "Avant 2022" : period.replace(" - ", " → ");
 
 /** Parcours : tout déplié sur desktop, accordéon sur mobile (seule l'expérience en cours reste ouverte). */
 export default function XpList({ experience }: { experience: readonly Experience[] }) {

@@ -7,8 +7,6 @@ import { period } from "@/lib/period";
 import { projectCount, skillTag } from "@/lib/skills";
 import { delay, stagger } from "@/lib/motion";
 import Tilt from "@/components/Tilt";
-import Scramble from "@/components/Scramble";
-import HeroGlow from "@/components/HeroGlow";
 import CopyEmail from "@/components/CopyEmail";
 import OrgBadge from "@/components/OrgBadge";
 import { LiveChip } from "@/components/ProjectCard";
@@ -37,19 +35,15 @@ export default function CvPage() {
   return (
     <main id="main-content" className="cv-page">
       <section className="shell cv-hero hero-stage" aria-labelledby="cv-heading">
-        <HeroGlow />
         <div className="cv-hero-copy">
-          <p className="eyebrow enter" style={delay(0)}>
-            <span className="eyebrow-num">MON CV /</span> <Scramble text="MIS À JOUR EN DÉCEMBRE 2026" />
-          </p>
           <h1 id="cv-heading">
             <span className="hero-line">
               <span style={delay(1)}>Du parcours.</span>
             </span>
             <span className="hero-line">
-              <em style={delay(2)}>
+              <span className="accent" style={delay(2)}>
                 À la <span className="scribble">pratique.</span>
-              </em>
+              </span>
             </span>
           </h1>
           <p className="intro muted enter" style={delay(4)}>
@@ -59,12 +53,12 @@ export default function CvPage() {
           </p>
           <div className="actions enter" style={delay(5)}>
             <a className="button primary" href={cvPdf} download="Axel_Ibanez_CV.pdf">
-              Télécharger le CV (PDF) <span aria-hidden="true">↓</span>
+              Télécharger le CV (PDF)
             </a>
             <CopyEmail />
           </div>
           <p className="cv-download-hint enter" style={delay(6)}>
-            PDF A4 · 1 page · même contenu que cette page
+            PDF A4 d’une page, mis à jour en décembre 2026
           </p>
         </div>
 
@@ -111,7 +105,7 @@ export default function CvPage() {
               <a href={profile.links.github} target="_blank" rel="noreferrer">
                 GitHub ↗
               </a>
-              <Link href="/">axelibanez.dev ↗</Link>
+              <Link href="/">axelibanez.dev</Link>
             </div>
             <span className="glare" aria-hidden="true" />
           </aside>
@@ -120,15 +114,14 @@ export default function CvPage() {
 
       <SectionNav items={sections} className="cv-toc">
         <a className="cv-toc-pdf" href={cvPdf} download="Axel_Ibanez_CV.pdf">
-          PDF <span aria-hidden="true">↓</span>
+          PDF
         </a>
       </SectionNav>
 
       <div className="shell cv-detail">
         <section id="experience" className="cv-block" aria-labelledby="cv-experience-title">
           <div data-reveal="title">
-            <p className="eyebrow"><span className="eyebrow-num">01 /</span> <Scramble text="EXPÉRIENCE" /></p>
-            <h2 id="cv-experience-title">Concevoir. Développer. <em className="scribble">Livrer.</em></h2>
+            <h2 id="cv-experience-title">Concevoir. Développer. Livrer.</h2>
           </div>
           <ol className="cv-experience-list">
             {profile.experience.map((experience) => {
@@ -155,7 +148,7 @@ export default function CvPage() {
                       <span>Projets liés</span>
                       {linked.map((l) => (
                         <Link key={l.slug} href={`/projects/${l.slug}`}>
-                          {l.label} <span aria-hidden="true">→</span>
+                          {l.label}
                         </Link>
                       ))}
                     </p>
@@ -167,7 +160,6 @@ export default function CvPage() {
         </section>
 
         <aside id="competences" className="cv-side-card cv-skills" aria-labelledby="cv-skills-title" data-reveal>
-          <p className="eyebrow"><span className="eyebrow-num">02 /</span> <Scramble text="COMPÉTENCES" /></p>
           <h2 id="cv-skills-title">Boîte à outils</h2>
           <p className="cv-skills-hint">Chaque compétence mène à ses projets.</p>
           {profile.skills.groups.map((group) => (
@@ -178,7 +170,7 @@ export default function CvPage() {
                   const n = projectCount(skill);
                   return n ? (
                     <Link key={skill} href={`/projects?tag=${encodeURIComponent(skillTag(skill))}`}>
-                      {skill} <small>{n} →</small>
+                      {skill} <small>{n}</small>
                     </Link>
                   ) : (
                     <span key={skill}>{skill}</span>
@@ -193,11 +185,10 @@ export default function CvPage() {
       <section id="realisations" className="shell cv-block cv-projects" aria-labelledby="cv-projects-title">
         <div className="cv-projects-head" data-reveal="title">
           <div>
-            <p className="eyebrow"><span className="eyebrow-num">03 /</span> <Scramble text="RÉALISATIONS RÉCENTES" /></p>
-            <h2 id="cv-projects-title">La technique <em className="scribble">en action.</em></h2>
+            <h2 id="cv-projects-title">La technique en action.</h2>
           </div>
           <Link className="cv-all-projects" href="/projects">
-            Tous les projets ({projects.length}) <span aria-hidden="true">↗</span>
+            Tous les projets ({projects.length})
           </Link>
         </div>
         <div className="cv-project-grid">
@@ -217,7 +208,7 @@ export default function CvPage() {
                   {live && <LiveChip />}
                 </span>
                 <strong>{project.title}</strong>
-                <span className="cv-project-stack">{project.tags.slice(0, 3).join(" · ")}</span>
+                <span className="cv-project-stack">{project.tags.slice(0, 3).join(", ")}</span>
               </Link>
             );
           })}
@@ -226,7 +217,7 @@ export default function CvPage() {
 
       <section id="formation" className="shell cv-bottom" aria-label="Formation, langues et contact">
         <div className="cv-side-card" data-reveal>
-          <p className="eyebrow"><span className="eyebrow-num">04 /</span> <Scramble text="FORMATION" /></p>
+          <h2>Formation</h2>
           <div className="cv-education-list">
             {profile.education.map((education) => (
               <div className="cv-education" key={education.label}>
@@ -239,7 +230,7 @@ export default function CvPage() {
         </div>
 
         <div className="cv-side-card" data-reveal style={stagger(1)}>
-          <p className="eyebrow"><span className="eyebrow-num">05 /</span> <Scramble text="EN DEHORS DU CODE" /></p>
+          <h2>En dehors du code</h2>
           <ul className="cv-mini-list">
             {profile.languages.map((language) => (
               <li key={language.label}>
@@ -248,20 +239,19 @@ export default function CvPage() {
               </li>
             ))}
           </ul>
-          <p className="muted">{profile.interests.join(" · ")}</p>
+          <p className="muted">{profile.interests.join(", ")}</p>
         </div>
 
         <div className="cv-final-cta" data-reveal style={stagger(2)}>
-          <p className="cv-final-kicker">Et maintenant ?</p>
           <h2>Un poste ou une mission à me proposer ?</h2>
           <div className="cv-final-actions">
             <Link className="button cv-final-copy" href="/contact">
-              Écrire un message →
+              Écrire un message
             </Link>
             <CopyEmail className="button cv-final-link" />
           </div>
           <a className="cv-final-pdf" href={cvPdf} download="Axel_Ibanez_CV.pdf">
-            ou télécharger le CV (PDF) ↓
+            ou télécharger le CV (PDF)
           </a>
         </div>
       </section>

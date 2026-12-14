@@ -14,7 +14,7 @@ function Dots({ x = 16, y = 18 }: { x?: number; y?: number }) {
 function WebVisual() {
   const bars = [46, 70, 58, 96, 80, 118, 104, 132, 92, 140, 124, 160];
   return (
-    <svg viewBox="0 0 700 600" preserveAspectRatio="xMidYMin slice">
+    <svg aria-hidden="true" viewBox="0 0 700 600" preserveAspectRatio="xMidYMin slice">
       <g transform="translate(48 64)">
         <rect className="pv-window" width="640" height="600" rx="16" />
         <Dots y={19} />
@@ -78,7 +78,7 @@ const flowNodes = [
 
 function FlowVisual() {
   return (
-    <svg viewBox="0 0 440 196" preserveAspectRatio="xMidYMid meet">
+    <svg aria-hidden="true" viewBox="0 0 440 196" preserveAspectRatio="xMidYMid meet">
       <path
         className="pv-link"
         d="M125 58C148 58 148 98 170 98M112 138C140 138 140 98 170 98M291 98C311 98 311 58 330 58M291 98C311 98 311 138 330 138"
@@ -96,11 +96,11 @@ function FlowVisual() {
 
 function DesktopVisual() {
   return (
-    <svg viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
+    <svg aria-hidden="true" viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
       <g transform="translate(28 30)">
         <rect className="pv-window" width="420" height="200" rx="12" />
         <Dots y={16} />
-        <text className="pv-mono" x="72" y="20">supervision — egui</text>
+        <text className="pv-mono" x="72" y="20">supervision (egui)</text>
         <rect className="pv-line" y="32" width="420" height="1" />
         {[
           ["service-a", "OK", "pv-ok-text"],
@@ -125,7 +125,7 @@ function LiveVisual() {
     ["prêt", [1]],
   ] as const;
   return (
-    <svg viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
+    <svg aria-hidden="true" viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
       <g transform="translate(28 30)">
         <rect className="pv-window" width="420" height="200" rx="12" />
         <Dots y={16} />
@@ -152,7 +152,7 @@ function LiveVisual() {
 function RlsVisual() {
   const rows = ["a", "b", "a", "c", "a"];
   return (
-    <svg viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
+    <svg aria-hidden="true" viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
       {["A", "B", "C"].map((o, i) => (
         <g key={o} transform={`translate(24 ${34 + i * 46})`} className={i === 0 ? "pv-node is-hot" : "pv-node"}>
           <rect width="84" height="34" rx="10" />
@@ -185,7 +185,7 @@ function LogsVisual() {
     ["export.lancé", "back"],
   ];
   return (
-    <svg viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
+    <svg aria-hidden="true" viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
       <g transform="translate(24 26)">
         {events.map(([name, src], i) => (
           <g key={name} transform={`translate(${i % 2 ? 14 : 0} ${i * 38})`}>
@@ -213,7 +213,7 @@ function LogsVisual() {
 function E2eVisual() {
   const steps = ["visite /stock", "clic [data-test=nouveau]", "saisie [data-test=nom]", "vérifie « Enregistré »"];
   return (
-    <svg viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
+    <svg aria-hidden="true" viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
       <g transform="translate(28 22)">
         <rect className="pv-window" width="420" height="200" rx="12" />
         <Dots y={16} />
@@ -239,7 +239,7 @@ function TasksVisual() {
     ["calcul", "pv-accent", 0.7],
   ] as const;
   return (
-    <svg viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
+    <svg aria-hidden="true" viewBox="0 0 476 196" preserveAspectRatio="xMidYMid meet">
       <g transform="translate(28 22)">
         <rect className="pv-window" width="420" height="200" rx="12" />
         <Dots y={16} />

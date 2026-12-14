@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { profile } from "@/lib/profile";
 import { delay } from "@/lib/motion";
-import Scramble from "@/components/Scramble";
-import HeroGlow from "@/components/HeroGlow";
 import SectionNav from "@/components/SectionNav";
 
 export const metadata: Metadata = {
@@ -29,31 +27,22 @@ const brief = [
   { title: "Journaux effacés à 14 jours", text: "Ceux du serveur, pour la sécurité." },
 ];
 
-function Heading({ num, children }: { num: string; children: string }) {
-  return (
-    <>
-      <p className="legal-num">{num} /</p>
-      <h2>{children}</h2>
-    </>
-  );
+function Heading({ children }: { num?: string; children: string }) {
+  return <h2>{children}</h2>;
 }
 
 export default function LegalPage() {
   return (
     <main id="main-content" className="legal-page">
       <section className="shell project-hero hero-stage">
-        <HeroGlow />
-        <p className="eyebrow enter" style={delay(0)}>
-          <Scramble text="INFORMATIONS LÉGALES" />
-        </p>
         <h1>
           <span className="hero-line">
             <span style={delay(1)}>Mentions légales</span>
           </span>
           <span className="hero-line">
-            <em style={delay(2)}>
+            <span className="accent" style={delay(2)}>
               & <span className="scribble">confidentialité.</span>
-            </em>
+            </span>
           </span>
         </h1>
         <p className="intro muted enter" style={delay(4)}>
@@ -65,7 +54,7 @@ export default function LegalPage() {
       <div className="shell legal-layout">
         <div className="legal-main">
           <section className="legal-brief" aria-labelledby="legal-brief-title">
-            <p className="eyebrow" id="legal-brief-title">EN BREF</p>
+            <h2 className="label-head" id="legal-brief-title">En bref</h2>
             <ul>
               {brief.map((b) => (
                 <li key={b.title}>
@@ -182,7 +171,7 @@ export default function LegalPage() {
               </div>
               <div className="legal-rights-actions">
                 <a className="button primary" href={rightsMail}>
-                  Écrire pour exercer mes droits
+                  Exercer mes droits
                 </a>
                 <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noreferrer">
                   Réclamation à la CNIL ↗

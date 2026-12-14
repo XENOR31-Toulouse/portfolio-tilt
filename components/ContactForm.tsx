@@ -36,7 +36,7 @@ const empty = (kind: Kind): ContactData => ({
 });
 
 const placeholders: Record<Kind, string> = {
-  poste: "Ex. : Développeur full stack Java / React — CDI Toulouse",
+  poste: "Ex. : Développeur full stack Java / React, CDI Toulouse",
   mission: "Ex. : Renfort Spring Boot pour 3 mois",
   site: "Ex. : Refonte du site de notre entreprise",
   autre: "Ex. : Une question sur un projet du portfolio",
@@ -145,7 +145,7 @@ export default function ContactForm() {
             Voir les projets
           </Link>
           <a className="button" href="/cv/Axel_Ibanez_CV.pdf" download>
-            Télécharger le CV <span aria-hidden="true">↓</span>
+            Télécharger le CV
           </a>
         </div>
       </div>
@@ -370,7 +370,7 @@ export default function ContactForm() {
           <span>
             J’accepte que ces informations servent uniquement à me répondre. Elles ne sont ni
             revendues, ni utilisées pour de la prospection.{" "}
-            <Link href="/mentions-legales#donnees">Données personnelles ↗</Link>
+            <Link href="/mentions-legales#donnees">Données personnelles</Link>
           </span>
         </label>
         {errorText("consent")}
@@ -401,7 +401,7 @@ export default function ContactForm() {
             </>
           ) : (
             <>
-              Envoyer le message <span aria-hidden="true">→</span>
+              Envoyer le message
             </>
           )}
         </button>

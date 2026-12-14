@@ -1,8 +1,6 @@
 import { projects } from "@/lib/projects";
 import ProjectExplorer from "@/components/ProjectExplorer";
 import { delay } from "@/lib/motion";
-import Scramble from "@/components/Scramble";
-import HeroGlow from "@/components/HeroGlow";
 export const metadata = {
   title: "Projets — Axel Ibanez",
   description:
@@ -25,19 +23,15 @@ export default function ProjectsIndex() {
   });
   return (
     <main id="main-content" className="shell section projects-page hero-stage">
-      <HeroGlow />
       <header className="projects-head">
-        <p className="eyebrow enter" style={delay(0)}>
-          <Scramble text="LE PORTFOLIO" />
-        </p>
         <h1>
           <span className="hero-line">
             <span style={delay(1)}>Des idées qui</span>
           </span>{" "}
           <span className="hero-line">
-            <em style={delay(2)}>
+            <span className="accent" style={delay(2)}>
               prennent <span className="scribble">forme.</span>
-            </em>
+            </span>
           </span>
         </h1>
         <div className="projects-sub">
