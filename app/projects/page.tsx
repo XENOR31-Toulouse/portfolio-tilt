@@ -36,9 +36,7 @@ export default function ProjectsIndex() {
         </h1>
         <div className="projects-sub">
           <p className="intro muted enter" style={delay(3)}>
-            Interfaces web, API Java, orchestration et outillage
-            d’infrastructure, présentés par leurs choix techniques. Les projets
-            internes sont décrits sans exposer leur finalité métier.
+            Du produit SaaS au site vitrine, chaque projet présenté par ses choix techniques.
           </p>
           <dl className="projects-stats enter" style={delay(4)}>
             <div>
@@ -59,6 +57,7 @@ export default function ProjectsIndex() {
         </div>
       </header>
       <ProjectExplorer projects={summaries} />
+      <p className="projects-note">Les projets internes sont décrits sans exposer leur finalité métier.</p>
     </main>
   );
 }

@@ -45,6 +45,8 @@ export const profile = {
       period: "Depuis 2025",
       company: "Omena",
       role: "Développeur Full Stack",
+      // Une ligne pour l'accueil : le détail reste sur /cv
+      summary: "Un produit SaaS de bout en bout, de l’interface Angular au déploiement.",
       projects: [
         { slug: "interfaces-web-et-architecture", label: "Produit SaaS" },
         { slug: "saas-multi-organisation", label: "SaaS multi-organisation" },
@@ -60,6 +62,7 @@ export const profile = {
       period: "Depuis 2024",
       company: "Projets indépendants",
       role: "Développeur web & designer",
+      summary: "Une plateforme de commande en temps réel, des sites vitrines et un showroom 3D.",
       projects: [
         { slug: "plateforme-commande-temps-reel", label: "Plateforme de commande" },
         { slug: "frenchy-cover", label: "Frenchy Cover" },
@@ -75,6 +78,7 @@ export const profile = {
       period: "2023 - 2025",
       company: "Frequentiel",
       role: "Développeur Full Stack en alternance",
+      summary: "Le suivi de l’usage client, des microservices hexagonaux et la formation Cypress.",
       projects: [
         { slug: "dashboard-interne", label: "Suivi de l’usage" },
         { slug: "formation-cypress-frequentiel", label: "Formation Cypress" },
@@ -89,6 +93,7 @@ export const profile = {
       period: "2022 - 2023",
       company: "Frequentiel",
       role: "Développeur Web en alternance",
+      summary: "Des interfaces Angular et une application interne de monitoring des tâches.",
       projects: [{ slug: "app-monitoring-taches", label: "Monitoring des tâches" }],
       highlights: [
         "Création d’interfaces Angular pour de nouvelles features",
@@ -100,6 +105,7 @@ export const profile = {
       period: "20** - 2022",
       company: "Différents stages",
       role: "Développeur / Maintenance informatique",
+      summary: "La maintenance des postes, de l’infrastructure IT et des SI.",
       highlights: [
         "Maintenance Windows, Mac, Linux",
         "Pilotage et maintenance de l’infrastructure IT et des SI"
@@ -119,4 +125,4 @@ export const profile = {
 } as const;
 
 // « En poste chez Omena · ouvert aux opportunités » : la même phrase sur l'accueil et le CV
-export const statusLine = `En poste chez ${profile.company} · ${profile.status.toLowerCase()}`;
+export const statusLine = `En poste chez ${profile.company}, ${profile.status.toLowerCase()}`;

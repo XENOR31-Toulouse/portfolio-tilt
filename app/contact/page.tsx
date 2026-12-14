@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { profile, statusLine } from "@/lib/profile";
+import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import { delay } from "@/lib/motion";
 import CopyEmail from "@/components/CopyEmail";
@@ -19,72 +19,70 @@ const count = (category: string) => projects.filter((p) => p.category === catego
 export default function ContactPage() {
   return (
     <main id="main-content" className="contact-page">
-      <section className="shell contact-layout hero-stage" aria-labelledby="contact-heading">
-        <div className="contact-aside">
-          <h1 id="contact-heading">
-            <span className="hero-line">
-              <span style={delay(1)}>Un projet,</span>
-            </span>
-            <span className="hero-line">
-              <span className="accent" style={delay(2)}>
-                <span className="scribble">parlons-en.</span>
+      <ContactForm
+        hero={
+          <>
+            <h1 id="contact-heading">
+              <span className="hero-line">
+                <span style={delay(1)}>Un projet,</span>
               </span>
-            </span>
-          </h1>
-          <p className="intro muted enter" style={delay(4)}>
-            Un poste, une mission ou un site à créer : décrivez votre besoin en quelques lignes. Le
-            message arrive directement dans ma boîte, sans intermédiaire.
-          </p>
-          <p className="cv-status enter" style={delay(5)}>
-            <span className="status-dot" aria-hidden="true" />
-            {statusLine}
-          </p>
-
-          <div className="contact-channels enter" style={delay(6)}>
-            <h2 className="label-head">Vous préférez écrire vous-même ?</h2>
-            <div className="contact-channel">
-              <span className="contact-channel-icon" aria-hidden="true">@</span>
-              <span className="contact-channel-text">
-                <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
-                <span>Ma boîte, sans formulaire</span>
+              <span className="hero-line">
+                <span className="accent" style={delay(2)}>
+                  <span className="scribble">parlons-en.</span>
+                </span>
               </span>
-              <CopyEmail className="contact-channel-action" label="Copier" />
+            </h1>
+            <p className="intro muted enter" style={delay(3)}>
+              Décrivez votre besoin, je réponds sous 48 h ouvrées.
+            </p>
+            <div className="actions enter" style={delay(4)}>
+              <a className="button primary" href="#formulaire">
+                Écrire mon message
+              </a>
+              <CopyEmail />
             </div>
-            <a className="contact-channel" href={profile.links.linkedin} target="_blank" rel="noreferrer">
-              <span className="contact-channel-icon" aria-hidden="true">in</span>
-              <span className="contact-channel-text">
-                <strong>LinkedIn</strong>
-                <span>Message ou invitation</span>
-              </span>
-              <span className="contact-channel-action" aria-hidden="true">↗</span>
-            </a>
-            <a className="contact-channel" href="/cv/Axel_Ibanez_CV.pdf" download="Axel_Ibanez_CV.pdf">
-              <span className="contact-channel-icon" aria-hidden="true">↓</span>
-              <span className="contact-channel-text">
-                <strong>CV en PDF</strong>
-                <span>1 page, à joindre à votre dossier</span>
-              </span>
-              <span className="contact-channel-action" aria-hidden="true">↓</span>
-            </a>
-          </div>
-
-          <ul className="contact-promises enter" style={delay(7)}>
-            <li>Réponse sous 48 h ouvrées</li>
-            <li>Vos données servent seulement à vous répondre</li>
-            <li>Aucun cookie, aucun captcha, aucun service tiers</li>
-            <li>Supprimées sur simple demande</li>
-          </ul>
-        </div>
-
-        <div className="contact-panel enter" style={delay(3)}>
-          <ContactForm />
-        </div>
-      </section>
+          </>
+        }
+        aside={
+          <>
+            <h3 className="label-head">Ou directement</h3>
+            <div className="contact-channels">
+              <div className="contact-channel">
+                <span className="contact-channel-icon" aria-hidden="true">@</span>
+                <span className="contact-channel-text">
+                  <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
+                  <span>Ma boîte, sans formulaire</span>
+                </span>
+                <CopyEmail className="contact-channel-action" label="Copier" />
+              </div>
+              <a className="contact-channel" href={profile.links.linkedin} target="_blank" rel="noreferrer">
+                <span className="contact-channel-icon" aria-hidden="true">in</span>
+                <span className="contact-channel-text">
+                  <strong>LinkedIn</strong>
+                  <span>Message ou invitation</span>
+                </span>
+                <span className="contact-channel-action">Ouvrir</span>
+              </a>
+              <a className="contact-channel" href="/cv/Axel_Ibanez_CV.pdf" download="Axel_Ibanez_CV.pdf">
+                <span className="contact-channel-icon" aria-hidden="true">↓</span>
+                <span className="contact-channel-text">
+                  <strong>CV en PDF</strong>
+                  <span>1 page, à joindre à votre dossier</span>
+                </span>
+                <span className="contact-channel-action">Télécharger</span>
+              </a>
+            </div>
+            <ul className="contact-promises">
+              <li>Vos données servent seulement à vous répondre</li>
+              <li>Aucun cookie, aucun captcha, aucun service tiers</li>
+              <li>Supprimées sur simple demande</li>
+            </ul>
+          </>
+        }
+      />
 
       <section className="shell contact-more" aria-labelledby="contact-more-title">
-        <h2 className="label-head" id="contact-more-title">
-          Avant d’écrire, peut-être…
-        </h2>
+        <h2 id="contact-more-title">Avant d’écrire, peut-être…</h2>
         <div className="contact-more-grid">
           <Link href="/cv" className="contact-more-card">
             <Image src="/images/profile.webp" alt="" width={40} height={40} className="contact-more-photo" />

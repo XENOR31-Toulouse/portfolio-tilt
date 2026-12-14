@@ -120,9 +120,11 @@ function Explorer({ projects, filters: f }: { projects: Projects; filters: Filte
 
   const filtered = f.cat !== "Tous" || !!f.org || !!f.tag;
   const active = (f.cat !== "Tous" ? 1 : 0) + (f.org ? 1 : 0) + (f.tag ? 1 : 0);
-  // « À la une » : les 3 premiers projets vedettes, seulement sans filtre et en grille
-  const featured = !filtered && f.view === "grille" ? projects.filter((p) => p.featured).slice(0, 3) : [];
-  const rest = visible.filter((p) => !featured.includes(p));
+  // « À la une » : les 3 premiers projets vedettes, toujours en haut (ils font le premier écran).
+  // Sans filtre et en grille, la liste en dessous ne les répète pas.
+  const featured = projects.filter((p) => p.featured).slice(0, 3);
+  const unfiltered = !filtered && f.view === "grille";
+  const rest = unfiltered ? visible.filter((p) => !featured.includes(p)) : visible;
 
   const catButtons = categories.map((c) => (
     <button key={c} type="button" aria-pressed={f.cat === c} onClick={() => update({ cat: c })}>
@@ -152,7 +154,18 @@ function Explorer({ projects, filters: f }: { projects: Projects; filters: Filte
 
   return (
     <>
-      <div className="explorer-bar enter" style={delay(4)}>
+      <section className="featured-block enter" style={delay(4)} aria-labelledby="a-la-une">
+        <h2 id="a-la-une" className="sr-only">
+          Trois projets pour commencer
+        </h2>
+        <div className="featured-bento">
+          {featured.map((p) => (
+            <ProjectCard key={p.slug} project={p} index={projects.indexOf(p)} variant="feature" />
+          ))}
+        </div>
+      </section>
+
+      <div className="explorer-bar enter" style={delay(5)}>
         <div className="filters" role="group" aria-label="Filtrer par catégorie">
           {catButtons}
         </div>
@@ -171,23 +184,8 @@ function Explorer({ projects, filters: f }: { projects: Projects; filters: Filte
         </button>
       </div>
 
-      {featured.length > 0 && (
-        <section className="featured-block enter" style={delay(5)} aria-labelledby="a-la-une">
-          <div className="block-head">
-            <div>
-              <h2 id="a-la-une">Trois projets pour commencer</h2>
-            </div>
-          </div>
-          <div className="featured-bento">
-            {featured.map((p) => (
-              <ProjectCard key={p.slug} project={p} index={projects.indexOf(p)} variant="feature" />
-            ))}
-          </div>
-        </section>
-      )}
-
       <div className={`block-head${touched ? "" : " enter"}`} style={delay(6)}>
-        {featured.length > 0 ? (
+        {unfiltered ? (
           <div>
             <h2>
               {rest.length} autres réalisations
@@ -264,7 +262,7 @@ function Explorer({ projects, filters: f }: { projects: Projects; filters: Filte
           {rest.map((p) => (
             <ProjectCard key={p.slug} project={p} index={projects.indexOf(p)} variant="compact" />
           ))}
-          {featured.length > 0 && <ContactCard />}
+          {unfiltered && <ContactCard />}
         </div>
       )}
 

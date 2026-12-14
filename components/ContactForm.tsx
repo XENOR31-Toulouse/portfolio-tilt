@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import CopyEmail from "./CopyEmail";
 import {
   type ContactData,
@@ -42,6 +42,14 @@ const placeholders: Record<Kind, string> = {
   autre: "Ex. : Une question sur un projet du portfolio",
 };
 
+/** Une ligne sous chaque type de demande, dans les tuiles du premier écran. */
+const kindHint: Record<Kind, string> = {
+  poste: "CDI, CDD ou alternance",
+  mission: "Régie ou forfait, durée et stack",
+  site: "Vitrine, application ou refonte",
+  autre: "Une question, un retour, un échange",
+};
+
 const stepTitle: Record<Kind, string> = {
   poste: "Le poste",
   mission: "La mission",
@@ -49,7 +57,11 @@ const stepTitle: Record<Kind, string> = {
   autre: "",
 };
 
-export default function ContactForm() {
+/**
+ * La page Contact entière autour d'un seul état : le premier écran (titre, actions, choix du type de
+ * demande) et la section du formulaire, avec les autres canaux à côté.
+ */
+export default function ContactForm({ hero, aside }: { hero: ReactNode; aside: ReactNode }) {
   const [data, setData] = useState<ContactData>(() => empty("poste"));
   const [touched, setTouched] = useState<Set<Key>>(new Set());
   const [submitted, setSubmitted] = useState(false);
@@ -119,6 +131,58 @@ export default function ContactForm() {
     }
   }
 
+  const sent = status === "sent";
+  const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Un clic sur une tuile règle le formulaire et y descend ; les flèches du clavier changent juste le choix.
+  const pick = (e: React.MouseEvent) => {
+    if (e.detail === 0) return;
+    document.getElementById("formulaire")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+  };
+
+  return (
+    <>
+      <section className="shell contact-hero hero-stage" aria-labelledby="contact-heading">
+        <div className="contact-hero-text">{hero}</div>
+        <fieldset className="contact-kinds enter" disabled={sent}>
+          <legend>
+            <span className="step-num" aria-hidden="true">1</span> Commencez par le type de demande
+          </legend>
+          <div className="kind-grid">
+            {kinds.map((k) => (
+              <label key={k.id} className="kind-tile" onClick={pick}>
+                <input
+                  type="radio"
+                  name="kind"
+                  id={k.id === "poste" ? "c-kind" : undefined}
+                  value={k.id}
+                  checked={data.kind === k.id}
+                  onChange={() => chooseKind(k.id)}
+                />
+                <span>
+                  <strong>{k.label}</strong>
+                  <span>{kindHint[k.id]}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+          <p>Le formulaire juste en dessous suit votre choix.</p>
+        </fieldset>
+      </section>
+
+      <section className="shell contact-write" id="formulaire" aria-labelledby="contact-form-title">
+        <h2 id="contact-form-title">Votre message</h2>
+        <p className="contact-write-lede">Quelques lignes suffisent : les questions s’adaptent à votre demande.</p>
+        <div className="contact-write-body">
+          <div className="contact-panel">{renderPanel()}</div>
+          <aside className="contact-aside" aria-label="Autres moyens de me joindre">
+            {aside}
+          </aside>
+        </div>
+      </section>
+    </>
+  );
+
+  function renderPanel() {
   if (status === "sent") {
     const kind = kinds.find((k) => k.id === data.kind)!;
     const firstName = data.nom.trim().split(/\s+/)[0];
@@ -202,29 +266,10 @@ export default function ContactForm() {
 
   return (
     <form className="contact-form" noValidate onSubmit={onSubmit} aria-labelledby="contact-form-title">
-      <h2 id="contact-form-title" className="sr-only">
-        Formulaire de contact
-      </h2>
-
-      <fieldset className="contact-step">
-        <legend>
-          <span className="step-num" aria-hidden="true">1</span> Votre demande
-        </legend>
-        <div className="pill-group" role="radiogroup" aria-label="Type de demande">
-          {kinds.map((k) => (
-            <label key={k.id} className="pill">
-              <input
-                type="radio"
-                name="kind"
-                value={k.id}
-                checked={data.kind === k.id}
-                onChange={() => chooseKind(k.id)}
-              />
-              <span>{k.label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <p className="contact-form-kind">
+        Demande : <strong>{kinds.find((k) => k.id === data.kind)!.label}</strong>{" "}
+        <a href="#contact-heading">changer</a>
+      </p>
 
       <fieldset className="contact-step">
         <legend>
@@ -412,4 +457,5 @@ export default function ContactForm() {
       </div>
     </form>
   );
+  }
 }

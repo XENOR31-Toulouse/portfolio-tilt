@@ -6,7 +6,6 @@ import ProjectCard from "@/components/ProjectCard";
 import Tilt from "@/components/Tilt";
 import CopyEmail from "@/components/CopyEmail";
 import MobileCta from "@/components/MobileCta";
-import XpList from "@/components/XpList";
 import { delay, stagger } from "@/lib/motion";
 import { JsonLd, homeJsonLd } from "@/lib/jsonld";
 import { projectCount, skillTag } from "@/lib/skills";
@@ -22,21 +21,9 @@ export default function Home() {
   return (
     <main id="main-content">
       <JsonLd data={homeJsonLd} />
-      <div className="hero-stage">
+      <div className="hero-stage home-stage">
         <section className="shell hero">
           <div>
-            <div className="hero-id enter" style={delay(0)}>
-              <div>
-                <strong className="hero-name">Axel Ibanez</strong>
-                <p className="hero-status">
-                  <span className="status-dot" aria-hidden="true" />
-                  <span>
-                    {statusLine}
-                    <span className="hero-status-extra"> · Toulouse</span>
-                  </span>
-                </p>
-              </div>
-            </div>
             <h1>
               {["Des idées.", "Du code."].map((l, i) => (
                 <span key={l} className="hero-line">
@@ -50,34 +37,14 @@ export default function Home() {
               </span>
             </h1>
             <p className="intro muted enter" style={delay(5)}>
-              {profile.headline}, {years} ans d’expérience. Je conçois des applications web et des outils
-              logiciels maintenables, de l’API à l’interface.
+              Développeur full stack Java et React, je conçois des applications maintenables.
             </p>
             <div className="actions enter" style={delay(6)}>
               <Link className="button primary" href="#projets">
                 Voir mes projets
               </Link>
               <CopyEmail />
-              <a className="cv-link" href="/cv/Axel_Ibanez_CV.pdf" download>
-                ou télécharger le CV
-              </a>
             </div>
-            <dl className="hero-stats enter" style={delay(7)}>
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <dt>{s.label}</dt>
-                  <dd>
-                    {s.href ? (
-                      <Link href={s.href}>
-                        {s.value}
-                      </Link>
-                    ) : (
-                      s.value
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
           <Tilt className="portrait-tilt" max={9}>
             <div className="portrait">
@@ -101,6 +68,22 @@ export default function Home() {
             </div>
           </Tilt>
         </section>
+        <div className="hero-band enter" style={delay(7)}>
+          <div className="shell">
+            <dl className="hero-stats">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt>{s.label}</dt>
+                  <dd>{s.href ? <Link href={s.href}>{s.value}</Link> : s.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="hero-status">
+              <span className="status-dot" aria-hidden="true" />
+              {statusLine}
+            </p>
+          </div>
+        </div>
       </div>
       <div className="stack-strip">
         <div className="shell">
@@ -146,12 +129,25 @@ export default function Home() {
             <br />
             Évoluer.
           </h2>
-          <p className="intro muted">{profile.about}</p>
+          <p className="intro muted">
+            Chez {profile.company} depuis 2025, et des projets indépendants à côté.
+          </p>
           <Link className="button" href="/cv">
             Voir mon CV
           </Link>
         </div>
-        <XpList experience={profile.experience} />
+        <ol className="xp-list">
+          {profile.experience.slice(0, 3).map((e, i) => (
+            <li key={`${e.company}-${e.period}`} className={`xp-card${i === 0 ? " is-current" : ""}`} data-reveal style={stagger(i)}>
+              <p className="xp-top">
+                <span className="xp-period">{e.period.replace(" - ", " → ")}</span>
+                <span className="xp-company">{e.company}</span>
+              </p>
+              <h3>{e.role}</h3>
+              <p className="xp-line">{e.summary}</p>
+            </li>
+          ))}
+        </ol>
       </section>
       <section id="competences" className="section skills-section">
         <div className="shell">

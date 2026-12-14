@@ -135,57 +135,58 @@ export default async function ProjectPage({
         )}
       </div>
 
-      <section className="shell project-body">
-        <aside className="project-facts" data-reveal>
-          {project.facts?.map((f) => (
-            <div key={f.label}>
-              <p className="eyebrow">{f.label}</p>
-              <p>{f.value}</p>
-            </div>
-          ))}
-          {project.category && (
-            <div>
-              <p className="eyebrow">Catégorie</p>
-              <p>{project.category}</p>
-            </div>
-          )}
-          {date && (
-            <div>
-              <p className="eyebrow">Année</p>
-              <p>{date}</p>
-            </div>
-          )}
-          <div>
-            <p className="eyebrow">Stack</p>
-            <div className="tags">
-              {project.tags.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
-            </div>
+      <aside className="shell project-facts" aria-label="En bref" data-reveal>
+        {project.facts?.map((f) => (
+          <div key={f.label}>
+            <p className="eyebrow">{f.label}</p>
+            <p>{f.value}</p>
           </div>
-          {project.links?.length ? (
-            <div>
-              <p className="eyebrow">Liens</p>
-              {project.links.map((l) => (
-                <a
-                  key={l.href}
-                  className="text-link"
-                  href={l.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {l.label} ↗
-                </a>
-              ))}
-            </div>
-          ) : null}
-          {project.confidential && (
-            <div className="project-confidential">
-              <p className="eyebrow">Confidentialité</p>
-              <p>{project.confidential}</p>
-            </div>
-          )}
-        </aside>
+        ))}
+        {project.category && (
+          <div>
+            <p className="eyebrow">Catégorie</p>
+            <p>{project.category}</p>
+          </div>
+        )}
+        {date && (
+          <div>
+            <p className="eyebrow">Année</p>
+            <p>{date}</p>
+          </div>
+        )}
+        <div>
+          <p className="eyebrow">Stack</p>
+          <div className="tags">
+            {project.tags.map((t) => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+        </div>
+        {project.links?.length ? (
+          <div>
+            <p className="eyebrow">Liens</p>
+            {project.links.map((l) => (
+              <a
+                key={l.href}
+                className="text-link"
+                href={l.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+        ) : null}
+        {project.confidential && (
+          <div className="project-confidential">
+            <p className="eyebrow">Confidentialité</p>
+            <p>{project.confidential}</p>
+          </div>
+        )}
+      </aside>
+
+      <section className="shell project-body">
 
         <div>
           {project.content && (

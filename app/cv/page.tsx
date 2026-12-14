@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { experienceYears, profile, statusLine } from "@/lib/profile";
+import { experienceYears, profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import { period } from "@/lib/period";
 import { projectCount, skillTag } from "@/lib/skills";
@@ -47,9 +47,7 @@ export default function CvPage() {
             </span>
           </h1>
           <p className="intro muted enter" style={delay(4)}>
-            {profile.headline}, {experienceYears} ans d’expérience. En poste chez{" "}
-            {profile.company} à Toulouse, je conçois des applications web et des
-            outils logiciels, de l’interface au déploiement.
+            Développeur full stack chez {profile.company} à Toulouse, de l’interface au déploiement.
           </p>
           <div className="actions enter" style={delay(5)}>
             <a className="button primary" href={cvPdf} download="Axel_Ibanez_CV.pdf">
@@ -57,9 +55,6 @@ export default function CvPage() {
             </a>
             <CopyEmail />
           </div>
-          <p className="cv-download-hint enter" style={delay(6)}>
-            PDF A4 d’une page, mis à jour en décembre 2026
-          </p>
         </div>
 
         <Tilt className="cv-identity-tilt" max={7}>
@@ -76,14 +71,10 @@ export default function CvPage() {
               />
               <div className="cv-identity-name">
                 <h2>{profile.name}</h2>
-                <p className="cv-role">{profile.title} · Toulouse</p>
+                <p className="cv-role">{profile.title}, Toulouse</p>
               </div>
               <span className="cv-identity-mark asterisk" aria-hidden="true" />
             </div>
-            <p className="cv-status">
-              <span className="status-dot" aria-hidden="true" />
-              {statusLine}
-            </p>
             <dl className="cv-figures">
               <div>
                 <dt>d’expérience</dt>
@@ -100,13 +91,14 @@ export default function CvPage() {
             </dl>
             <div className="cv-contact-links">
               <a href={profile.links.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn ↗
+                LinkedIn
               </a>
               <a href={profile.links.github} target="_blank" rel="noreferrer">
-                GitHub ↗
+                GitHub
               </a>
               <Link href="/">axelibanez.dev</Link>
             </div>
+            <p className="cv-download-hint">PDF A4 d’une page, mis à jour en décembre 2026</p>
             <span className="glare" aria-hidden="true" />
           </aside>
         </Tilt>
