@@ -212,10 +212,6 @@ export const projects: Project[] = [
               <dt>Adaptateurs remplaçables</dt>
               <dd>Contrôleurs REST en entrée, persistance PostgreSQL en sortie : on peut changer l’un sans toucher au cœur.</dd>
             </div>
-            <div>
-              <dt>Pourquoi pour un SaaS</dt>
-              <dd>Le produit évolue souvent : le cœur reste stable pendant que les interfaces et l’infrastructure bougent.</dd>
-            </div>
           </dl>
         </div>
         <h2>Des données versionnées et protégées</h2>
@@ -349,24 +345,12 @@ export const projects: Project[] = [
             <dd>Checkout, webhooks signés, remboursement automatique à l’annulation, et validation de secours au retour du client.</dd>
           </div>
           <div>
-            <dt>Emails transactionnels</dt>
-            <dd>Confirmation puis « c’est prêt », via SMTP ; désactivés tant que rien n’est configuré.</dd>
-          </div>
-          <div>
-            <dt>Mots de passe argon2</dt>
-            <dd>Liens publics non devinables et limites d’envoi par client.</dd>
-          </div>
-          <div>
             <dt>Images protégées</dt>
             <dd>Ré-encodées sans métadonnées EXIF, servies par liens signés temporaires.</dd>
           </div>
           <div>
             <dt>RGPD par défaut</dt>
             <dd>Suppression automatique des images quelques jours après usage, mentions légales générées.</dd>
-          </div>
-          <div>
-            <dt>Sauvegardes</dt>
-            <dd>Copie quotidienne de la base, 7 jours gardés, et export manuel depuis l’interface.</dd>
           </div>
         </dl>
         <h2>Déployé en une commande</h2>
@@ -452,10 +436,6 @@ export const projects: Project[] = [
             <dt>Deux comptes en base</dt>
             <dd>Le propriétaire des tables ne sert qu’aux migrations Flyway.</dd>
           </div>
-          <div>
-            <dt>Comptes multi-organisations</dt>
-            <dd>Une même personne peut appartenir à plusieurs organisations et passer de l’une à l’autre sans se reconnecter.</dd>
-          </div>
         </dl>
         <h2>Hexagonal, découpé en modules</h2>
         <p>
@@ -493,10 +473,6 @@ export const projects: Project[] = [
           <div>
             <dt>Hors ligne</dt>
             <dd>La PWA ressert la dernière réponse connue avec un bandeau « hors ligne », et accepte une saisie à synchroniser.</dd>
-          </div>
-          <div>
-            <dt>Comptes et invitations</dt>
-            <dd>Invitation par lien et QR code (dessiné côté serveur), mot de passe oublié, sessions à jeton opaque.</dd>
           </div>
         </dl>
         <h2>Un filet de tests qui tient l’architecture</h2>
@@ -612,10 +588,6 @@ export const projects: Project[] = [
             <dt>Arrêt propre</dt>
             <dd>Fermer l’application arrête le collecteur et les connexions SSH qu’il possède.</dd>
           </div>
-          <div>
-            <dt>Sauvegarde de la configuration</dt>
-            <dd>Un fichier de profils illisible est signalé et laissé intact, avec une copie de secours.</dd>
-          </div>
         </dl>
         <h2>Diagnostiquer, puis dire quoi faire</h2>
         <p>
@@ -633,10 +605,6 @@ export const projects: Project[] = [
           <div>
             <dt>Page « À faire »</dt>
             <dd>Les actions de toute la flotte, la plus urgente en premier ; un VPS injoignable ne compte qu’une fois.</dd>
-          </div>
-          <div>
-            <dt>Assistants</dt>
-            <dd>Arrivée et départ d’une installation, étape par étape, avec retour à l’étape en cours.</dd>
           </div>
         </dl>
         <h2>Des opérations risquées, mais encadrées</h2>
@@ -715,10 +683,6 @@ export const projects: Project[] = [
             <dd>Back-end Java, front Angular et AngularJS, applications mobiles Flutter et iOS, terminaux Android.</dd>
           </div>
           <div>
-            <dt>Du volume</dt>
-            <dd>Plusieurs millions d’événements par jour à prévoir à terme.</dd>
-          </div>
-          <div>
             <dt>Des indicateurs choisis avec le produit</dt>
             <dd>Une liste de KPI construite avec l’équipe produit, triée selon ce qui était faisable vite.</dd>
           </div>
@@ -775,24 +739,12 @@ export const projects: Project[] = [
             <dd>Un index par type d’événement, ou un seul index avec un champ event_type et un mapping contrôlé.</dd>
           </div>
           <div>
-            <dt>Requêtes rapides</dt>
-            <dd>Index sur les champs clés : type d’événement, date, utilisateur.</dd>
-          </div>
-          <div>
             <dt>Rétention automatique</dt>
             <dd>Rollover et Index Lifecycle Management pour archiver, puis supprimer.</dd>
           </div>
           <div>
-            <dt>Pics lissés</dt>
-            <dd>Kafka puis Logstash avant l’ingestion, pour ne pas saturer Elasticsearch.</dd>
-          </div>
-          <div>
             <dt>Benchmarks Rally</dt>
             <dd>Indexation en masse, requêtes Kibana sur des millions d’entrées, plusieurs nœuds.</dd>
-          </div>
-          <div>
-            <dt>Réglages</dt>
-            <dd>refresh_interval, taille des lots, réplicas, partitions des topics Kafka.</dd>
           </div>
         </dl>
         <h2>Ce que ce projet démontre</h2>
@@ -1205,7 +1157,7 @@ export const projects: Project[] = [
           </div>
           <div>
             <dt>Mobile allégé</dt>
-            <dd>Parcours en accordéon, barre d’action qui s’efface au bon moment.</dd>
+            <dd>Plus de photo en haut de l’accueil, barre d’action qui s’efface au bon moment.</dd>
           </div>
           <div>
             <dt>Projets confidentiels</dt>

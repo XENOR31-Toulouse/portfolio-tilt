@@ -623,6 +623,11 @@ h3 {
 .part-figure {
   margin-top: 8px;
 }
+/* Les captures gardent la largeur du texte : elles illustrent, elles ne remplissent pas la page */
+.part-figure > .before-after,
+.part-figure > .project-shot {
+  max-width: 860px;
+}
 .part.is-side {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
